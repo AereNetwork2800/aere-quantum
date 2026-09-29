@@ -18,8 +18,9 @@
 //   sidecar record --kind proof --proof-file f.json   (leaga orice plic AIP-23 gata facut, dupa ce ii verifica forma si integritatea)
 //   sidecar scan --source docker|kubernetes --input export.json   (fiecare container care RULEAZA; NUMAI numele variabilelor de mediu,
 //                                        linia de comanda ca hash; exportul il face operatorul)
-//   sidecar verify-log --log p [--attested cap.json]  -> 0 intreg (si continua capul atestat), 1 rupt sau necontinuat
-//   sidecar attest-head --log p [--out f]             -> capul lantului ca plic AIP-23 aere-audit-head
+//   sidecar verify-log --log p [--attested cap.json [--signer head.pub.pem]]  -> 0 intreg (si continua capul atestat), 1 rupt sau necontinuat
+//   sidecar attest-head --log p [--out f] [--sign-key head.key.pem]  -> capul lantului ca plic AIP-23 aere-audit-head, semnat ML-DSA-65
+//   sidecar keygen --out <dosar>                      -> cheia ML-DSA-65 cu care operatorul semneaza capetele (head.key.pem 0600, head.pub.pem)
 //   sidecar notarize-head --head cap.json --rpc URL --key-file f [--notary 0x..] [--out f]
 //   sidecar bundle --log p [--out f]                  -> buraf {host, count, head, entries[]} pentru consola planului de control
 // Mesajele catre utilizator sunt in engleza. Numai Node 24 (ethers numai pentru notarize-head).
@@ -69,17 +70,47 @@ export function verificaJurnal(intrari) {
  * Cere: plicul intreg (statementHash se reface), lantul intreg, cel putin `count` intrari, si hash-ul intrarii count-1 == head.
  * Returneaza {ok, motiv, count, extra} - extra = intrarile scrise dupa cap.
  */
-export function verificaFataDeCap(intrari, cap) {
+export function verificaFataDeCap(intrari, cap, { semnatar = null } = {}) {
   const st = cap && cap.statement;
   if (!cap || cap.kind !== 'aere-audit-head-attestation' || !st || st.kind !== 'aere-audit-head') return { ok: false, motiv: 'the file is not an aere-audit-head attestation' };
   if (!eDigest(cap.statementHash) || sha256(Buffer.from(JSON.stringify(st), 'utf8')) !== cap.statementHash.toLowerCase()) return { ok: false, motiv: 'the attestation statementHash does not match its statement (modified attestation)' };
+  const sg = verificaSemnaturaCap(cap, semnatar);
+  if (!sg.ok) return { ok: false, motiv: sg.motiv };
   if (!Number.isInteger(st.count) || st.count < 0 || !eDigest(st.head)) return { ok: false, motiv: 'the attestation has no valid count and head' };
   const v = verificaJurnal(intrari);
   if (!v.ok) return { ok: false, motiv: `the log is broken at seq ${v.rupt}: ${v.motiv}` };
   if (intrari.length < st.count) return { ok: false, motiv: `the log has ${intrari.length} entries and the attested head covers ${st.count}: entries were removed` };
   const h = st.count === 0 ? GENEZA : intrari[st.count - 1].hash;
   if (h !== st.head.toLowerCase()) return { ok: false, motiv: `entry ${st.count - 1} is not the attested head: the history before the attested point was rewritten` };
-  return { ok: true, count: st.count, extra: intrari.length - st.count };
+  return { ok: true, count: st.count, extra: intrari.length - st.count, semnatDe: sg.semnat ? sg.keyId : null };
+}
+
+// ---- capul SEMNAT (2026-09-29, roadmap punctul 34, "jurnale semnate") ---------------------------------------------------------
+// Capul poate purta semnatura ML-DSA-65 a operatorului, in forma pe care o verifica verificatorul AIP-23 de referinta (nivelul
+// `signature`): { scheme: 'ml-dsa-65', publicKey: SPKI DER base64, signature: base64 peste textul canonic al declaratiei }. Semnatura
+// spune CINE garanteaza capul, nu CAND (asta o da notarizarea) si nu ca istoria e adevarata. Cine tine cheia poate semna si un cap
+// al unei istorii rescrise: semnatura leaga capul de operator, notarizarea il leaga de un moment; `--signer` cere cheia asteptata.
+const idCheie = (pub) => sha256(pub.export({ type: 'spki', format: 'der' }));
+export function semneazaCap(plic, cheiePem) {
+  const priv = crypto.createPrivateKey(cheiePem);
+  if (priv.asymmetricKeyType !== 'ml-dsa-65') throw new Error('the head signing key must be ML-DSA-65 (sidecar keygen)');
+  const pub = crypto.createPublicKey(priv);
+  const sig = crypto.sign(null, Buffer.from(JSON.stringify(plic.statement), 'utf8'), priv);
+  return { ...plic, signature: { scheme: 'ml-dsa-65', publicKey: pub.export({ type: 'spki', format: 'der' }).toString('base64'), signature: sig.toString('base64') } };
+}
+/** @returns {{ok:boolean, semnat:boolean, keyId?:string, motiv?:string}} semnatarPem: cheia publica asteptata (optional) */
+export function verificaSemnaturaCap(plic, semnatarPem = null) {
+  const s = plic && plic.signature;
+  if (!s) return semnatarPem ? { ok: false, semnat: false, motiv: 'the head is not signed, and a signer was required' } : { ok: true, semnat: false };
+  if (String(s.scheme).toLowerCase() !== 'ml-dsa-65' || !s.publicKey || !s.signature) return { ok: false, semnat: true, motiv: 'the head signature is not an ml-dsa-65 signature' };
+  let pub; try { pub = crypto.createPublicKey({ key: Buffer.from(String(s.publicKey), 'base64'), format: 'der', type: 'spki' }); } catch { return { ok: false, semnat: true, motiv: 'the head signature public key cannot be read' }; }
+  let ok = false; try { ok = crypto.verify(null, Buffer.from(JSON.stringify(plic.statement), 'utf8'), pub, Buffer.from(String(s.signature), 'base64')); } catch { ok = false; }
+  if (!ok) return { ok: false, semnat: true, keyId: idCheie(pub), motiv: 'the head signature does not verify over the statement' };
+  if (semnatarPem) {
+    let asteptat; try { asteptat = crypto.createPublicKey(semnatarPem); } catch { return { ok: false, semnat: true, motiv: 'the expected signer key cannot be read' }; }
+    if (idCheie(asteptat) !== idCheie(pub)) return { ok: false, semnat: true, keyId: idCheie(pub), motiv: `the head is signed by another key (${idCheie(pub).slice(0, 18)}), not the expected signer` };
+  }
+  return { ok: true, semnat: true, keyId: idCheie(pub) };
 }
 
 // ---- adaptorul de runtime: exportul pe care operatorul il face el insusi, fara acreditari de cloud ------------------------------
@@ -252,12 +283,15 @@ async function main() {
     }
     case 'verify-log': {
       const intrari = citesteJurnal(log);
-      const af = get('--attested');
+      const af = get('--attested'); const sf = get('--signer');
+      if (sf && !af) { console.log('--signer needs --attested <head>: the signature is on the attested head'); return 2; }
       if (af) {
-        let cap;
+        let cap, semnatar = null;
         try { cap = JSON.parse(fs.readFileSync(af, 'utf8')); } catch (e) { console.log(`cannot read the attestation ${af}: ${e.message}`); return 2; }
-        const r = verificaFataDeCap(intrari, cap);
-        if (r.ok) { console.log(`log CONTINUES the attested head: its first ${r.count} entries are the attested ones, ${r.extra} written after`); return 0; }
+        if (sf) { try { semnatar = fs.readFileSync(sf, 'utf8'); } catch (e) { console.log(`cannot read the signer key ${sf}: ${e.message}`); return 2; } }
+        const r = verificaFataDeCap(intrari, cap, { semnatar });
+        const cine = r.semnatDe ? `the head is signed by key ${r.semnatDe.slice(0, 18)}${semnatar ? ', the expected signer' : ' (not checked against an expected signer: --signer)'}` : 'the head is not signed';
+        if (r.ok) { console.log(`log CONTINUES the attested head: its first ${r.count} entries are the attested ones, ${r.extra} written after; ${cine}`); return 0; }
         console.log(`log does NOT continue the attested head: ${r.motiv}`); return 1;
       }
       const v = verificaJurnal(intrari);
@@ -271,9 +305,23 @@ async function main() {
       const v = verificaJurnal(intrari);
       if (!v.ok) { console.log(`refusing to attest a broken chain (seq ${v.rupt})`); return 1; }
       const statement = { v: 1, kind: 'aere-audit-head', host, count: v.count, head: v.head, createdAt: at };
-      const plic = { v: 1, kind: 'aere-audit-head-attestation', statement, statementHash: sha256(Buffer.from(JSON.stringify(statement), 'utf8')) };
+      let plic = { v: 1, kind: 'aere-audit-head-attestation', statement, statementHash: sha256(Buffer.from(JSON.stringify(statement), 'utf8')) };
+      const kf = get('--sign-key');
+      if (kf) { try { plic = semneazaCap(plic, fs.readFileSync(kf, 'utf8')); } catch (e) { console.log(`cannot sign the head: ${String(e.message).replace(/[0-9a-fA-F]{32,}/g, '<hex>').slice(0, 160)}`); return 2; } }
       const out = get('--out'); const s = JSON.stringify(plic, null, 1);
       if (out) { fs.writeFileSync(out, s); console.log('written', out, plic.statementHash); } else console.log(s);
+      return 0;
+    }
+    case 'keygen': {
+      // cheia ML-DSA-65 a operatorului pentru capete; cheia privata ramane in fisierul ei (0600), nu se tipareste nimic din ea
+      const out = get('--out'); if (!out) { console.error('keygen --out <dir>'); return 2; }
+      fs.mkdirSync(out, { recursive: true });
+      const kf = path.join(out, 'head.key.pem');
+      if (fs.existsSync(kf)) { console.error(`${kf} exists; refusing to overwrite a key`); return 2; }
+      const { publicKey, privateKey } = crypto.generateKeyPairSync('ml-dsa-65');
+      fs.writeFileSync(kf, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
+      fs.writeFileSync(path.join(out, 'head.pub.pem'), publicKey.export({ type: 'spki', format: 'pem' }), { mode: 0o644 });
+      console.log(`head signing key written to ${out} (head.key.pem, head.pub.pem): key ${idCheie(publicKey)}`);
       return 0;
     }
     case 'notarize-head': {
@@ -334,7 +382,7 @@ async function main() {
     }
     default:
       console.log('AERE Verification Layer (sidecar). Commands: record | scan | verify-log | attest-head | notarize-head | bundle');
-      console.log('  sidecar record --kind runtime --artifact f --attested 0x..   sidecar verify-log --log p [--attested cap.json]   sidecar attest-head --log p --out f');
+      console.log('  sidecar record --kind runtime --artifact f --attested 0x..   sidecar verify-log --log p [--attested cap.json [--signer head.pub.pem]]   sidecar attest-head --log p --out f [--sign-key head.key.pem]   sidecar keygen --out dir');
       return cmd ? 1 : 0;
   }
 }
