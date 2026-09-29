@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const AICI = path.dirname(fileURLToPath(import.meta.url));
@@ -41,33 +41,48 @@ const PLANTARI = [
   ['linia de comanda lasa pe oricine sa aprobe', 'agent-cli.mjs', 'if (!policy.approval || !policy.approval.approvers.includes(human.humanId)) throw', 'if (false) throw', P.cli],
   ['verify din linia de comanda uita hash-ul numit in fisierul politicii', 'agent-cli.mjs', "const pinned = get('--policy-hash') ?? j.policyHash;", "const pinned = get('--policy-hash');", P.cli],
   ['record deschide mereu un registru nou in loc sa il reia', 'agent-cli.mjs', 'const L = fs.existsSync(lf) ? resumeLedger(', 'const L = false ? resumeLedger(', P.cli],
+  ['o plata din alt portofel decat cel numit trece', 'agent-policy.mjs', 'if (policy.wallet && String(action.from', 'if (false && String(action.from', P.pol],
   ['politica cu un camp necunoscut e primita', 'agent-policy.mjs', 'if (necunoscute.length) throw', 'if (false) throw', P.pol],
   ['o plata in alt activ trece pe langa limita', 'agent-policy.mjs', 'if (action.asset != null && String(action.asset) !== policy.spend.asset) return', 'if (false) return', P.pol],
   ['actionHash-ul plicului nu mai e canonic', 'agent-policy.mjs', "actionHash: sha256(Buffer.from(canonical(action), 'utf8')),", "actionHash: sha256(Buffer.from(JSON.stringify(action), 'utf8')),", P.pol],
 ];
 const FISIERE = ['agent-policy.mjs', 'agent-ledger.mjs', 'agent-aprobare.mjs', 'agent-cli.mjs', P.pol, P.reg, P.apr, P.cli];
 function copie() { const t = fs.mkdtempSync(path.join(os.tmpdir(), 'aere-b2-ctl-')); for (const f of FISIERE) fs.copyFileSync(path.join(AICI, f), path.join(t, f)); return t; }
+// 2026-09-29: probele ruleaza cate PARALEL deodata (asincron), ca tot controlul sa incapa in termenul rulatorului comun
+const PARALEL = 4;
 function ruleaza(t, proba) {
   const env = { ...process.env }; if (VERIFY) env.AERE_VERIFY_PROOF = VERIFY; else delete env.AERE_VERIFY_PROOF;
-  const r = spawnSync(process.execPath, [path.join(t, proba)], { encoding: 'utf8', timeout: 240000, env });
-  const out = (r.stdout || '') + (r.stderr || '');
-  const m = /agent-(policy|ledger|aprobare|cli): (\d+)\/(\d+)/.exec(out);
-  return { cod: r.status, rulat: !!m, rele: (out.match(/^\s*(RAU\s|\[RAU)/gm) || []).length };
+  return new Promise((resolve) => {
+    const c = spawn(process.execPath, [path.join(t, proba)], { env }); let out = '';
+    const ceas = setTimeout(() => c.kill(), 240000);
+    c.stdout.on('data', (x) => { out += x; }); c.stderr.on('data', (x) => { out += x; });
+    c.on('close', (cod) => { clearTimeout(ceas); const m = /agent-(policy|ledger|aprobare|cli): (\d+)\/(\d+)/.exec(out);
+      resolve({ cod, rulat: !!m, rele: (out.match(/^\s*(RAU\s|\[RAU)/gm) || []).length }); });
+  });
 }
+async function inGrup(lucrari) { const rez = new Array(lucrari.length); let i = 0;
+  await Promise.all(Array.from({ length: PARALEL }, async () => { while (i < lucrari.length) { const k = i++; rez[k] = await lucrari[k](); } })); return rez; }
 let esecuri = 0;
-for (const proba of Object.values(P)) {
-  const t0 = copie(); const m0 = ruleaza(t0, proba); fs.rmSync(t0, { recursive: true, force: true });
+const martori = await inGrup(Object.values(P).map((proba) => async () => { const t0 = copie(); try { return [proba, await ruleaza(t0, proba)]; } finally { fs.rmSync(t0, { recursive: true, force: true }); } }));
+for (const [proba, m0] of martori) {
   const verde = m0.rulat && m0.rele === 0 && (m0.cod === 0 || (m0.cod === 2 && proba === P.pol && !VERIFY));
   if (verde) console.log(`  OK   martorul ${proba}: copia neatinsa verde${m0.cod === 2 ? ' (fara verificatorul AIP-23: partea lui NEMASURATA)' : ''}`);
   else { esecuri++; console.log(`  RAU  martorul ${proba} nu e verde (cod ${m0.cod}, ${m0.rulat ? m0.rele + ' RAU' : 'nu a ajuns la rezumat'})`); }
 }
-for (const [nume, f, din, inl, proba] of PLANTARI) {
-  const t = copie(); const fp = path.join(t, f); const src = fs.readFileSync(fp, 'utf8');
-  if (src.split(din).length !== 2) { esecuri++; console.log(`  RAU  ${nume}: tiparul nu apare exact o data in ${f}`); fs.rmSync(t, { recursive: true, force: true }); continue; }
-  fs.writeFileSync(fp, src.replace(din, inl));
-  const r = ruleaza(t, proba); fs.rmSync(t, { recursive: true, force: true });
-  if (r.rulat && r.cod !== 0 && r.rele > 0) console.log(`  OK   ${nume}: ${proba} ROSIE (${r.rele} RAU)`);
-  else { esecuri++; console.log(`  RAU  ${nume}: ${r.rulat ? `${proba} a ramas verde` : `${proba} nu a ajuns la rezumat (STRICAT)`} (cod ${r.cod})`); }
-}
+const linii = await inGrup(PLANTARI.map((pl) => async () => {
+  const [nume, f, din, inl, proba] = pl; let t = null;
+  try {
+    // o plantare scrisa gresit (fisier, tipar) e un esec al controlului, nu o cadere a lui
+    if (!FISIERE.includes(f) || typeof din !== 'string' || !proba) return [false, `  RAU  ${nume}: plantarea e scrisa gresit (fisier ${f}, proba ${proba})`];
+    t = copie(); const fp = path.join(t, f); const src = fs.readFileSync(fp, 'utf8');
+    if (src.split(din).length !== 2) return [false, `  RAU  ${nume}: tiparul nu apare exact o data in ${f}`];
+    fs.writeFileSync(fp, src.replace(din, inl));
+    const r = await ruleaza(t, proba);
+    if (r.rulat && r.cod !== 0 && r.rele > 0) return [true, `  OK   ${nume}: ${proba} ROSIE (${r.rele} RAU)`];
+    return [false, `  RAU  ${nume}: ${r.rulat ? `${proba} a ramas verde` : `${proba} nu a ajuns la rezumat (STRICAT)`} (cod ${r.cod})`];
+  } catch (e) { return [false, `  RAU  ${nume}: controlul a cazut pe ea (${String(e.message).slice(0, 80)})`]; }
+  finally { if (t) fs.rmSync(t, { recursive: true, force: true }); }
+}));
+for (const [bun, l] of linii) { console.log(l); if (!bun) esecuri++; }
 console.log(esecuri ? `RAU: ${esecuri} esecuri ale controlului` : `DOVEDIT: martorii verzi, ${PLANTARI.length} din ${PLANTARI.length} plantari rosii`);
 process.exitCode = esecuri ? 1 : 0;

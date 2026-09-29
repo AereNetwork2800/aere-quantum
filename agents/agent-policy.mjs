@@ -20,7 +20,7 @@ export function canonical(v) {
   return '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
 }
 
-const CHEI_POLITICA = new Set(['v', 'kind', 'agentId', 'spend', 'tools', 'recipients', 'approval', 'owner']);
+const CHEI_POLITICA = new Set(['v', 'kind', 'agentId', 'spend', 'tools', 'recipients', 'approval', 'owner', 'wallet']);
 const HUMAN_ID = /^aere-human:[0-9a-f]{40}$/;
 const INTREG = /^[0-9]+$/;
 
@@ -57,6 +57,12 @@ function formaNormala(p) {
     if (!HUMAN_ID.test(String(p.owner))) throw new Error('agent-policy: owner must be an aere-human: id');
     policy.owner = String(p.owner);
   }
+  // 2026-09-29 (punctul 23/25): portofelul din care agentul are voie sa plateasca (o adresa EVM). Cand e numit, o plata trebuie sa
+  // spuna `from` si sa fie chiar el; x402/wallet.mjs refuza sa semneze pentru o politica ce numeste alt portofel.
+  if (p.wallet != null) {
+    if (!/^0x[0-9a-fA-F]{40}$/.test(String(p.wallet))) throw new Error('agent-policy: wallet must be an EVM address (0x + 40 hex)');
+    policy.wallet = String(p.wallet).toLowerCase();
+  }
   return policy;
 }
 const hashFormei = (policy) => sha256(Buffer.from(JSON.stringify(policy), 'utf8'));
@@ -72,6 +78,7 @@ const hashFormei = (policy) => sha256(Buffer.from(JSON.stringify(policy), 'utf8'
  *        o plata cu suma STRICT peste `above`, sau o unealta din `tools`, cere `threshold` aprobari de la aprobatori distincti
  *        din `approvers` (id-uri 'aere-human:' derivate din cheile lor ML-DSA-65; vezi agent-aprobare.mjs)
  * @param {string} [p.owner]          proprietarul ('aere-human:'), singurul care poate revoca agentul
+ * @param {string} [p.wallet]         (2026-09-29) adresa EVM din care agentul are voie sa plateasca; o plata trebuie sa o numeasca in `from`
  */
 export function definePolicy(p) {
   const policy = formaNormala(p);
@@ -133,6 +140,7 @@ function faraAprobare(policy, action, spentInWindow) {
     // si un moment finit; altfel refuz, cu motivul numit.
     if (!INTREG.test(String(action.amount)) || BigInt(action.amount) === 0n) return { allowed: false, reason: `invalid amount (${String(action.amount).slice(0, 24)}): a strictly positive decimal integer is required` };
     if (!Number.isFinite(Number(action.at))) return { allowed: false, reason: 'invalid time: action.at is not a finite number' };
+    if (policy.wallet && String(action.from || '').toLowerCase() !== policy.wallet) return { allowed: false, reason: `payment from ${String(action.from || 'an unnamed wallet').slice(0, 42)} is not from the wallet the policy names` };
     if (policy.recipients && !policy.recipients.includes(String(action.to).toLowerCase())) return { allowed: false, reason: `recipient ${action.to} is not allowed` };
     if (policy.spend) {
       // 2026-09-29: o plata in alt activ decat al limitei nu se aduna la ea si nu trece pe langa ea: e refuzata
