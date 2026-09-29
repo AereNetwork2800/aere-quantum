@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "kind": "aere-audit-head-attestation",
+ "statement": {
+  "v": 1,
+  "kind": "aere-audit-head",
+  "host": "proba-b3",
+  "count": 3,
+  "head": "0xaa8c81d9e98167a6d36610749991cfb68b6610c6dae60fbd3c4adb4d2be79190",
+  "createdAt": "2026-09-27T16:57:57.125Z"
+ },
+ "statementHash": "0x403be87131d5668f7650efa5f624744834f0c7826ad0954b38a9a6d59a8e3d4b",
+ "notarization": {
+  "chainId": 28001,
+  "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+  "firstSeen": 1790528299,
+  "txHash": "0x5d66c837b188fa0646401cee8e262126ecf37c3cba3c3b5196a82e4e6a1fd2fb",
+  "block": 3699939
+ }
+}

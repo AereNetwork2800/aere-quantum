@@ -1,0 +1,8 @@
+{
+  "name": "aere-verify-layer",
+  "private": true,
+  "description": "AERE Verification Layer: an audit-log sidecar whose head can be notarized on Aere Network",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "dependencies": { "ethers": "6.16.0" }
+}
