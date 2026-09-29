@@ -1,0 +1,13 @@
+{
+  "listen": ":8443",
+  "cert": "/etc/aere-pq-gateway/fullchain.pem",
+  "key": "/etc/aere-pq-gateway/privkey.pem",
+  "upstream": "http://app:8080",
+  "mode": "hybrid-preferred",
+  "connectTimeoutMs": 5000,
+  "requestTimeoutMs": 60000,
+  "handshakeTimeoutMs": 10000,
+  "shutdownGraceMs": 10000,
+  "trustForwarded": false,
+  "preserveHost": false
+}
