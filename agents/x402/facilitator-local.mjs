@@ -5,7 +5,9 @@
 import http from 'node:http';
 import { incarcaEthers, EIP3009_TYPES } from './wallet.mjs';
 
-export function createLocalFacilitator({ network, token, balances = {} }) {
+// `contracts`: portofele-contract 2-din-2 emulate (ERC-1271 ca in AereAgentWallet2of2.sol): { [adresa]: { agentSigner, policySigner } };
+// logica adevarata a contractului o proba hardhat (contracts/test/AereAgentWallet2of2.test.js) si testnetul
+export function createLocalFacilitator({ network, token, balances = {}, contracts = {} }) {
   const ethers = incarcaEthers();
   const domeniu = { name: token.name, version: token.version, chainId: Number(network.split(':')[1]), verifyingContract: ethers.getAddress(token.address) };
   const sold = new Map(Object.entries(balances).map(([a, v]) => [a.toLowerCase(), BigInt(v)]));
@@ -23,8 +25,16 @@ export function createLocalFacilitator({ network, token, balances = {} }) {
     if (acum <= BigInt(a.validAfter)) return { ok: false, reason: 'authorization_not_yet_valid', payer: a.from };
     if (acum + 6n >= BigInt(a.validBefore)) return { ok: false, reason: 'authorization_expired', payer: a.from };
     let semnatar = null;
-    try { semnatar = ethers.verifyTypedData(domeniu, EIP3009_TYPES, { ...a, value: BigInt(a.value), validAfter: BigInt(a.validAfter), validBefore: BigInt(a.validBefore) }, sig); } catch { semnatar = null; }
-    if (!semnatar || semnatar.toLowerCase() !== String(a.from).toLowerCase()) return { ok: false, reason: 'invalid_signature', payer: a.from };
+    const mesaj = { ...a, value: BigInt(a.value), validAfter: BigInt(a.validAfter), validBefore: BigInt(a.validBefore) };
+    try { semnatar = ethers.verifyTypedData(domeniu, EIP3009_TYPES, mesaj, sig); } catch { semnatar = null; }
+    let valid = !!semnatar && semnatar.toLowerCase() === String(a.from).toLowerCase();
+    const k = Object.entries(contracts).find(([adr]) => adr.toLowerCase() === String(a.from).toLowerCase());
+    if (!valid && k && /^0x[0-9a-fA-F]{260}$/.test(String(sig))) {
+      const digest = ethers.TypedDataEncoder.hash(domeniu, EIP3009_TYPES, mesaj);
+      const rec = (h) => { try { return ethers.recoverAddress(digest, h).toLowerCase(); } catch { return null; } };
+      valid = rec(ethers.dataSlice(sig, 0, 65)) === k[1].agentSigner.toLowerCase() && rec(ethers.dataSlice(sig, 65, 130)) === k[1].policySigner.toLowerCase();
+    }
+    if (!valid) return { ok: false, reason: 'invalid_signature', payer: a.from };
     if (folosite.has(`${a.from.toLowerCase()}:${a.nonce}`)) return { ok: false, reason: 'nonce_already_used', payer: a.from };
     if ((sold.get(a.from.toLowerCase()) || 0n) < BigInt(a.value)) return { ok: false, reason: 'insufficient_funds', payer: a.from };
     return { ok: true, payer: a.from, a };

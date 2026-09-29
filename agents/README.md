@@ -55,8 +55,10 @@ printed; the tool creates them with mode 0600, which has no effect on Windows (p
 ## Paying over x402
 
 `x402/` holds the agent wallet: a service that keeps the payment key for the owner and signs an x402 payment only when the agent's
-ledger records it and the policy allows it, with the wallet as the witness of the ledger's heads and time. It was run end to end
-on the public testnet 28001 on 2026-09-29, and the evidence is there with a verifier anyone can run. See `x402/README.md`.
+ledger records it and the policy allows it, with the wallet as the witness of the ledger's heads and time. With a 2-of-2 contract
+wallet (`AereAgentWallet2of2`, ERC-1271) the money leaves only with the agent's signature and the wallet service's together, so
+neither the agent nor the owner can spend alone. Both were run end to end on the public testnet 28001 on 2026-09-29, and the
+evidence is there with a verifier anyone can run. See `x402/README.md`.
 
 ## What the verifier can and cannot see
 

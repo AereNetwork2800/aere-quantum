@@ -6,13 +6,17 @@
 //   2. fiecare plata numeste o intrare a registrului: plata permisa, din portofel, catre destinatar, cu suma si activul;
 //   3. pe lant, tranzactia platii are status 1 si emite, din contractul activului, AuthorizationUsed(portofel, nonce) cu nonce =
 //      sha256(hash-ul intrarii) si Transfer(portofel, destinatar, suma) - deci plata de pe lant e chiar cea din registru;
-//   4. cu --all-transfers: ORICE Transfer din portofel in intervalul de blocuri e una din platile de mai sus (nicio plata fara intrare).
+//   4. cu --all-transfers: ORICE Transfer din portofel in intervalul de blocuri e una din platile de mai sus (nicio plata fara intrare);
+//   5. cand dosarul numeste un portofel-contract 2-din-2 (walletContract: {agentSigner, policySigner}): codul de pe lant al portofelului e
+//      EXACT codul compilat din AereAgentWallet2of2.sol (artefactul de langa verificator) cu cei doi semnatari in locul imutabilelor, deci
+//      din portofel nu a putut plati nici agentul singur, nici serviciul de politica singur.
 // Ce nu dovedeste: ca serviciul cumparat a fost livrat; ca portofelul nu a semnat si autorizari nedecontate (acelea nu misca bani).
 //   node verifica-plati.mjs <dovada.json> --rpc <url> [--all-transfers]     iesire 0 VALID, 1 INVALID, 2 NEMASURAT
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { verifyLedger } from '../agent-ledger.mjs';
 import { incarcaEthers, nonceForEntry, assetId } from './wallet.mjs';
+import { incarcaArtefact, codulAsteptat, amprentaSursei } from './contract-2of2.mjs';
 
 export async function verificaPlati(d, { rpc, allTransfers = false, fetchImpl = fetch } = {}) {
   const ethers = incarcaEthers();
@@ -52,6 +56,17 @@ export async function verificaPlati(d, { rpc, allTransfers = false, fetchImpl = 
       const straine = logs.filter((l) => !txPlati.has(l.transactionHash.toLowerCase()));
       ok(`every Transfer out of the wallet since block ${d.fromBlock || 0} is a payment in the ledger (${logs.length} transfers)`, straine.length === 0, straine.map((l) => l.transactionHash.slice(0, 12)).join(', '));
     } catch (x) { rez.push({ name: 'all transfers out of the wallet', pass: null, detail: x.message }); }
+  }
+  if (d.walletContract) {
+    const wc = d.walletContract; let art = null, asteptat = null;
+    try { art = incarcaArtefact(); asteptat = codulAsteptat(art, wc); } catch (x) { rez.push({ name: 'the 2-of-2 wallet artifact', pass: null, detail: x.message }); }
+    if (asteptat) {
+      try {
+        const cod = String(await apel('eth_getCode', [d.wallet, 'latest'])).toLowerCase();
+        ok(`the wallet is the 2-of-2 contract (AereAgentWallet2of2, source ${String(amprentaSursei(art)).slice(0, 12)}..): its code on chain is the compiled code with agent signer ${String(wc.agentSigner).slice(0, 10)}.. and policy signer ${String(wc.policySigner).slice(0, 10)}..`,
+          cod === asteptat, cod === asteptat ? '' : cod === '0x' ? 'no code at the wallet address' : `the code on chain differs: ${(cod.length - 2) / 2} bytes, expected ${(asteptat.length - 2) / 2}`);
+      } catch (x) { rez.push({ name: 'the wallet code on chain', pass: null, detail: x.message }); }
+    }
   }
   const verdict = rez.some((c) => c.pass === false) ? 'INVALID' : rez.some((c) => c.pass === null) ? 'UNMEASURED' : 'VALID';
   return { verdict, checks: rez };
