@@ -243,7 +243,7 @@ function parseExtensions(seqEl, what) {
 
 export function parseCert(der) {
   const top = D.parse(der);
-  D.expect(top, D.TAG.SEQUENCE, 'certificat');
+  D.expect(top, D.TAG.SEQUENCE, 'certificate');
   const [tbsEl, algEl, sigEl, ...rest] = D.children(top);
   if (rest.length || !sigEl) throw new PkiError('DER', 'a certificate has exactly three parts');
   const t = D.children(D.expect(tbsEl, D.TAG.SEQUENCE, 'tbsCertificate'));

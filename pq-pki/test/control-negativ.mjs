@@ -32,7 +32,7 @@ const PLANTARI = [
   ['extensia critica necunoscuta ignorata', 'pki.mjs', '  for (const [id, x] of exts) if (x.critical && !EXT_STIUTE.has(id))', "  for (const [id, x] of exts) if (x.critical && !EXT_STIUTE.has(id) && Boolean(Number('0')))", 'extensie critica necunoscuta'],
   ['scopul (EKU) pe frunza ignorat', 'pki.mjs', '    if (L.eku && !L.eku.has(OID[purpose]))', "    if (L.eku && !L.eku.has(OID[purpose]) && Boolean(Number('0')))", 'scopul'],
   ['cheia privata scrisa in clar (PKCS#8)', 'pki.mjs', '  return pem(KEY_LABEL, D.seq(header, D.octets(tag), D.octets(ct)));', "  return key.export({ type: 'pkcs8', format: 'pem' });", 'linia de comanda'],
-  ['DER necanonic acceptat', 'der.mjs', "    if (l < 0x80) throw new Error('DER: lungime scurta scrisa in forma lunga (necanonica)');", "    if (l < 0x80 && Boolean(Number('0'))) throw new Error('DER: lungime scurta scrisa in forma lunga (necanonica)');", 'forma'],
+  ['DER necanonic acceptat', 'der.mjs', "    if (l < 0x80) throw new Error('DER: short length written in long form (non-canonical)');", "    if (l < 0x80 && Boolean(Number('0'))) throw new Error('DER: short length written in long form (non-canonical)');", 'forma'],
   // revizuirea din 2026-09-25
   ['[A1] scrypt coborat la N=2^10', 'pki.mjs', 'N: 2 ** 17,', 'N: 2 ** 10,', 'sigilarea cheii'],
   ['[A1] politica de parola redusa la 12 caractere (accepta aaaaaaaaaaaa)', 'pki.mjs', 'export function checkPassphrase(p) {', "export function checkPassphrase(p) { if (typeof p === 'string' && p.length >= 12 && Boolean(Number('1'))) return p;", 'politica de parola'],

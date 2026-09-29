@@ -1,0 +1,12 @@
+{
+  "name": "fixtura-manifest",
+  "version": "1.0.0",
+  "dependencies": {
+    "ethers": "^6.13.0",
+    "lodash": "^4.17.21",
+    "jsonwebtoken": "9.0.2"
+  },
+  "devDependencies": {
+    "@noble/post-quantum": "0.4.1"
+  }
+}
