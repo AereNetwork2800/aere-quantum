@@ -25,8 +25,10 @@ test, counts as a failure of the control. Results measured on 2026-09-29 (Node.j
 | pq-pki | 27/27 (`node test/proba.mjs`), each verdict compared with OpenSSL 3.5 | 22/22 (`node test/control-negativ.mjs`) |
 | crypto-inventory | 37/37 (`node test/proba.mjs`); cost on hostile input 8/8 linear (`node test/proba-timp.mjs`) | 18/18 (`node test/control-negativ.mjs`); cost 3/3 in this repository (`node test/control-negativ-timp.mjs`; its fourth case compares with version 0.1.0 from the development history and is skipped here) |
 
-Code comments, internal names, test names and control messages are in Romanian, and so are the two command words of the KMS
-HSM tool (explained in its README); error codes, error messages, exported names and documentation are in English.
+Code comments, most function and variable names (also many exported between the files of a component), test names and control
+messages are in Romanian, and so are the two command words of the KMS HSM tool (explained in its README). Error codes, error
+messages, the HTTP APIs, the inventory's module interface (`scan`, `buildCbom`, `renderSummary`, ...) and the documentation are
+in English.
 
 ## Licence
 
