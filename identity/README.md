@@ -2,7 +2,8 @@
 
 Post-quantum credentials with selective disclosure, bound to the holder's key, with delegation to devices, agents and short-lived
 session keys, revocation and an issuer status list. Everything verifies offline, by anyone, from the files alone. Node.js 24, no
-dependencies (`node:crypto` provides Ed25519 and ML-DSA-65, FIPS 204).
+dependencies (`node:crypto` provides Ed25519 and ML-DSA-65, FIPS 204). The same keys also issue and verify standard SD-JWT (IETF
+RFC 9901), below.
 
 ```
 node identity-cli.mjs keygen --out issuer.keys.json
@@ -38,7 +39,8 @@ credential or a delegation that names an id not derived from the keys it carries
 **Selective disclosure** works the way SD-JWT does (IETF RFC 9901), in a format of its own: each disclosable claim becomes
 `[salt, name, value]`, base64url-encoded; the issuer signs only the SHA-256 digests of those encodings (the `sd` list, sorted, with
 optional decoy digests so the number of claims is hidden), and the holder shows only the ones it picks. Claims that are not disclosable
-sit in the clear. This is not SD-JWT: the signatures are hybrid and the encoding is canonical JSON, so SD-JWT wallets do not read it.
+sit in the clear. This is not SD-JWT: the signatures are hybrid and the encoding is canonical JSON, so SD-JWT wallets do not read it
+(for standard SD-JWT from the same keys, see `sdjwt.mjs` below).
 It is also not a zero-knowledge proof: a shown claim is shown whole, so a birth date shows the date; an issuer that wants "over 18"
 issues `age_over_18: true` as its own claim.
 
@@ -142,6 +144,41 @@ the same signed and sealed message could otherwise be opened any number of times
 of the exchange. What it does not do: validate the IVMS101 schema (it carries the object as given and requires `originator` and
 `beneficiary`), find the beneficiary's VASP from an address (that is a discovery protocol's job), or say that a transfer is lawful.
 
+## SD-JWT, the IETF standard (`sdjwt.mjs`)
+
+The same issuer and holder keys, in the format of the standard: Selective Disclosure for JSON Web Tokens, IETF RFC 9901 (November
+2025), compact serialization. Checked against the RFC's own vectors, not against another SD-JWT library (below).
+
+```js
+import { issueSdJwt, presentSdJwt, verifySdJwt } from './sdjwt.mjs';
+// issuer: an issuer-signed JWT (digests of the disclosable claims in _sd, list elements as {"...": digest}, _sd_alg sha-256, the holder's
+// key in cnf.jwk) followed by the disclosures, joined by ~
+const { sdJwt } = issueSdJwt({ issuer, holder: holderPublicJwkOrKeys, claims, disclosable: ['given_name', 'age_over_18'],
+  arrayDisclosable: ['nationalities'], iss: 'https://issuer.example', exp, alg: 'EdDSA' });   // or alg: 'ML-DSA-65'
+// holder: keep only the chosen disclosures and add a Key Binding JWT (typ kb+jwt, aud, nonce, iat, sd_hash) signed with the holder key
+// a name reveals a top-level claim; { element, in } an element of the top-level list named (only that list)
+const shown = presentSdJwt({ sdJwt, reveal: ['age_over_18', { element: 'RO', in: 'nationalities' }], holder, audience, nonce });
+// verifier: the steps of RFC 9901 sections 7.1 and 7.3, with the issuer key the verifier chose (never one taken from the token);
+// its audience and nonce are required, exp is required, the token must be explicitly typed ...+sd-jwt (expectedTyp to change it)
+const r = verifySdJwt(shown, { issuerKey, audience, nonce, expectedIssuer: 'https://issuer.example' });   // { valid, reason, payload, disclosed, keyBinding }
+```
+
+Checked against the standard's own vectors (`fixturi-rfc9901.json`, extracted from RFC 9901 Section 5 and Appendix A.5; IETF code
+components, Revised BSD License): the digest of each of the ten example disclosures; the example SD-JWT, signed ES256 by someone
+else with the key in A.5, verifies and rebuilds every input claim; the example presentation with its Key Binding JWT verifies and
+gives exactly the processed payload printed in the RFC; the same presentation for another audience, another nonce, an hour late,
+with a disclosure removed or added after key binding, or with another issuer key, is refused.
+
+Algorithms: ES256 (the RFC examples), EdDSA / Ed25519 (RFC 8037; the key every AERE identity has) and ML-DSA-65 with the JWK key
+type AKP. The ML-DSA JOSE names come from the IETF draft `draft-ietf-cose-dilithium`, not yet a published standard, so a verifier
+that does not know them rejects an ML-DSA-65 SD-JWT; for today's libraries, issue with EdDSA. A hybrid (two signatures in one token)
+would need the general JWS JSON serialization and is not done here. The algorithm must match the key the verifier gives (no `none`,
+no algorithm confusion); a disclosure not bound to a digest, a digest seen twice, a disclosure naming `_sd`, `...` or `__proto__`, or
+one that overwrites a claim, or a claim named `__proto__` anywhere, is refused; the issuer refuses claim values that already carry SD-JWT
+structure (`_sd`, `_sd_alg`, `{"...": digest}`), which would let a holder disclose claims the issuer never saw; `exp` gets no allowance and `nbf`/`iat` get 60 s, as for AERE credentials. What it is not:
+SD-JWT VC (no `vct`, no type metadata), and no status list inside the token (revocation stays with the AERE credential's list).
+Checked against the RFC's vectors, not against another SD-JWT library: that is not measured.
+
 ## What it does not do
 
 It does not bind a key to hardware: a device key is a key like any other, and no TPM or secure-enclave attestation is checked here. It
@@ -158,6 +195,8 @@ node proba-conformitate.mjs          # 15: compliance policies judged on real pr
 node control-negativ-conformitate.mjs   # on a copy, each of 14 guards removed -> its own named test turns red
 node proba-travel-rule.mjs           # 19: two VASPs with registry credentials, the whole exchange, and each attack of the review
 node control-negativ-travel-rule.mjs    # on a copy, each of 19 guards removed -> its own named test turns red
+node proba-sdjwt.mjs                 # 22: the RFC 9901 vectors, SD-JWTs issued with AERE keys (EdDSA and ML-DSA-65), each attack
+node control-negativ-sdjwt.mjs       # on a copy, each of 28 guards removed -> its own named test turns red
 ```
 
 The envelope test needs the AIP-23 reference verifier (`AERE_VERIFY_PROOF=<verify-proof.mjs>`); without it that test is reported as
