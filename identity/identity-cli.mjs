@@ -12,6 +12,8 @@
 //   present  --cred cred.json --reveal a,b --presenter-keys k.json [--delegation d1.json ...] --audience A --nonce N --out p.json
 //   verify   --presentation p.json [--audience A --nonce N] [--trust-issuer id|pub.json ...] [--status-list l.json ...]
 //            [--revocation r.json ...] [--max-age S] [--json]
+//   comply   --presentation p.json --policy policy.json --audience A --nonce N [--status-list l.json ...] [--revocation r.json ...]
+//            [--record record.json] [--pseudonym-key-file k]      a compliance policy judged; the record carries no personal data
 // O valoare de --claim se citeste ca JSON daca e JSON (true, 42, {"a":1}), altfel ca text.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,7 +35,7 @@ const scrie = (f, o, privat = false) => {
 const lista = (v) => (v === '*' ? '*' : String(v).split(',').map((x) => x.trim()).filter(Boolean));
 const zile = (n) => new Date(Date.now() + Number(n) * 86400000).toISOString();
 
-function main() {
+async function main() {
   if (cmd === 'keygen') { const k = I.generateKeys(); scrie(cere('--out'), I.exportKeys(k), true); console.log(k.id); return 0; }
   if (cmd === 'pub') { const k = I.importKeys(citeste(cere('--keys'))); const o = get('--out'); if (o) scrie(o, k.public); else console.log(JSON.stringify(k.public)); return 0; }
   if (cmd === 'id') { const p = get('--pub') ? citeste(get('--pub')) : I.importKeys(citeste(cere('--keys'))).public; console.log(I.idOf(p)); return 0; }
@@ -90,8 +92,22 @@ function main() {
     }
     return r.valid ? 0 : 1;
   }
-  throw new Folosire('usage: identity-cli.mjs keygen|pub|id|issue|status-list|delegate|revoke|present|verify ... (see README.md)');
+  if (cmd === 'comply') {
+    // conformitatea fara supraveghere (conformitate.mjs): politica verificatorului judecata pe o prezentare; --record scrie
+    // inregistrarea (plic AIP-23 compliance) fara date personale, cu proof-kinds de langa (../proof-kinds)
+    const { checkCompliance, complianceEnvelope } = await import('./conformitate.mjs');
+    const r = checkCompliance(citeste(cere('--presentation')), citeste(cere('--policy')), { audience: cere('--audience'), nonce: cere('--nonce'),
+      statusLists: toate('--status-list').map(citeste), revocations: toate('--revocation').map(citeste) });
+    console.log(r.compliant ? `COMPLIANT with ${r.policyId} (${r.policyHash})` : `NOT COMPLIANT with ${r.policyId}:\n  ` + r.reasons.join('\n  '));
+    if (get('--record')) {
+      const { buildProof } = await import('../proof-kinds/proof-kinds.mjs');
+      const k = get('--pseudonym-key-file') ? fs.readFileSync(get('--pseudonym-key-file')) : null;
+      scrie(get('--record'), complianceEnvelope(r, { audience: get('--audience'), buildProof, pseudonymKey: k }));
+    }
+    return r.compliant ? 0 : 1;
+  }
+  throw new Folosire('usage: identity-cli.mjs keygen|pub|id|issue|status-list|delegate|revoke|present|verify|comply ... (see README.md)');
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { process.exitCode = main(); } catch (e) { console.error('error: ' + (e.message || e)); process.exitCode = e instanceof Folosire ? 2 : 1; }
+  main().then((c) => { process.exitCode = c; }, (e) => { console.error('error: ' + (e.message || e)); process.exitCode = e instanceof Folosire ? 2 : 1; });
 }
