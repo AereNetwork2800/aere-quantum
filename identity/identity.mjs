@@ -40,7 +40,8 @@ import zlib from 'node:zlib';
 export const VERSION = 1;
 export const ALG = 'ed25519+ml-dsa-65';
 const DOMENIU = 'aere-identity/v1/';
-const SCOPURI = new Set(['credential', 'presentation', 'delegation', 'revocation', 'status-list']);
+// 2026-09-30: si scopurile Travel Rule (travel-rule.mjs): legarea cheilor KEM de un VASP, mesajul, confirmarea
+const SCOPURI = new Set(['credential', 'presentation', 'delegation', 'revocation', 'status-list', 'kem-binding', 'travel-rule', 'travel-rule-receipt']);
 const REZERVATE = new Set(['__proto__', 'constructor', 'prototype']);
 const NUME = /^[A-Za-z_][A-Za-z0-9_.-]{0,63}$/;
 const ID = /^aere-id:[0-9a-f]{40}$/;
