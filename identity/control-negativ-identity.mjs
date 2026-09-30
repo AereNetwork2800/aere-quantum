@@ -63,7 +63,8 @@ const PLANTARI = [
   ['o lista stricata acuza credentialul', L, "verifyText('status-list', canonical(l.statement), l.signature, S.issuer.keys); } catch { return false; } });", "verifyText('status-list', canonical(l.statement), l.signature, S.issuer.keys); } catch (e) { throw e; } });", 'intrari stricate date verificatorului'],
   ['o revocare stricata acuza prezentarea', L, "try { canonical(R); } catch { nejudecat(`${et}: a revocation`, 'ignored: not readable'); continue; }", '', 'intrari stricate date verificatorului'],
   ['linia de comanda suprascrie o cheie', C, 'if (privat && fs.existsSync(f)) throw new Folosire(', 'if (false) throw new Folosire(', 'linia de comanda'],
-  ['verify din linia de comanda iese 0 si pe INVALID', C, 'return r.valid ? 0 : 1;', 'return 0;', 'linia de comanda'],
+  // 2026-09-30: tiparul poarta randul de dinainte, fiindca verify-sdjwt are si el `return r.valid ? 0 : 1;`
+  ['verify din linia de comanda iese 0 si pe INVALID', C, "JSON.stringify(r.claims));\n    }\n    return r.valid ? 0 : 1;", "JSON.stringify(r.claims));\n    }\n    return 0;", 'linia de comanda'],
 ];
 const FISIERE = [L, C, 'proba-identity.mjs'];
 function copie() {

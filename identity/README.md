@@ -163,6 +163,9 @@ const shown = presentSdJwt({ sdJwt, reveal: ['age_over_18', { element: 'RO', in:
 const r = verifySdJwt(shown, { issuerKey, audience, nonce, expectedIssuer: 'https://issuer.example' });   // { valid, reason, payload, disclosed, keyBinding }
 ```
 
+From the command line (the issuer key a public JWK, or the output of `pub`): `node identity-cli.mjs verify-sdjwt --sd-jwt token.txt --issuer-key issuer.pub.json
+--issuer-alg EdDSA --audience A --nonce N [--expected-issuer I] [--at T] [--json]`; Aere Cloud runs it behind `POST /v1/identity/sd-jwt/verify`.
+
 Checked against the standard's own vectors (`fixturi-rfc9901.json`, extracted from RFC 9901 Section 5 and Appendix A.5; IETF code
 components, Revised BSD License): the digest of each of the ten example disclosures; the example SD-JWT, signed ES256 by someone
 else with the key in A.5, verifies and rebuilds every input claim; the example presentation with its Key Binding JWT verifies and
@@ -195,7 +198,7 @@ node proba-conformitate.mjs          # 15: compliance policies judged on real pr
 node control-negativ-conformitate.mjs   # on a copy, each of 14 guards removed -> its own named test turns red
 node proba-travel-rule.mjs           # 19: two VASPs with registry credentials, the whole exchange, and each attack of the review
 node control-negativ-travel-rule.mjs    # on a copy, each of 19 guards removed -> its own named test turns red
-node proba-sdjwt.mjs                 # 22: the RFC 9901 vectors, SD-JWTs issued with AERE keys (EdDSA and ML-DSA-65), each attack
+node proba-sdjwt.mjs                 # 23: the RFC 9901 vectors, SD-JWTs issued with AERE keys (EdDSA and ML-DSA-65), each attack
 node control-negativ-sdjwt.mjs       # on a copy, each of 28 guards removed -> its own named test turns red
 ```
 
