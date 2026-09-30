@@ -108,7 +108,9 @@ and `POST /v1/compliance/check`, and each answer names the SHA-256 of the files 
 reproduces it.
 
 The record (`complianceEnvelope`) is an AIP-23 `compliance` envelope that carries no personal data: the policy's hash, the result, the
-digest of the presentation, and a pseudonym of the holder bound to this verifier. Without `--pseudonym-key-file` the pseudonym is a
+digest of the presentation's signed binding (which names, by hash, the credential, the disclosures, the delegation chain, the
+audience, the nonce and the time; an unsigned field added to the presentation does not change it), and a pseudonym of the holder
+bound to this verifier. Without `--pseudonym-key-file` the pseudonym is a
 SHA-256 over the holder's id and the audience, which anyone who knows both can recompute (it keeps the id out of the record, it does
 not hide it from them); with a key it is an HMAC only the verifier can recompute. The verifier keeps the record, and can notarize it
 for a time it does not choose, instead of keeping the data. What this is not: a zero-knowledge proof (a shown claim is shown whole;
@@ -152,8 +154,8 @@ line is reported as not judged. The private key files are written with mode 0600
 ```
 node proba-identity.mjs              # 44: the paths above, and each attack of the adversarial review as its own test
 node control-negativ-identity.mjs    # on a copy, each of 49 guards removed -> its own named test turns red
-node proba-conformitate.mjs          # 14: compliance policies judged on real presentations, the record without personal data, the command line
-node control-negativ-conformitate.mjs   # on a copy, each of 13 guards removed -> its own named test turns red
+node proba-conformitate.mjs          # 15: compliance policies judged on real presentations, the record without personal data, the command line
+node control-negativ-conformitate.mjs   # on a copy, each of 14 guards removed -> its own named test turns red
 node proba-travel-rule.mjs           # 19: two VASPs with registry credentials, the whole exchange, and each attack of the review
 node control-negativ-travel-rule.mjs    # on a copy, each of 19 guards removed -> its own named test turns red
 ```
