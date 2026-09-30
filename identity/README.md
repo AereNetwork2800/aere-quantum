@@ -19,7 +19,11 @@ node identity-cli.mjs verify --presentation presentation.json --audience https:/
 ```
 
 `verify` prints one line per check (`ok`, `FAIL`, or `--` for not judged, with the reason) and `VALID` or `INVALID`; it exits 0 on
-VALID, 1 on INVALID, 2 on a usage error. The claims it returns are the plain ones plus the ones the holder chose to show.
+VALID, 1 on INVALID, 2 on a usage error (a broken `--trust-issuer` or `--max-age` included). The claims it returns are the plain ones
+plus the ones the holder chose to show. `--json` prints the whole result as one object, with `subject` (type, credential, issuer,
+holder, presenter, number of delegations) when no check failed. `--at <RFC 3339 UTC time>` judges on that clock instead of now: the
+clock is the verifier's in any case, and a verdict given at one moment (by a service, for instance) can then be checked again later
+with the same result.
 
 ## What is signed, and by whom
 
@@ -93,6 +97,12 @@ every rule must hold. The policy's hash is recomputed from its normal form, so a
 node identity-cli.mjs comply --presentation p.json --policy policy.json --audience https://exchange.example --nonce <nonce> \
      --status-list list.json --record record.json [--pseudonym-key-file key]
 ```
+
+`comply --json [--with-record] [--at T]` prints the result and, with `--with-record`, the record in one object; with `--at` the
+record's time is T too, so the same command gives the same record byte for byte. It exits 0 compliant, 1 not compliant, 2 when the
+policy or an option is refused (with the reason). Aere Cloud runs this command line, unmodified, behind `POST /v1/identity/verify`
+and `POST /v1/compliance/check`, and each answer names the SHA-256 of the files that judged and the command, with `--at`, that
+reproduces it.
 
 The record (`complianceEnvelope`) is an AIP-23 `compliance` envelope that carries no personal data: the policy's hash, the result, the
 digest of the presentation, and a pseudonym of the holder bound to this verifier. Without `--pseudonym-key-file` the pseudonym is a
