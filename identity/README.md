@@ -120,7 +120,9 @@ import { generateKemKeys, bindKemKeys, acceptBeneficiary, sealMessage, openMessa
 ```
 
 `openMessage` refuses a message not signed by the originator it names, sealed for another VASP or other keys, older or newer than 300
-seconds on its clock, already received (`seen`), or whose originator is not proven a VASP. `travelRuleRecord` writes an AIP-23
+seconds on its clock, already received, or whose originator is not proven a VASP. The replay store `seen` is required (a `Set`, or
+any object with `has` and `add`, that keeps the ids for at least the 300 seconds): without one, `openMessage` opens nothing, since
+the same signed and sealed message could otherwise be opened any number of times. `travelRuleRecord` writes an AIP-23
 `compliance` envelope with no personal data and no amount: a pseudonymous transfer reference, the policy name, the result and a digest
 of the exchange. What it does not do: validate the IVMS101 schema (it carries the object as given and requires `originator` and
 `beneficiary`), find the beneficiary's VASP from an address (that is a discovery protocol's job), or say that a transfer is lawful.
@@ -139,8 +141,8 @@ node proba-identity.mjs              # 43: the paths above, and each attack of t
 node control-negativ-identity.mjs    # on a copy, each of 46 guards removed -> its own named test turns red
 node proba-conformitate.mjs          # 14: compliance policies judged on real presentations, the record without personal data, the command line
 node control-negativ-conformitate.mjs   # on a copy, each of 13 guards removed -> its own named test turns red
-node proba-travel-rule.mjs           # 18: two VASPs with registry credentials, the whole exchange, and each attack of the review
-node control-negativ-travel-rule.mjs    # on a copy, each of 18 guards removed -> its own named test turns red
+node proba-travel-rule.mjs           # 19: two VASPs with registry credentials, the whole exchange, and each attack of the review
+node control-negativ-travel-rule.mjs    # on a copy, each of 19 guards removed -> its own named test turns red
 ```
 
 The envelope test needs the AIP-23 reference verifier (`AERE_VERIFY_PROOF=<verify-proof.mjs>`); without it that test is reported as

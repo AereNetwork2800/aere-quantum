@@ -84,6 +84,8 @@ export function verificaConsistenta(d, { vechi, nou, semnatar = null }) {
     if (vechi.statement.treeSize !== d.firstSize || vechi.statement.rootHash !== d.firstRoot) return { ok: false, motiv: 'the proof does not start at the old head' };
     if (nou.statement.treeSize !== d.secondSize || nou.statement.rootHash !== d.secondRoot) return { ok: false, motiv: 'the proof does not end at the new head' };
     if (!verifyConsistency(d)) return { ok: false, motiv: `the new head (${d.secondSize}) does not extend the old one (${d.firstSize}): the history was rewritten` };
-    return { ok: true };
+    // B-25 (2026-09-30): cine semneaza fiecare cap se intoarce si se spune; fara `semnatar`, doua capete nesemnate (sau semnate de
+    // oricine) care se continua trec, si cititorul trebuie sa vada asta, nu doar "EXTENDS"
+    return { ok: true, semnatVechi: a.semnatDe, semnatNou: b.semnatDe };
   } catch (x) { return { ok: false, motiv: 'the proof cannot be read: ' + x.message }; }
 }

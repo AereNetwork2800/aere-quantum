@@ -103,14 +103,16 @@ and can be notarized. An inclusion proof carries the entry itself: the verifier 
 envelope, so an internal node cannot be passed off as an entry. A proof names a tree by its size and root; bind it to a head you
 received (`--head`), not to the numbers in the proof. Two heads of the same log with no consistency proof between them mean the
 history was rewritten. What it does not prove, as for the chain: that the entries are true (the host writes them), or that no
-other log with other heads was shown to someone else; whoever receives heads from both, or notarized heads, sees it.
+other log with other heads was shown to someone else; whoever receives heads from both, or notarized heads, sees it. A head is
+only as good as where you got it: without `--signer`, anyone can make two unsigned heads of an invented log that extend each
+other, so both verify commands then say whether each head is signed and by which key, and that no expected signer was checked.
 
 ## Tests
 
     node proba-sidecar.mjs              # 44 checks
     node control-negativ-sidecar.mjs    # puts each guard back to its absent form and requires the named check to fail
-    node proba-arbore.mjs               # 19: the tree (the reference roots of Certificate Transparency for 1..8 leaves, every proof up to 64 leaves, each attack)
-    node control-negativ-arbore.mjs     # 13 guards removed in a copy, each turns its named test red
+    node proba-arbore.mjs               # 20: the tree (the reference roots of Certificate Transparency for 1..8 leaves, every proof up to 64 leaves, each attack)
+    node control-negativ-arbore.mjs     # 14 guards removed in a copy, each turns its named test red
 
 `proba-sidecar.mjs` records runtime, deployment and envelope entries; checks that a modified entry breaks the chain at its
 seq, a changed hash is caught, and nothing is appended to a broken chain; that a chain **rebuilt from genesis** passes
