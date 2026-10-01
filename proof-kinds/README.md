@@ -13,7 +13,7 @@ const envelope = buildProof('runtime', { host, artifactContent, attested, matche
 A kind is a schema: its required fields, some of them digests, plus `createdAt`. Raw content given for a digest field is hashed
 (bytes as they are, strings as UTF-8, other values as their JSON text), and a value that is already a 32-byte digest is kept, so
 an envelope carries digests, never the raw content. A missing required field stops the build with an error instead of producing
-an incomplete envelope. Notarization and post-quantum finality come from AIP-23, not from this builder.
+an incomplete envelope. Notarization and the post-quantum certificate over it come from AIP-23, not from this builder.
 
 Test: `node proba-proof-kinds.mjs` (24 checks: every kind built and found `VALID` by the reference verifier, six negative
 controls such as content changed after hashing or a required field missing, no raw content in any envelope, bytes hashed as
