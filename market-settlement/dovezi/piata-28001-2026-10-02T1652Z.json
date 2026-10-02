@@ -1,0 +1,815 @@
+{
+ "la": "2026-10-02T16:46:56.361Z",
+ "chainId": 28001,
+ "rpc": "https://testnet-rpc.aere.network",
+ "fereastra": 90,
+ "scenarii": {
+  "S1": {
+   "spec": {
+    "task": "keccak-chain",
+    "seed": "0xbfcf8dae6e6f105b4e7ead898a4fdb0319745deb3d38042e3815d75805e1060d",
+    "iters": 20000
+   },
+   "pasi": [],
+   "jobId": 5,
+   "computeMs": 597,
+   "envelope": {
+    "v": 1,
+    "kind": "aere-proof-of-execution-attestation",
+    "statement": {
+     "v": 1,
+     "kind": "aere-proof-of-execution",
+     "inputHash": "0xf2a0d3e03521234fd6be921e346817e6f77e20db038ff5325318a2a5a47cfd25",
+     "outputHash": "0xeba5b6ff363f15d358926ab16bc4c7c8c979ec2d217868134810488304dde0be",
+     "programSha256": "0x1824b9e133c368fab195cb2f33e35bee78abdb4de7b03f0c377ac5af951eb9e0",
+     "program": "keccak-chain",
+     "exitCode": 0,
+     "createdAt": "2026-10-02T16:47:11.789Z"
+    },
+    "statementHash": "0xfffa43d50b6222a17f915d528f0f636b16882f736f357b8418d30dfec2f88200",
+    "notarization": {
+     "chainId": 28001,
+     "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+     "firstSeen": 1790959633,
+     "txHash": "0x86f094ae0ba1030b97060792344eda1b6018367dbf14088c6c2de1e5a4e2fc6e",
+     "block": 4446125
+    }
+   },
+   "date": {
+    "chainId": 28001,
+    "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+    "jobId": "5",
+    "constants": {
+     "arbiter": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+     "governance": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "arbitrationTimeout": 1209600,
+     "zkVerifier": "0x70099E62735500AA2F85B60C518551a57B202d54",
+     "pinnedProofSelector": "0x4388a21c"
+    },
+    "job": {
+     "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "0",
+     "providerBond": "0",
+     "specHash": "0xf2a0d3e03521234fd6be921e346817e6f77e20db038ff5325318a2a5a47cfd25",
+     "resultHash": "0xeba5b6ff363f15d358926ab16bc4c7c8c979ec2d217868134810488304dde0be",
+     "zkProgramVKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "mode": 0,
+     "status": 5,
+     "pqcSettlement": false,
+     "offchainResult": false,
+     "deadline": 1790960218,
+     "challengeWindow": 90,
+     "submittedAt": 1790959639,
+     "disputedAt": 0
+    },
+    "events": [
+     {
+      "name": "JobPosted",
+      "args": {
+       "id": "5",
+       "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000",
+       "mode": "0",
+       "specHash": "0xf2a0d3e03521234fd6be921e346817e6f77e20db038ff5325318a2a5a47cfd25",
+       "deadline": "1790960218",
+       "pqcSettlement": false
+      },
+      "blockNumber": 4446103,
+      "blockHash": "0xfc22d0155293bef0b5349507a2a45495de7d3baa37b1f9e5e482585d93ecdc3e",
+      "timestamp": 1790959620,
+      "txHash": "0x5178c7b523d9ad5516f5e649f50bc98c44aacd6c4564403ac6b7528a9e63791e",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     },
+     {
+      "name": "JobClaimed",
+      "args": {
+       "id": "5",
+       "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+       "providerBond": "4000000000000000"
+      },
+      "blockNumber": 4446113,
+      "blockHash": "0xd59b44a60e225a952c0ef940a62f6ebe7325dc4d75627161c329aa6f48bc9ce4",
+      "timestamp": 1790959626,
+      "txHash": "0xf46a947200113d014c3e8b0282267feb2882f0d8895ae4b13a72f1db20fa7ee3",
+      "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+      "logIndex": 0
+     },
+     {
+      "name": "ResultSubmitted",
+      "args": {
+       "id": "5",
+       "resultHash": "0xeba5b6ff363f15d358926ab16bc4c7c8c979ec2d217868134810488304dde0be",
+       "result": "0x7b22646967657374223a22307864346139306165303264396364623232353863373239633532636166613662613263623164306539323532326135313739313733383362366535386131323535222c226974657273223a32303030302c2273656564223a22307862666366386461653665366631303562346537656164383938613466646230333139373435646562336433383034326533383135643735383035653130363064222c227461736b223a226b656363616b2d636861696e227d"
+      },
+      "blockNumber": 4446136,
+      "blockHash": "0x7cedaf1f5da474b94c41fd0925f181459ff642fa449843886d94226daaf2650f",
+      "timestamp": 1790959639,
+      "txHash": "0xea128ff1992e39f6690ebfbfbd9896ff27bcea0db4b0070c32062d2de599d446",
+      "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+      "logIndex": 0
+     },
+     {
+      "name": "JobPaid",
+      "args": {
+       "id": "5",
+       "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000",
+       "bondReturned": "4000000000000000"
+      },
+      "blockNumber": 4446295,
+      "blockHash": "0x736c818d1833f0c88ccda5ec5101d392fd842af32a6b152018a085c7a75a7c5c",
+      "timestamp": 1790959733,
+      "txHash": "0x5e4bfedda879e4e016b7f4434f75da4a8af63ccc4cce285d714b9e56e453e65f",
+      "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+      "logIndex": 0
+     }
+    ],
+    "result": "0x7b22646967657374223a22307864346139306165303264396364623232353863373239633532636166613662613263623164306539323532326135313739313733383362366535386131323535222c226974657273223a32303030302c2273656564223a22307862666366386461653665366631303562346537656164383938613466646230333139373435646562336433383034326533383135643735383035653130363064222c227461736b223a226b656363616b2d636861696e227d",
+    "spec": {
+     "task": "keccak-chain",
+     "seed": "0xbfcf8dae6e6f105b4e7ead898a4fdb0319745deb3d38042e3815d75805e1060d",
+     "iters": 20000
+    },
+    "envelope": {
+     "v": 1,
+     "kind": "aere-proof-of-execution-attestation",
+     "statement": {
+      "v": 1,
+      "kind": "aere-proof-of-execution",
+      "inputHash": "0xf2a0d3e03521234fd6be921e346817e6f77e20db038ff5325318a2a5a47cfd25",
+      "outputHash": "0xeba5b6ff363f15d358926ab16bc4c7c8c979ec2d217868134810488304dde0be",
+      "programSha256": "0x1824b9e133c368fab195cb2f33e35bee78abdb4de7b03f0c377ac5af951eb9e0",
+      "program": "keccak-chain",
+      "exitCode": 0,
+      "createdAt": "2026-10-02T16:47:11.789Z"
+     },
+     "statementHash": "0xfffa43d50b6222a17f915d528f0f636b16882f736f357b8418d30dfec2f88200",
+     "notarization": {
+      "chainId": 28001,
+      "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+      "firstSeen": 1790959633,
+      "txHash": "0x86f094ae0ba1030b97060792344eda1b6018367dbf14088c6c2de1e5a4e2fc6e",
+      "block": 4446125
+     }
+    }
+   },
+   "judecata": {
+    "verdict": "VALID",
+    "motive": [],
+    "randuri": [
+     "2026-10-02T16:47:00.000Z #4446103 JobPosted by 0x86D6C684.. id=5 requester=0x86D6C684.. token=0x00000000.. reward=10000000000000000 mode=0 specHash=0xf2a0d3e0.. deadline=1790960218 pqcSettlement=false",
+     "2026-10-02T16:47:06.000Z #4446113 JobClaimed by 0xeC2261CE.. id=5 provider=0xeC2261CE.. providerBond=4000000000000000",
+     "2026-10-02T16:47:19.000Z #4446136 ResultSubmitted by 0xeC2261CE.. id=5 resultHash=0xeba5b6ff..",
+     "2026-10-02T16:48:53.000Z #4446295 JobPaid by 0x5521aC73.. id=5 provider=0xeC2261CE.. token=0x00000000.. reward=10000000000000000 bondReturned=4000000000000000"
+    ],
+    "status": "Paid",
+    "terminal": {
+     "status": "Paid",
+     "payee": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "amount": "10000000000000000",
+     "txHash": "0x5e4bfedda879e4e016b7f4434f75da4a8af63ccc4cce285d714b9e56e453e65f",
+     "blockHash": "0x736c818d1833f0c88ccda5ec5101d392fd842af32a6b152018a085c7a75a7c5c"
+    },
+    "replay": {
+     "recomputedHash": "0xeba5b6ff363f15d358926ab16bc4c7c8c979ec2d217868134810488304dde0be",
+     "providerRight": true
+    }
+   },
+   "verifyProof": {
+    "verdict": "VALID",
+    "statementHash": "0xfffa43d50b6222a17f915d528f0f636b16882f736f357b8418d30dfec2f88200",
+    "levels": [
+     {
+      "level": "form",
+      "state": "PASSED",
+      "detail": "kind=aere-proof-of-execution-attestation"
+     },
+     {
+      "level": "integrity",
+      "state": "PASSED",
+      "detail": "sha256(statement) == statementHash (0xfffa43d50b6222a1..)"
+     },
+     {
+      "level": "signature",
+      "state": "ABSENT",
+      "detail": "the envelope carries no signature"
+     },
+     {
+      "level": "finality",
+      "state": "PASSED",
+      "detail": "post-quantum: the state of block 4446303, the parent of anchor 4446304 whose post-quantum certificate verified here records this statementHash in AereNotary 0x70099e62735500aa2f85b60c518551a57b202d54 as first seen at 2026-10-02T16:47:13.000Z (1790959633); first seen in block 4446125, transaction 0x86f094ae0ba1030b.. (located through the endpoint's logs, not part of what is certified)"
+     }
+    ]
+   },
+   "chitanta": {
+    "v": 1,
+    "kind": "aere-proof-of-settlement-attestation",
+    "statement": {
+     "v": 1,
+     "kind": "aere-proof-of-settlement",
+     "instructionHash": "0xacad5a190c81f60a3051a56f2a7fad505abbbe86da6ffd130fc7f2f8964eceb9",
+     "txHash": "0x5e4bfedda879e4e016b7f4434f75da4a8af63ccc4cce285d714b9e56e453e65f",
+     "blockHash": "0x736c818d1833f0c88ccda5ec5101d392fd842af32a6b152018a085c7a75a7c5c",
+     "chainId": 28001,
+     "from": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+     "to": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "amount": "10000000000000000",
+     "asset": "native",
+     "createdAt": "2026-10-02T16:49:13.443Z"
+    },
+    "statementHash": "0xab6c8e8876816ff3fbaef7b3fc364ad3b4e94b98116ede3fdb982bff3b886786"
+   },
+   "chitantaVerdict": {
+    "verdict": "VALID",
+    "statementHash": "0xab6c8e8876816ff3fbaef7b3fc364ad3b4e94b98116ede3fdb982bff3b886786",
+    "levels": [
+     {
+      "level": "form",
+      "state": "PASSED",
+      "detail": "kind=aere-proof-of-settlement-attestation"
+     },
+     {
+      "level": "integrity",
+      "state": "PASSED",
+      "detail": "sha256(statement) == statementHash (0xab6c8e8876816ff3..)"
+     },
+     {
+      "level": "signature",
+      "state": "ABSENT",
+      "detail": "the envelope carries no signature"
+     },
+     {
+      "level": "finality",
+      "state": "ABSENT",
+      "detail": "no notarization claimed and no --rpc given"
+     }
+    ]
+   }
+  },
+  "S2": {
+   "spec": {
+    "task": "keccak-chain",
+    "seed": "0x5de2558627fcce6d953b1a70358f167c9b364fc944a45fe0741abc0c0b8d42ce",
+    "iters": 20000
+   },
+   "pasi": [],
+   "jobId": 6,
+   "date": {
+    "chainId": 28001,
+    "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+    "jobId": "6",
+    "constants": {
+     "arbiter": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+     "governance": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "arbitrationTimeout": 1209600,
+     "zkVerifier": "0x70099E62735500AA2F85B60C518551a57B202d54",
+     "pinnedProofSelector": "0x4388a21c"
+    },
+    "job": {
+     "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "0",
+     "providerBond": "0",
+     "specHash": "0x307e7d75c2de86416fd1df625fd5c00a12a4ff6257bea57871de8c7d47cf5a89",
+     "resultHash": "0x2dea74737284c05166223abbb28b3eaf367e8964a5a12bffa0ab4bd1e2b300ae",
+     "zkProgramVKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "mode": 0,
+     "status": 7,
+     "pqcSettlement": false,
+     "offchainResult": false,
+     "deadline": 1790960353,
+     "challengeWindow": 90,
+     "submittedAt": 1790959767,
+     "disputedAt": 1790959773
+    },
+    "events": [
+     {
+      "name": "JobPosted",
+      "args": {
+       "id": "6",
+       "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000",
+       "mode": "0",
+       "specHash": "0x307e7d75c2de86416fd1df625fd5c00a12a4ff6257bea57871de8c7d47cf5a89",
+       "deadline": "1790960353",
+       "pqcSettlement": false
+      },
+      "blockNumber": 4446332,
+      "blockHash": "0x373ef4cd4095e1db711ba4748c2a5bd2d78a26dd7892a98c14929aeb0b62cf1f",
+      "timestamp": 1790959755,
+      "txHash": "0xdf242547d54507d84bb9ac8d91ce24b65529d17940bd95504f5267ee74bdd92a",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     },
+     {
+      "name": "JobClaimed",
+      "args": {
+       "id": "6",
+       "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+       "providerBond": "4000000000000000"
+      },
+      "blockNumber": 4446342,
+      "blockHash": "0xa81e65065cd3c472cc571c64035031c66e975906a92e5b88acba4a6e08c9d7a1",
+      "timestamp": 1790959761,
+      "txHash": "0xfcfc913a260d29b519276a484199d372ed39aac81005166e5231025bf948d35b",
+      "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+      "logIndex": 0
+     },
+     {
+      "name": "ResultSubmitted",
+      "args": {
+       "id": "6",
+       "resultHash": "0x2dea74737284c05166223abbb28b3eaf367e8964a5a12bffa0ab4bd1e2b300ae",
+       "result": "0x7b22646967657374223a22307865656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565222c226974657273223a32303030302c2273656564223a22307835646532353538363237666363653664393533623161373033353866313637633962333634666339343461343566653037343161626330633062386434326365222c227461736b223a226b656363616b2d636861696e227d"
+      },
+      "blockNumber": 4446353,
+      "blockHash": "0xd4d23bd3f6d3883330ff25de0a81696c0e9ba473c5457b918c5aa82e55601777",
+      "timestamp": 1790959767,
+      "txHash": "0x5f921a8d67de79bfcfd4d77085fa220d5ecc4191631a7e4dc050e003e612c6c6",
+      "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+      "logIndex": 0
+     },
+     {
+      "name": "JobDisputed",
+      "args": {
+       "id": "6",
+       "challenger": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "bond": "4000000000000000",
+       "recomputedResultHash": "0xb37eb93d1b69a562f94bb2de482a0a4dd3e04493d3020cb29eeef8df82c713c3"
+      },
+      "blockNumber": 4446364,
+      "blockHash": "0xf6a3e7e6f51312f624cbed5251b0c5abe05f9bd2b1d255ec8fe65114d408311c",
+      "timestamp": 1790959773,
+      "txHash": "0x72c54a067ebf1341a588db66f61223a28d7f6977bc60ab8eff5e59e008ddf8de",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     },
+     {
+      "name": "JobSlashed",
+      "args": {
+       "id": "6",
+       "challenger": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "slashedProviderBond": "4000000000000000"
+      },
+      "blockNumber": 4446375,
+      "blockHash": "0xf5aa67bf1e48b8fc8a8ff44b794b0f9cd501f45d10b7979b7b5fdc37e9d70a9a",
+      "timestamp": 1790959780,
+      "txHash": "0x7b1916485981fef836d5f43c3d8c4528678931f78d4b3110859198c630e5e69f",
+      "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+      "logIndex": 0
+     },
+     {
+      "name": "DisputeResolved",
+      "args": {
+       "id": "6",
+       "providerWon": false
+      },
+      "blockNumber": 4446375,
+      "blockHash": "0xf5aa67bf1e48b8fc8a8ff44b794b0f9cd501f45d10b7979b7b5fdc37e9d70a9a",
+      "timestamp": 1790959780,
+      "txHash": "0x7b1916485981fef836d5f43c3d8c4528678931f78d4b3110859198c630e5e69f",
+      "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+      "logIndex": 1
+     }
+    ],
+    "result": "0x7b22646967657374223a22307865656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565222c226974657273223a32303030302c2273656564223a22307835646532353538363237666363653664393533623161373033353866313637633962333634666339343461343566653037343161626330633062386434326365222c227461736b223a226b656363616b2d636861696e227d",
+    "spec": {
+     "task": "keccak-chain",
+     "seed": "0x5de2558627fcce6d953b1a70358f167c9b364fc944a45fe0741abc0c0b8d42ce",
+     "iters": 20000
+    },
+    "envelope": null
+   },
+   "judecata": {
+    "verdict": "VALID",
+    "motive": [],
+    "randuri": [
+     "2026-10-02T16:49:15.000Z #4446332 JobPosted by 0x86D6C684.. id=6 requester=0x86D6C684.. token=0x00000000.. reward=10000000000000000 mode=0 specHash=0x307e7d75.. deadline=1790960353 pqcSettlement=false",
+     "2026-10-02T16:49:21.000Z #4446342 JobClaimed by 0xeC2261CE.. id=6 provider=0xeC2261CE.. providerBond=4000000000000000",
+     "2026-10-02T16:49:27.000Z #4446353 ResultSubmitted by 0xeC2261CE.. id=6 resultHash=0x2dea7473..",
+     "2026-10-02T16:49:33.000Z #4446364 JobDisputed by 0x86D6C684.. id=6 challenger=0x86D6C684.. bond=4000000000000000 recomputedResultHash=0xb37eb93d..",
+     "2026-10-02T16:49:40.000Z #4446375 JobSlashed by 0x5521aC73.. id=6 challenger=0x86D6C684.. slashedProviderBond=4000000000000000",
+     "2026-10-02T16:49:40.000Z #4446375 DisputeResolved by 0x5521aC73.. id=6 providerWon=false"
+    ],
+    "status": "Slashed",
+    "terminal": {
+     "status": "Slashed",
+     "payee": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "amount": "4000000000000000",
+     "refundedTo": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "txHash": "0x7b1916485981fef836d5f43c3d8c4528678931f78d4b3110859198c630e5e69f",
+     "blockHash": "0xf5aa67bf1e48b8fc8a8ff44b794b0f9cd501f45d10b7979b7b5fdc37e9d70a9a"
+    },
+    "replay": {
+     "recomputedHash": "0xb37eb93d1b69a562f94bb2de482a0a4dd3e04493d3020cb29eeef8df82c713c3",
+     "providerRight": false,
+     "challengerRecomputedRight": true
+    }
+   },
+   "gasResolve": "70471"
+  },
+  "S3": {
+   "spec": {
+    "task": "keccak-chain",
+    "seed": "0x53c2cdb3e3e6a740c9fd8800cca9d50ec84681b76f5547c2536090db7624b09d",
+    "iters": 20000
+   },
+   "pasi": [],
+   "jobId": 7,
+   "date": {
+    "chainId": 28001,
+    "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+    "jobId": "7",
+    "constants": {
+     "arbiter": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+     "governance": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "arbitrationTimeout": 1209600,
+     "zkVerifier": "0x70099E62735500AA2F85B60C518551a57B202d54",
+     "pinnedProofSelector": "0x4388a21c"
+    },
+    "job": {
+     "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "0",
+     "providerBond": "0",
+     "specHash": "0x33d4d459ac50fbf9089cfbbdf51416f7f9d8fd8794f03f4788bef4b679be0e06",
+     "resultHash": "0x20595189a5aae95406d466972f780d5b04408146e30afdcc66449836a67b240a",
+     "zkProgramVKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "mode": 0,
+     "status": 5,
+     "pqcSettlement": false,
+     "offchainResult": false,
+     "deadline": 1790960390,
+     "challengeWindow": 90,
+     "submittedAt": 1790959804,
+     "disputedAt": 1790959809
+    },
+    "events": [
+     {
+      "name": "JobPosted",
+      "args": {
+       "id": "7",
+       "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000",
+       "mode": "0",
+       "specHash": "0x33d4d459ac50fbf9089cfbbdf51416f7f9d8fd8794f03f4788bef4b679be0e06",
+       "deadline": "1790960390",
+       "pqcSettlement": false
+      },
+      "blockNumber": 4446395,
+      "blockHash": "0xdaec8217b35341244eb65c7a06bc6d817c44888c0e2c673d2278091e7c308a83",
+      "timestamp": 1790959791,
+      "txHash": "0x8c0ab87432b8e3e4b8a53f9ef3fd9d217e214f106ff637368ab75f0ed68c300d",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     },
+     {
+      "name": "JobClaimed",
+      "args": {
+       "id": "7",
+       "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+       "providerBond": "4000000000000000"
+      },
+      "blockNumber": 4446404,
+      "blockHash": "0x31141aeb86c3bc3f7f3e0b493aa69a2a4d2e1952c09181f2ed3bc8e32b062c97",
+      "timestamp": 1790959797,
+      "txHash": "0x78e05e10e9b9aca97b0e26ce9e868dd017b57fcce4248bf65701b06ed44d1d1a",
+      "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+      "logIndex": 0
+     },
+     {
+      "name": "ResultSubmitted",
+      "args": {
+       "id": "7",
+       "resultHash": "0x20595189a5aae95406d466972f780d5b04408146e30afdcc66449836a67b240a",
+       "result": "0x7b22646967657374223a22307838613832333664613464396231373164613863643538643832373738376535656539323739316533643262353665313537383163313938336363326464396531222c226974657273223a32303030302c2273656564223a22307835336332636462336533653661373430633966643838303063636139643530656338343638316237366635353437633235333630393064623736323462303964222c227461736b223a226b656363616b2d636861696e227d"
+      },
+      "blockNumber": 4446415,
+      "blockHash": "0x27d0fdbd6383be65aa8549cae7f87436255111ccb57597f92f0eb78a8c568d20",
+      "timestamp": 1790959804,
+      "txHash": "0xf4b8f42fa5cad3827bbe234348b687dfec24d0b3e55f5ae162d66891239353e8",
+      "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+      "logIndex": 0
+     },
+     {
+      "name": "JobDisputed",
+      "args": {
+       "id": "7",
+       "challenger": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "bond": "4000000000000000",
+       "recomputedResultHash": "0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "blockNumber": 4446425,
+      "blockHash": "0x42ff0ad6b3187d212824c078f5cbb09cae1f67e5d762b1500053d34188da73e4",
+      "timestamp": 1790959809,
+      "txHash": "0x8595234a75d21301720a71505d4aff1046b8a73171da9bf24d245b5512911cd2",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     },
+     {
+      "name": "JobPaid",
+      "args": {
+       "id": "7",
+       "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000",
+       "bondReturned": "4000000000000000"
+      },
+      "blockNumber": 4446436,
+      "blockHash": "0x0e01a68f00de85f42a89054e785755699653ca065746982b153565be3051c2fd",
+      "timestamp": 1790959815,
+      "txHash": "0x7eb96d3a9703668a275d233daeb829435e6eb08fdb30f9179f0ed806b2926e8e",
+      "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+      "logIndex": 0
+     },
+     {
+      "name": "DisputeResolved",
+      "args": {
+       "id": "7",
+       "providerWon": true
+      },
+      "blockNumber": 4446436,
+      "blockHash": "0x0e01a68f00de85f42a89054e785755699653ca065746982b153565be3051c2fd",
+      "timestamp": 1790959815,
+      "txHash": "0x7eb96d3a9703668a275d233daeb829435e6eb08fdb30f9179f0ed806b2926e8e",
+      "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+      "logIndex": 1
+     }
+    ],
+    "result": "0x7b22646967657374223a22307838613832333664613464396231373164613863643538643832373738376535656539323739316533643262353665313537383163313938336363326464396531222c226974657273223a32303030302c2273656564223a22307835336332636462336533653661373430633966643838303063636139643530656338343638316237366635353437633235333630393064623736323462303964222c227461736b223a226b656363616b2d636861696e227d",
+    "spec": {
+     "task": "keccak-chain",
+     "seed": "0x53c2cdb3e3e6a740c9fd8800cca9d50ec84681b76f5547c2536090db7624b09d",
+     "iters": 20000
+    },
+    "envelope": null
+   },
+   "judecata": {
+    "verdict": "VALID",
+    "motive": [],
+    "randuri": [
+     "2026-10-02T16:49:51.000Z #4446395 JobPosted by 0x86D6C684.. id=7 requester=0x86D6C684.. token=0x00000000.. reward=10000000000000000 mode=0 specHash=0x33d4d459.. deadline=1790960390 pqcSettlement=false",
+     "2026-10-02T16:49:57.000Z #4446404 JobClaimed by 0xeC2261CE.. id=7 provider=0xeC2261CE.. providerBond=4000000000000000",
+     "2026-10-02T16:50:04.000Z #4446415 ResultSubmitted by 0xeC2261CE.. id=7 resultHash=0x20595189..",
+     "2026-10-02T16:50:09.000Z #4446425 JobDisputed by 0x86D6C684.. id=7 challenger=0x86D6C684.. bond=4000000000000000 recomputedResultHash=0xdddddddd..",
+     "2026-10-02T16:50:15.000Z #4446436 JobPaid by 0x5521aC73.. id=7 provider=0xeC2261CE.. token=0x00000000.. reward=10000000000000000 bondReturned=4000000000000000",
+     "2026-10-02T16:50:15.000Z #4446436 DisputeResolved by 0x5521aC73.. id=7 providerWon=true"
+    ],
+    "status": "Paid",
+    "terminal": {
+     "status": "Paid",
+     "payee": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "amount": "10000000000000000",
+     "txHash": "0x7eb96d3a9703668a275d233daeb829435e6eb08fdb30f9179f0ed806b2926e8e",
+     "blockHash": "0x0e01a68f00de85f42a89054e785755699653ca065746982b153565be3051c2fd"
+    },
+    "replay": {
+     "recomputedHash": "0x20595189a5aae95406d466972f780d5b04408146e30afdcc66449836a67b240a",
+     "providerRight": true,
+     "challengerRecomputedRight": false
+    }
+   }
+  },
+  "S4": {
+   "spec": {
+    "task": "keccak-chain",
+    "seed": "0xd2356607ad7de44861e4098fc8de3628ab454527539afeb302e6cbc03450d500",
+    "iters": 20000
+   },
+   "pasi": [],
+   "jobId": 8,
+   "date": {
+    "chainId": 28001,
+    "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+    "jobId": "8",
+    "constants": {
+     "arbiter": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+     "governance": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "arbitrationTimeout": 1209600,
+     "zkVerifier": "0x70099E62735500AA2F85B60C518551a57B202d54",
+     "pinnedProofSelector": "0x4388a21c"
+    },
+    "job": {
+     "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "0",
+     "providerBond": "0",
+     "specHash": "0xe39172c8a9a6c56862bc48d25c2b20f56c585d165d8140b9cd18da9784f1f5cd",
+     "resultHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "zkProgramVKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "mode": 0,
+     "status": 6,
+     "pqcSettlement": false,
+     "offchainResult": false,
+     "deadline": 1790959871,
+     "challengeWindow": 90,
+     "submittedAt": 0,
+     "disputedAt": 0
+    },
+    "events": [
+     {
+      "name": "JobPosted",
+      "args": {
+       "id": "8",
+       "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000",
+       "mode": "0",
+       "specHash": "0xe39172c8a9a6c56862bc48d25c2b20f56c585d165d8140b9cd18da9784f1f5cd",
+       "deadline": "1790959871",
+       "pqcSettlement": false
+      },
+      "blockNumber": 4446456,
+      "blockHash": "0x4f912d1702c83e1c6fdd864b75471c8f30a69f37d8decdbf121415285c94492f",
+      "timestamp": 1790959827,
+      "txHash": "0x2129c617c59cf4fce4f0bb03cfd4d1d97ff2ea256be637f553dd63093dc2cee9",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     },
+     {
+      "name": "JobClaimed",
+      "args": {
+       "id": "8",
+       "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+       "providerBond": "4000000000000000"
+      },
+      "blockNumber": 4446459,
+      "blockHash": "0x5e3fb425890cf5d8e65b0992db0b872cb06b62df2d3dbe404b1e73b805891df6",
+      "timestamp": 1790959829,
+      "txHash": "0x351e7248fc153fd6f46f1d5fd2480ec6428b1ce351b35232b9099d5e1cd6aec3",
+      "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+      "logIndex": 0
+     },
+     {
+      "name": "JobRefunded",
+      "args": {
+       "id": "8",
+       "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000"
+      },
+      "blockNumber": 4446540,
+      "blockHash": "0x269e3df7ecdcc85db01e702814eb766d235233eee90c0182179ddf7307c32cab",
+      "timestamp": 1790959877,
+      "txHash": "0xf041b9338843a0727acca19c794d940ec7d13df17dd17d88cc1c48da740c0a03",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     }
+    ],
+    "result": null,
+    "spec": {
+     "task": "keccak-chain",
+     "seed": "0xd2356607ad7de44861e4098fc8de3628ab454527539afeb302e6cbc03450d500",
+     "iters": 20000
+    },
+    "envelope": null
+   },
+   "judecata": {
+    "verdict": "VALID",
+    "motive": [],
+    "randuri": [
+     "2026-10-02T16:50:27.000Z #4446456 JobPosted by 0x86D6C684.. id=8 requester=0x86D6C684.. token=0x00000000.. reward=10000000000000000 mode=0 specHash=0xe39172c8.. deadline=1790959871 pqcSettlement=false",
+     "2026-10-02T16:50:29.000Z #4446459 JobClaimed by 0xeC2261CE.. id=8 provider=0xeC2261CE.. providerBond=4000000000000000",
+     "2026-10-02T16:51:17.000Z #4446540 JobRefunded by 0x86D6C684.. id=8 requester=0x86D6C684.. token=0x00000000.. reward=10000000000000000"
+    ],
+    "status": "Refunded",
+    "terminal": {
+     "status": "Refunded",
+     "payee": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "amount": "10000000000000000",
+     "txHash": "0xf041b9338843a0727acca19c794d940ec7d13df17dd17d88cc1c48da740c0a03",
+     "blockHash": "0x269e3df7ecdcc85db01e702814eb766d235233eee90c0182179ddf7307c32cab"
+    },
+    "replay": null
+   }
+  },
+  "S5": {
+   "spec": {
+    "task": "keccak-chain",
+    "seed": "0x7fbe35a5bee832d3c35f100c82ebcc863a4d17ee1be045b5dfaba46aa4b93322",
+    "iters": 20000
+   },
+   "pasi": [],
+   "jobId": 9,
+   "date": {
+    "chainId": 28001,
+    "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+    "jobId": "9",
+    "constants": {
+     "arbiter": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+     "governance": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "arbitrationTimeout": 1209600,
+     "zkVerifier": "0x70099E62735500AA2F85B60C518551a57B202d54",
+     "pinnedProofSelector": "0x4388a21c"
+    },
+    "job": {
+     "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "provider": "0x0000000000000000000000000000000000000000",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "0",
+     "providerBond": "0",
+     "specHash": "0xac9d0a395f1ae6e8ca7adebdd44e4454000c349e80feba2c16dc3e0749c9a9b7",
+     "resultHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "zkProgramVKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "mode": 0,
+     "status": 6,
+     "pqcSettlement": false,
+     "offchainResult": false,
+     "deadline": 1790959916,
+     "challengeWindow": 90,
+     "submittedAt": 0,
+     "disputedAt": 0
+    },
+    "events": [
+     {
+      "name": "JobPosted",
+      "args": {
+       "id": "9",
+       "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000",
+       "mode": "0",
+       "specHash": "0xac9d0a395f1ae6e8ca7adebdd44e4454000c349e80feba2c16dc3e0749c9a9b7",
+       "deadline": "1790959916",
+       "pqcSettlement": false
+      },
+      "blockNumber": 4446558,
+      "blockHash": "0xb3512a658a8969ec6e6516d19c9bd9d2c99134cc3d654ba5afac6da85ffe363f",
+      "timestamp": 1790959888,
+      "txHash": "0x5aba1b174fd5948b8ff555f0b4d4584607145914eec3ed1bdde00072d31ee1af",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     },
+     {
+      "name": "JobRefunded",
+      "args": {
+       "id": "9",
+       "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+       "token": "0x0000000000000000000000000000000000000000",
+       "reward": "10000000000000000"
+      },
+      "blockNumber": 4446614,
+      "blockHash": "0x6cb797489059f864e1e57a687cde487c0f8765945688cd673879c36e8be7e0e3",
+      "timestamp": 1790959920,
+      "txHash": "0xe13b6cdbb7bb49c2d74235eb3c014f793a9d62df079235a19adbe9c66020de21",
+      "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+      "logIndex": 0
+     }
+    ],
+    "result": null,
+    "spec": {
+     "task": "keccak-chain",
+     "seed": "0x7fbe35a5bee832d3c35f100c82ebcc863a4d17ee1be045b5dfaba46aa4b93322",
+     "iters": 20000
+    },
+    "envelope": null
+   },
+   "judecata": {
+    "verdict": "VALID",
+    "motive": [],
+    "randuri": [
+     "2026-10-02T16:51:28.000Z #4446558 JobPosted by 0x86D6C684.. id=9 requester=0x86D6C684.. token=0x00000000.. reward=10000000000000000 mode=0 specHash=0xac9d0a39.. deadline=1790959916 pqcSettlement=false",
+     "2026-10-02T16:52:00.000Z #4446614 JobRefunded by 0x86D6C684.. id=9 requester=0x86D6C684.. token=0x00000000.. reward=10000000000000000"
+    ],
+    "status": "Refunded",
+    "terminal": {
+     "status": "Refunded",
+     "payee": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "amount": "10000000000000000",
+     "txHash": "0xe13b6cdbb7bb49c2d74235eb3c014f793a9d62df079235a19adbe9c66020de21",
+     "blockHash": "0x6cb797489059f864e1e57a687cde487c0f8765945688cd673879c36e8be7e0e3"
+    },
+    "replay": null
+   }
+  }
+ },
+ "desfasurare": {
+  "chainId": 28001,
+  "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+  "deployTx": "0x8f45502e40a71d45550756fdcb3e4ed3af0532134212704f161fd2c4004d8ae2",
+  "block": 4445446,
+  "args": {
+   "ZK_VERIFIER": "0x70099E62735500AA2F85B60C518551a57B202d54",
+   "PINNED_PROOF_SELECTOR": "0x4388a21c",
+   "ARBITER": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+   "GOVERNANCE": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF"
+  },
+  "artifactSourceSha256": "0x6db4d53dffb0afd79cfb41f973ac4d2ca82589ab7bdd206296b66b4c72dd4fe4",
+  "at": "2026-10-02T16:40:39.149Z",
+  "codeOk": true
+ },
+ "rezumat": {
+  "verzi": 20,
+  "rosii": 0
+ }
+}
