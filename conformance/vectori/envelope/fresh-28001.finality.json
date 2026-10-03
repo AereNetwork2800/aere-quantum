@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "envelope/fresh-28001.finality",
+ "artifact": "envelope",
+ "title": "the same envelope claims a notarization the chain does not hold",
+ "source": "derived from envelope/fresh-28001.valid",
+ "requires": [
+  "rpc-28001"
+ ],
+ "exercises": [
+  "envelope.finality",
+  "envelope.form",
+  "envelope.integrity"
+ ],
+ "base": "envelope/fresh-28001.valid",
+ "mutation": {
+  "op": "add",
+  "path": [
+   "envelope",
+   "notarization"
+  ],
+  "value": {
+   "chainId": 28001
+  }
+ },
+ "input": {
+  "envelope": {
+   "v": 1,
+   "kind": "aere-proof-of-data-attestation",
+   "statement": {
+    "v": 1,
+    "kind": "aere-proof-of-data",
+    "sha256": "0xb77944195dabe43e90c675cc0cdf281a63bc642859b32f9779cd359d79d5d699",
+    "name": "conformance-fresh",
+    "createdAt": "2026-10-03T09:33:28.671Z"
+   },
+   "statementHash": "0x542f165753e134e1969f43a50c88cf726db62358e5e1a5341c22570c1181377e",
+   "notarization": {
+    "chainId": 28001
+   }
+  },
+  "chain": 28001
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "envelope.finality"
+  ],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "FAILED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "dataset-consistency/v1-v2.valid",
+ "artifact": "dataset-consistency",
+ "title": "version 1 is a prefix of version 2",
+ "source": "producer (verifiable-data), random salts, generated 2026-10-03T09:33:28.671Z",
+ "requires": [],
+ "exercises": [
+  "dataset.commitment",
+  "dataset.consistency"
+ ],
+ "base": null,
+ "mutation": null,
+ "input": {
+  "proof": {
+   "v": 1,
+   "kind": "aere-verifiable-consistency",
+   "name": "conformance",
+   "from": {
+    "version": 1,
+    "commitmentHash": "0xcea41f8f24fd00aa268619aac5c49b184e5971648db52fb514efdf5f0686d9aa"
+   },
+   "to": {
+    "version": 2,
+    "commitmentHash": "0x4cd24b27c6c17493766099e86e188abfa3ac25d5e28a86e48792d20962a3486d"
+   },
+   "proof": {
+    "firstSize": 12,
+    "secondSize": 16,
+    "firstRoot": "0x513d3a071b8b56ce6d9d3d90ce4df590a9442330e8d52e249293a018935d3d64",
+    "secondRoot": "0x7b5bc02c63e970752f38d69995e4771ef596b56a640fc9addef32d570970be68",
+    "path": [
+     "0xaa5a00c12fedc13a01a588cd3a41470e0fcaf2a5ee7b1dc27ffa5b4ff7a3311b",
+     "0xa06921f7770369ac27071f0fd2db808b66a643605278b92c06cabefffa234084",
+     "0x130f443c7aa19dcb7d32586835a4260e4f181c1a36a43083e0e15d6aa4a41ecc"
+    ]
+   }
+  },
+  "older": {
+   "v": 1,
+   "format": "aere-verifiable-dataset-1",
+   "name": "conformance",
+   "version": 1,
+   "size": 12,
+   "logRoot": "0x513d3a071b8b56ce6d9d3d90ce4df590a9442330e8d52e249293a018935d3d64",
+   "createdAt": "2026-10-03T00:00:00.000Z",
+   "indexes": {
+    "age": {
+     "root": "0x8230b920edb9caf2223720db4b6550eab36ea116664a6b33726704711e0e3b44",
+     "size": 12
+    },
+    "country": {
+     "root": "0x4eec0d2495e0fe6ce17aad46e3d38058cba5f4ff88f0a565299b37cda61efba7",
+     "size": 12
+    }
+   },
+   "previous": null
+  },
+  "newer": {
+   "v": 1,
+   "format": "aere-verifiable-dataset-1",
+   "name": "conformance",
+   "version": 2,
+   "size": 16,
+   "logRoot": "0x7b5bc02c63e970752f38d69995e4771ef596b56a640fc9addef32d570970be68",
+   "createdAt": "2026-10-03T00:01:00.000Z",
+   "indexes": {
+    "age": {
+     "root": "0xfc641a2eadd7d876f9b4fe284dac094fb83543cf43a2c2f80e88f6d9e98114a7",
+     "size": 16
+    },
+    "country": {
+     "root": "0x5be9a95a39966382ab8d83179ae93380d723d49eff2f3b76a290a72a8ee60149",
+     "size": 16
+    }
+   },
+   "previous": "0xcea41f8f24fd00aa268619aac5c49b184e5971648db52fb514efdf5f0686d9aa"
+  }
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

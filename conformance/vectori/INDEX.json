@@ -1,0 +1,1044 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector-index",
+ "count": 122,
+ "artifacts": {
+  "envelope": 54,
+  "payment-risk": 11,
+  "payment-receipt": 10,
+  "market-timeline": 25,
+  "dataset-record": 6,
+  "dataset-answer": 11,
+  "dataset-consistency": 3,
+  "dataset-sample": 2
+ },
+ "offline": 117,
+ "online": 5,
+ "rules": {
+  "dataset.commitment": [
+   "dataset-record/r5.commitment",
+   "dataset-answer/age-30-45.commitment",
+   "dataset-answer/age-30-45.index-size",
+   "dataset-consistency/v1-v2.commitment"
+  ],
+  "dataset.completeness": [
+   "dataset-answer/age-30-45.completeness",
+   "dataset-answer/age-30-45.completeness-last",
+   "dataset-answer/age-30-45.completeness-first"
+  ],
+  "dataset.consistency": [
+   "dataset-consistency/v1-v2.consistency"
+  ],
+  "dataset.field": [
+   "dataset-record/r5.field",
+   "dataset-record/r5.field-no-salt"
+  ],
+  "dataset.form": [
+   "dataset-record/r5.form"
+  ],
+  "dataset.inclusion": [
+   "dataset-record/r5.inclusion"
+  ],
+  "dataset.index": [
+   "dataset-answer/age-30-45.index-undisclosed",
+   "dataset-answer/age-30-45.index"
+  ],
+  "dataset.order": [
+   "dataset-answer/two-records.order"
+  ],
+  "dataset.range": [
+   "dataset-answer/age-30-45.range"
+  ],
+  "dataset.sample": [
+   "dataset-sample/four-of-sixteen.sample"
+  ],
+  "envelope.finality": [
+   "envelope/fresh-28001.finality"
+  ],
+  "envelope.form": [
+   "envelope/data.form",
+   "envelope/execution.form",
+   "envelope/identity.form",
+   "envelope/compliance.form",
+   "envelope/runtime.form",
+   "envelope/location.form",
+   "envelope/device.form",
+   "envelope/payment.form",
+   "envelope/ownership.form",
+   "envelope/time.form",
+   "envelope/block.form",
+   "envelope/authorization.form",
+   "envelope/settlement.form",
+   "envelope/provenance.form",
+   "envelope/ai.form",
+   "envelope/agent-decision.form"
+  ],
+  "envelope.integrity": [
+   "envelope/data.integrity",
+   "envelope/execution.integrity",
+   "envelope/identity.integrity",
+   "envelope/compliance.integrity",
+   "envelope/runtime.integrity",
+   "envelope/location.integrity",
+   "envelope/device.integrity",
+   "envelope/payment.integrity",
+   "envelope/ownership.integrity",
+   "envelope/time.integrity",
+   "envelope/block.integrity",
+   "envelope/authorization.integrity",
+   "envelope/settlement.integrity",
+   "envelope/provenance.integrity",
+   "envelope/ai.integrity",
+   "envelope/agent-decision.integrity",
+   "market-timeline/s1.proof-other-result"
+  ],
+  "envelope.signature": [
+   "envelope/signed-head.signature"
+  ],
+  "market.arbiter": [
+   "market-timeline/s2.arbiter",
+   "market-timeline/s3.arbiter-no-dispute"
+  ],
+  "market.complete": [
+   "market-timeline/s3.arbiter-no-dispute",
+   "market-timeline/s4.complete-claim",
+   "market-timeline/s1.complete-submission"
+  ],
+  "market.deadline": [
+   "market-timeline/s2.deadline-submitted",
+   "market-timeline/s4.deadline",
+   "market-timeline/s1.deadline"
+  ],
+  "market.form": [
+   "market-timeline/s5.form"
+  ],
+  "market.payout": [
+   "market-timeline/s2.payout",
+   "market-timeline/s3.payout",
+   "market-timeline/s4.payout"
+  ],
+  "market.posting": [
+   "market-timeline/s2.posting"
+  ],
+  "market.proof": [
+   "market-timeline/s1.proof-late",
+   "market-timeline/s1.proof-other-result"
+  ],
+  "market.replay": [
+   "market-timeline/s3.replay"
+  ],
+  "market.result": [
+   "market-timeline/s2.result"
+  ],
+  "market.window": [
+   "market-timeline/s2.window",
+   "market-timeline/s1.window"
+  ],
+  "receipt.amount": [
+   "payment-receipt/company-p1.amount"
+  ],
+  "receipt.binding": [
+   "payment-receipt/company-p1.binding"
+  ],
+  "receipt.chain": [
+   "payment-receipt/company-p1.chain"
+  ],
+  "receipt.policy": [
+   "payment-receipt/company-p1.policy"
+  ],
+  "receipt.risk": [
+   "payment-receipt/company-p1.policy",
+   "payment-receipt/company-p1.risk",
+   "payment-receipt/company-p1.risk-other-payment",
+   "payment-receipt/company-p1.risk-other-rate"
+  ],
+  "risk.asset": [
+   "payment-risk/company-p1.asset"
+  ],
+  "risk.counterparty": [
+   "payment-risk/company-p1.counterparty"
+  ],
+  "risk.form": [
+   "payment-risk/company-p1.form",
+   "payment-risk/company-p1.form-amount",
+   "payment-risk/company-p1.form-time",
+   "payment-risk/company-p1.form-history"
+  ],
+  "risk.limit": [
+   "payment-risk/company-p1.limit"
+  ],
+  "risk.rate": [
+   "payment-risk/company-p1.rate",
+   "payment-risk/company-p1.rate-number"
+  ],
+  "risk.window": [
+   "payment-risk/company-p1.window"
+  ]
+ },
+ "vectors": [
+  {
+   "id": "envelope/data.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x7f1b33900be4fe79cf7b17fbb7a0a29e841b33d91e108ac70234c1c6953d339a"
+  },
+  {
+   "id": "envelope/data.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7545400ec21cb1b97037700621f509f04d46dfc02ec08f8479ceace5cf8b21b1"
+  },
+  {
+   "id": "envelope/data.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8b90678bf03cd5375f7c9f01c146361982652fc14265120813cbc61866cee261"
+  },
+  {
+   "id": "envelope/execution.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x515475eae544bd0c0465dbae4c24ecc0a441aad44f635eccff6f2c910aa65905"
+  },
+  {
+   "id": "envelope/execution.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb1c40c3b38084c540bc70000fde3066e318f48f434ef6b84126afbd4789fd0a3"
+  },
+  {
+   "id": "envelope/execution.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8097c39dfa488fb235789fa6914f9950a92bee3d6afd54438c00c340a718dd23"
+  },
+  {
+   "id": "envelope/identity.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x1762307de5ffbb32112991923139d0fb483fcf8b931284f9a1ad722b48b5ff4d"
+  },
+  {
+   "id": "envelope/identity.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8cfb265b04fc0f594b5674325c195501cb8d638bb9b871f8758740f2eb6a0ba5"
+  },
+  {
+   "id": "envelope/identity.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5dc9b78d1c18f41864705022064da9bd7d65ac101aff55c0e6a9fa62f9f1d550"
+  },
+  {
+   "id": "envelope/compliance.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xba3d9c117f4026bdea0fe5ff47c1027eaf9ac18922ce0ae2a1a28077794829da"
+  },
+  {
+   "id": "envelope/compliance.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x62f7a4a0aae55b49436057fef69e14fc7e8dc01e452ecb4b739c99894a07eb9e"
+  },
+  {
+   "id": "envelope/compliance.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x76d7bdff2a662106e2272203d2b9f918fcd8358e9ed180419d6173ab4fd07e3e"
+  },
+  {
+   "id": "envelope/runtime.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2e2bca419082af752b7a9660b5fadc5de25f6d999ae75d69aa3c938a87505a66"
+  },
+  {
+   "id": "envelope/runtime.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc697c7687c1988eee5ade7d264df232aeafc4400c826de0b39ac374f399ceba0"
+  },
+  {
+   "id": "envelope/runtime.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xae8a24d292fb99f47ecc38c7d4cf6914c967dfdaefb8e0248aa8839a4f5fae57"
+  },
+  {
+   "id": "envelope/location.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x045b28f14fa0ea492ec5e39f0817c54d24139a0f89c4717d0e976de37724e280"
+  },
+  {
+   "id": "envelope/location.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1210e24deff93a5594ede8f92b75d424fd68d615f25c1f594bde4da4be790f1a"
+  },
+  {
+   "id": "envelope/location.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc1321de813ec1e44da1fceb4c3826231dc25b39417236a1948abb21578ea4d7c"
+  },
+  {
+   "id": "envelope/device.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xa018bdcec72a25e71028bddddba86ed8841b5881038747e0c29c9b9f51bd7b68"
+  },
+  {
+   "id": "envelope/device.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5c00dfdff6fca05e8cb3e7f57ff928a5324b86a6d2013a31b950635337a9eb89"
+  },
+  {
+   "id": "envelope/device.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x04c6ea28fe557d4cc72de80b773a735c94f361faae345373d57a76e38071ce78"
+  },
+  {
+   "id": "envelope/payment.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xd5225e273bfac5ccbac1f0510eaa98f2be89a9bf01e3c892511dab044f6affce"
+  },
+  {
+   "id": "envelope/payment.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb64cd13c951cb16e60a6e0484a227cc6e31f83e4284182989bb73fda859e7778"
+  },
+  {
+   "id": "envelope/payment.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x221e8a5b77c1fe4d5ffb17354df5ad3c2a6e456eb5b4f0b911b143e1bb32d327"
+  },
+  {
+   "id": "envelope/ownership.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x508e0fcbbaa30ee2df46a28b608b656df663c1c9e4ea320c31d3d9e1f860c66e"
+  },
+  {
+   "id": "envelope/ownership.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe1b32b71b889e970eca12fe7d53405ee4ecc705ba2c0129c67a9fd908856c439"
+  },
+  {
+   "id": "envelope/ownership.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x60f34b7e7b6732431fed3cca804db97157f40eb6959e6289960b93b9bfa58b0d"
+  },
+  {
+   "id": "envelope/time.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xad5b809734428e60a9ce9250c33a1c1b0825743baf96bd4e2dadac1978c34a36"
+  },
+  {
+   "id": "envelope/time.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x295d33eac95634b7a950c008c2e80dd434bb0949d0631c58a6aa6fc01ddc1229"
+  },
+  {
+   "id": "envelope/time.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9e6d1dbf1341e2b274f981bd21f6ac663b19f70e888aee7cefcbbcfa0022e5f0"
+  },
+  {
+   "id": "envelope/block.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x7646634630ca18fedad721154bf9ad81f004318e21aab64e4af9ce21d9313eca"
+  },
+  {
+   "id": "envelope/block.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x89739a29dfa64898a519af6c0d9b0c6bf117a153dcf9f8a5589a75a0de6c78ec"
+  },
+  {
+   "id": "envelope/block.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5f4b2641fee2e74ee5c4686330c9bbf82973446c4c0190fea125114ee9e3d325"
+  },
+  {
+   "id": "envelope/authorization.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x7bb71df656cc1c4d6dd1d1468c2af7ec07547d73cfddaac6603fbaae6a19f714"
+  },
+  {
+   "id": "envelope/authorization.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xce3623d2a15b4a9aa1a59cf4749a6d69cbcd95f50521739f46bcdc511ac519e1"
+  },
+  {
+   "id": "envelope/authorization.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x727f78309267411c9500a8e074abea52fea0b5b42dedfd9099f3e7a70ac4ea77"
+  },
+  {
+   "id": "envelope/settlement.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xe2d96a85013d3a298a9f1933dd6802dc1ee4aa8f31bcca197e4986df8f16d0ad"
+  },
+  {
+   "id": "envelope/settlement.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xebdfb8c3b446f11011f35e2876f32938cd28b78535b123311994c1cc796fee42"
+  },
+  {
+   "id": "envelope/settlement.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x043a2c631eabe18c7feb86b5f0cb26f1c0d31890d74ff47eb6f9128a17ca83f6"
+  },
+  {
+   "id": "envelope/provenance.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xf5af287cd62aeb2bcf0537fbafa0a1183b7223fedb81c4afc84ce21daa07be77"
+  },
+  {
+   "id": "envelope/provenance.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xec862a5cb0ae540c7880324f2ebdaf2e8c5dd30683e24d961aeaee7a9e15e076"
+  },
+  {
+   "id": "envelope/provenance.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x126385bf75da4c67060bcf60827be429240efc0f7178ab47100c3d9cb7297a78"
+  },
+  {
+   "id": "envelope/ai.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xa341675698021b32fe439f7378779fd6f5e80e1ae81a0a6e4a3df6b48821439d"
+  },
+  {
+   "id": "envelope/ai.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4ddf3c181b80b41d7e515c07a40b06a705970101ee2de40ea45c673f58655490"
+  },
+  {
+   "id": "envelope/ai.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x923aa12b1072560c3850bf3596f36a6f3b5280e1ab5d012e48c2b4d9f64882b7"
+  },
+  {
+   "id": "envelope/agent-decision.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x315f9c9e8756f6767c049a1e746dfa30a3011ae16142cfc8809db008bf8232e4"
+  },
+  {
+   "id": "envelope/agent-decision.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa28ca423eabbe55bd7b9ad0ddf2371dec737de6504f0b2d333c3d55146e0f699"
+  },
+  {
+   "id": "envelope/agent-decision.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9fcc3e1e6f7f942c0b6909ad195011270e5b21306a0ea72afcee7ddb39eecab7"
+  },
+  {
+   "id": "envelope/signed-head.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xc6236f69ac7a516598278a9bd12d15a7a7bd7e9537986b8756db3b0a05358de2"
+  },
+  {
+   "id": "envelope/signed-head.signature",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9925a22bb9dd7e06f8677699a49dfc82a85d5dd75472ca9d8a829920c83914c1"
+  },
+  {
+   "id": "envelope/notarized-28001.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [
+    "rpc-28001"
+   ],
+   "sha256": "0xb687ed871560f0e2be0216409ac55f700b8456857bd6f1115584fe83444de87f"
+  },
+  {
+   "id": "envelope/notarized-claim.partial",
+   "artifact": "envelope",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xaab1e5841ec840441dcebb32c9cbf6c4f07679a956ac3bea48d475380c78f5f6"
+  },
+  {
+   "id": "envelope/fresh-28001.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [
+    "rpc-28001"
+   ],
+   "sha256": "0x55bbfe59822ab260b334a8c596ac43c5474504ea10ac59a78ea772d0dca89d67"
+  },
+  {
+   "id": "envelope/fresh-28001.finality",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [
+    "rpc-28001"
+   ],
+   "sha256": "0x8da89f5245c042b7c3ceefd22f436e0be4124579cb2b92e8259520cabb4ad7ef"
+  },
+  {
+   "id": "payment-risk/company-p1.valid",
+   "artifact": "payment-risk",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x4864cd4b8be5d5621e60b85ed9d3274a0216117b64a801b87e7521714faceeb3"
+  },
+  {
+   "id": "payment-risk/company-p1.form",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0c453c56e023239a02b77acde75f87307477d108c4bec2e5d32603919910896c"
+  },
+  {
+   "id": "payment-risk/company-p1.form-amount",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc8ff412f28703eba1af2eed29ca04611e48fb6fc36be17293756b51182b2fdc7"
+  },
+  {
+   "id": "payment-risk/company-p1.form-time",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd4a14bb351f4f98e4f1a7d2e131a9a8ad0601f9575c8971f2ae2c664014d64f9"
+  },
+  {
+   "id": "payment-risk/company-p1.form-history",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3e05062a007c3419ba75e6282724f138bc2a074789a19e8727ce707792724a70"
+  },
+  {
+   "id": "payment-risk/company-p1.asset",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6033f1a232eb7784ab6a25320d9cf04c0d78406e01d1cf822312e1c0b9bcfc43"
+  },
+  {
+   "id": "payment-risk/company-p1.counterparty",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe6e1df1ee4649df9bee551156d946ce90445be81d4b999ee2eebe8d4eb9bb960"
+  },
+  {
+   "id": "payment-risk/company-p1.rate",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6bf6e302c0b6e7bbcad9bdd92613c5aad961cddcd321cc217fd2f72a7311941c"
+  },
+  {
+   "id": "payment-risk/company-p1.rate-number",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc13e5136e770bca7adb25dde94a9dda7fe971ef86fd95487c9647db629b71d28"
+  },
+  {
+   "id": "payment-risk/company-p1.limit",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x76f42ea0a4cf5d2986346bee3abf18fb68859d5d725506cc6f831d25d2716417"
+  },
+  {
+   "id": "payment-risk/company-p1.window",
+   "artifact": "payment-risk",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x24d0fd90f612d4dbfc1031970cc811e06e66ac95c011591f0b9a9edf507df494"
+  },
+  {
+   "id": "payment-receipt/company-p1.valid",
+   "artifact": "payment-receipt",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xf14a9cefbf32566273b1f377725e193ce68f02423bc3434069f9565c12172117"
+  },
+  {
+   "id": "payment-receipt/company-p1.binding",
+   "artifact": "payment-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf317f47a304bf8475c8d2dc6a9af85806e73b540829d25323d980f76c69864db"
+  },
+  {
+   "id": "payment-receipt/company-p1.policy",
+   "artifact": "payment-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf7ca3a80cb2bef53129b4ad10100c7c2609e5c98d6cf9468acfaad30ab93ea3c"
+  },
+  {
+   "id": "payment-receipt/company-p1.risk",
+   "artifact": "payment-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x963f97c9ec123e0cb7eb981bc52d98674fa814009328fbc05c167e3c37b7492b"
+  },
+  {
+   "id": "payment-receipt/company-p1.chain",
+   "artifact": "payment-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x12f17bbb5d9e900622a1bd7e7f425c8534f649ad2184d139202739ec7854d856"
+  },
+  {
+   "id": "payment-receipt/company-p1.amount",
+   "artifact": "payment-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0aee67afea9ce328a96b5536e71419e3842e81188a208d555bfc65ee54011e69"
+  },
+  {
+   "id": "payment-receipt/company-p1.risk-other-payment",
+   "artifact": "payment-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa89b9b5daaf655be38d0a8605de84da0d08817fdb67b047ccd1976eb5c094679"
+  },
+  {
+   "id": "payment-receipt/company-p1.risk-other-rate",
+   "artifact": "payment-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2717febc39798ddb4e698d64e91406dd8065d2ffbf03958035677ac60f3f7e0c"
+  },
+  {
+   "id": "payment-receipt/company-p1-claim.partial",
+   "artifact": "payment-receipt",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x58466eaf58820fca43b9a4d4d863e3bbc4477d16c089b4a4cd8f3b44c8755279"
+  },
+  {
+   "id": "payment-receipt/company-p1-28001.valid",
+   "artifact": "payment-receipt",
+   "verdict": "VALID",
+   "requires": [
+    "rpc-28001"
+   ],
+   "sha256": "0x861bf7228e8c3d9ba02c68a7d23f594a14249b823f84732e3c6ee4ce2dc004c1"
+  },
+  {
+   "id": "market-timeline/s2-slashed.valid",
+   "artifact": "market-timeline",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xbb63fa00b531b0ad95080325effcabedc308b185dcd7bde95d819bc9b0c29b4a"
+  },
+  {
+   "id": "market-timeline/s3-paid-after-dispute.valid",
+   "artifact": "market-timeline",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x56e0388280641edea11c1e8e8b17bdba2ac4314fd1a5404775bc6c7c5ab27d00"
+  },
+  {
+   "id": "market-timeline/s3-paid-after-dispute-replayed.valid",
+   "artifact": "market-timeline",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xb760c3590a46de07c6550fdcdd96593bc6648adbd1baf2aaaeead81556cb8b2b"
+  },
+  {
+   "id": "market-timeline/s4-refunded-expired.valid",
+   "artifact": "market-timeline",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xfa2d7a33ebd395356252fac17fbde8e6c25a689df4cb805092fbfcf1dcea6dbd"
+  },
+  {
+   "id": "market-timeline/s5-refunded-cancelled.valid",
+   "artifact": "market-timeline",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xc0ecb1d4950998416627fc5ffa97ec6df0d581c6fdb65c9b70a72717e7dfa070"
+  },
+  {
+   "id": "market-timeline/s1-paid-claim.partial",
+   "artifact": "market-timeline",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x37be857140b8c359fdc71c6f963dc2be8ddfba66af06068cd0a12216fe1a17fa"
+  },
+  {
+   "id": "market-timeline/s1-paid-28001.valid",
+   "artifact": "market-timeline",
+   "verdict": "VALID",
+   "requires": [
+    "rpc-28001"
+   ],
+   "sha256": "0x5e1393d10e547566f3e086353e520ca0effbf36f5030815ecf9015efb17f16f8"
+  },
+  {
+   "id": "market-timeline/s2.posting",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xabbc8fe4e4c0bb4a7942030274dd52f709cd6a0c01af8c5ba5f66ba67beec803"
+  },
+  {
+   "id": "market-timeline/s2.window",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd4fd82d26d46ba821f4ec358e68455a37dbfb46edeecb6ca4d01816809318797"
+  },
+  {
+   "id": "market-timeline/s2.deadline-submitted",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3ab1c1750da5af6598715c720d3a02c53c04b99d487c8371d39b17792626e28e"
+  },
+  {
+   "id": "market-timeline/s2.arbiter",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7d2d621087b5c43197384c33ba3253de053b7b8e7fbb7c4c24aad34c331f24ee"
+  },
+  {
+   "id": "market-timeline/s2.payout",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xcf77d3a14bdfeedd47b13802e45fa036c53e1f38f6096c0b7ec130bd624ff252"
+  },
+  {
+   "id": "market-timeline/s2.result",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6f88a0431ac01314273f6a5ddf65513c421b737e1579f163ec463f5ff5782774"
+  },
+  {
+   "id": "market-timeline/s3.payout",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd2d5145d5fb947c105232e78b1543e4692d97f7e11ee82d87ad0efffe9c4971c"
+  },
+  {
+   "id": "market-timeline/s3.arbiter-no-dispute",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdfe8e62c763c4336a4f2be3fd885504dbef7fe951be968d24b29dfc9dad5d4fe"
+  },
+  {
+   "id": "market-timeline/s3.replay",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9925c08b4b8375e3e14ae3fbdae851f627e1bd122443634c5ec821a631c31e52"
+  },
+  {
+   "id": "market-timeline/s4.deadline",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd2ed4588b78561c83b016be97552dee1b2c33ac0620225b168c36d875feed1e7"
+  },
+  {
+   "id": "market-timeline/s4.complete-claim",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3899c8b06cea426541c31501cf1f4833001f77a6c372dca4b14f4fc248b96950"
+  },
+  {
+   "id": "market-timeline/s4.payout",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1c7da740cd2a59576738af13875a3505ad1ddbd4ea563cb5f4547be071547360"
+  },
+  {
+   "id": "market-timeline/s5.form",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe05983782942efb1da51d93f4faa5091bd0988b832478584eda5dd60197e4ca9"
+  },
+  {
+   "id": "market-timeline/s1.window",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xcc102d4eab91e6a3d8b56c2e9d4f7f26ac936243357bcea530e9d9d08622d0dd"
+  },
+  {
+   "id": "market-timeline/s1.complete-submission",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0a2f5679e0f078db87b5311d57a4a9b3c5b1d2b2b00194a8ae408941d900c386"
+  },
+  {
+   "id": "market-timeline/s1.deadline",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xee536fc4fdeaa377106e6cc08f8dac21440e54bebab8ff2d534a44ffd03c6730"
+  },
+  {
+   "id": "market-timeline/s1.proof-late",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8a4d385c1d8795cd1c5706a19890f4a58d0eff35b94adac57d2db0ffbf9db57c"
+  },
+  {
+   "id": "market-timeline/s1.proof-other-result",
+   "artifact": "market-timeline",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa86b2c4f0d85a0668dc20846ea1fb054c224dca05eb8bd75e481d0b0d524d817"
+  },
+  {
+   "id": "dataset-record/r5.valid",
+   "artifact": "dataset-record",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x5f8410bdd1664d01ab3d844b66bd328311a920df93bac86001e392a06b0b99b2"
+  },
+  {
+   "id": "dataset-record/r5.form",
+   "artifact": "dataset-record",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9526fe1a9bee0936d864105b2fe4ec7f66cf0eb92c04d9299a0a052418dc1738"
+  },
+  {
+   "id": "dataset-record/r5.commitment",
+   "artifact": "dataset-record",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x77628741fc339d7fc3818ef07532f11bd2bf74860e1c4165ace13bdf8612c932"
+  },
+  {
+   "id": "dataset-record/r5.field",
+   "artifact": "dataset-record",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xfe6251a482079328802d730f8a0121e974dafe1efbe4e2834bfe339df454716f"
+  },
+  {
+   "id": "dataset-record/r5.field-no-salt",
+   "artifact": "dataset-record",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x59e2f939ea184642b314c366353d23592b9199dfb40d7885a36c8e921be519aa"
+  },
+  {
+   "id": "dataset-record/r5.inclusion",
+   "artifact": "dataset-record",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8b4412782d877b1196641a4730e177bfcde4d3bb52c4c15c4cc41ba1a18579bb"
+  },
+  {
+   "id": "dataset-answer/age-30-45.valid",
+   "artifact": "dataset-answer",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xd947a30a0a8b7ccbb4a3b5750d106b58f8fbd5b04dd8f752a796948cac81604c"
+  },
+  {
+   "id": "dataset-answer/age-30-45.commitment",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8cdfe5db986b6dcf5833d0b2111ed0f1c92fe759f071156fe31056827c7dd328"
+  },
+  {
+   "id": "dataset-answer/age-30-45.index-size",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7f006a009524163c7ae853da33e154841092f5144d4b6021d853c3550a9e6c09"
+  },
+  {
+   "id": "dataset-answer/age-30-45.index-undisclosed",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4b3255b66961d7baf32e8d1dd5bdf078ab75f6c8b5a6307b3e1d77d4a6bcf1d9"
+  },
+  {
+   "id": "dataset-answer/age-30-45.index",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x726a9f14ff95163aac6f90438e2cc5eb7f0a53fc9d87dfb48cfb07d7c45ea69a"
+  },
+  {
+   "id": "dataset-answer/age-30-45.range",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0cf6a025dfca0c4ef983d486612e34139411844967b9f234c43a7c9c084ce525"
+  },
+  {
+   "id": "dataset-answer/age-30-45.completeness",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd2352bc7fd05f6912cfba7778c255b0d383ac46e817a159f1e400f1092bd09ee"
+  },
+  {
+   "id": "dataset-answer/age-30-45.completeness-last",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xbcd96face094d290dc0bd956863db184390e660eac5735a6ce02d73774c4d62d"
+  },
+  {
+   "id": "dataset-answer/age-30-45.completeness-first",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd657708cfdc0936512c10bcc00a58c0334eb7dc22561598479265d0f3ad34d9d"
+  },
+  {
+   "id": "dataset-answer/two-records.valid",
+   "artifact": "dataset-answer",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xd27458627f67f347296d093488ca1e64e3e83ce8a18c6248fdae72e39e0e3e5d"
+  },
+  {
+   "id": "dataset-answer/two-records.order",
+   "artifact": "dataset-answer",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7c8f7c64b3060e188350cd4593135cdeed671f0d9d9858ead25c00bfa4ad83e1"
+  },
+  {
+   "id": "dataset-consistency/v1-v2.valid",
+   "artifact": "dataset-consistency",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xca24ce88bf73f467e81121c1e464ad2f66a5716b7299d8f6a7b3ebb4f237ce76"
+  },
+  {
+   "id": "dataset-consistency/v1-v2.commitment",
+   "artifact": "dataset-consistency",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x90dcdc292263673a549ab3d66a8b30a38d66c67f537ef3d94f3115bf0a0c97d8"
+  },
+  {
+   "id": "dataset-consistency/v1-v2.consistency",
+   "artifact": "dataset-consistency",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x34be7241c1223a42f0edc7b28b49e2e11537f4bb9d687fc479580b6872ba64b2"
+  },
+  {
+   "id": "dataset-sample/four-of-sixteen.valid",
+   "artifact": "dataset-sample",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xe8a7d86a3c6b85ec7bcbe3278511a4a251f920bf88f6f7ac2420c9edc3209d57"
+  },
+  {
+   "id": "dataset-sample/four-of-sixteen.sample",
+   "artifact": "dataset-sample",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x340a45387f79f21861a86cdde510733b7274363379b595b952479659ac535b1d"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "dataset-sample/four-of-sixteen.valid",
+ "artifact": "dataset-sample",
+ "title": "four positions drawn from a seed, each served and verified",
+ "source": "producer (verifiable-data), random salts, generated 2026-10-03T09:33:28.671Z",
+ "requires": [],
+ "exercises": [
+  "dataset.commitment",
+  "dataset.field",
+  "dataset.form",
+  "dataset.inclusion",
+  "dataset.sample"
+ ],
+ "base": null,
+ "mutation": null,
+ "input": {
+  "commitment": {
+   "v": 1,
+   "format": "aere-verifiable-dataset-1",
+   "name": "conformance",
+   "version": 2,
+   "size": 16,
+   "logRoot": "0x7b5bc02c63e970752f38d69995e4771ef596b56a640fc9addef32d570970be68",
+   "createdAt": "2026-10-03T00:01:00.000Z",
+   "indexes": {
+    "age": {
+     "root": "0xfc641a2eadd7d876f9b4fe284dac094fb83543cf43a2c2f80e88f6d9e98114a7",
+     "size": 16
+    },
+    "country": {
+     "root": "0x5be9a95a39966382ab8d83179ae93380d723d49eff2f3b76a290a72a8ee60149",
+     "size": 16
+    }
+   },
+   "previous": "0xcea41f8f24fd00aa268619aac5c49b184e5971648db52fb514efdf5f0686d9aa"
+  },
+  "k": 4,
+  "seed": "conformance-sample",
+  "served": {
+   "3": {
+    "v": 1,
+    "kind": "aere-verifiable-record",
+    "name": "conformance",
+    "version": 2,
+    "commitmentHash": "0x4cd24b27c6c17493766099e86e188abfa3ac25d5e28a86e48792d20962a3486d",
+    "i": 3,
+    "id": "r3",
+    "c": {
+     "age": "0x13ec2a42a36e8b12ebdbd35af1d96962683a06b802e9e1f9e2e020487c691f7f",
+     "country": "0x1d18032f2e5acd907bffb4db2103b3d1d337388078ed9238a913c0cabecb928f",
+     "email": "0xe36f28b120650ba4c2597063b456d4d00847532129bd26dc8c150291265eef23",
+     "note": "0x086341fc0392c796d5f84f78f183deef347fa327e3d48707c460fc4d9c1f9910"
+    },
+    "disclosed": {
+     "country": {
+      "value": "ES",
+      "salt": "0ee225e77747d7afafb81d1bffdf68c0"
+     }
+    },
+    "logProof": {
+     "index": 3,
+     "treeSize": 16,
+     "path": [
+      "0x5083ccb306cbefaa21d75b69a47668b0cd3943865500881281d96e05429face8",
+      "0x6528250e72e30d47b6b47dcefaa225bcb9fc1af0d20ee827c331486083baac56",
+      "0xef30cdbdc0b6467d74313d8b22b2054e32a17b3a484121ccc24cb16d8ad6fec0",
+      "0xe1ff507974903713d6ac9451d920007303edcffa4a82190f3976ba1c0b06d932"
+     ]
+    }
+   },
+   "7": {
+    "v": 1,
+    "kind": "aere-verifiable-record",
+    "name": "conformance",
+    "version": 2,
+    "commitmentHash": "0x4cd24b27c6c17493766099e86e188abfa3ac25d5e28a86e48792d20962a3486d",
+    "i": 7,
+    "id": "r7",
+    "c": {
+     "age": "0xa1a74e2ac07bab6c41c2556b844aae64857449195ceac53645c629516238b344",
+     "country": "0xcc9aab9315438cb08ca38170956cb46c872df70d01652b24c09f8863300e6196",
+     "email": "0xa90cedaf1e40181e97badd77834f7ad7941cc0d185884b625f260b6843f21aae",
+     "note": "0xcdc993d68c62518d20dddb06072d1f2d576c80a87f33cafdbdfb64d73e78ef51"
+    },
+    "disclosed": {
+     "country": {
+      "value": "ES",
+      "salt": "985bd39a58f95e5356f853a164382b93"
+     }
+    },
+    "logProof": {
+     "index": 7,
+     "treeSize": 16,
+     "path": [
+      "0x1834d4378c03e4b8303175bcb26d1d8004e2228abcb445a35a1add3901ed7af0",
+      "0xba1730442baeb4246d80e34e1200df5dfecce1c52067e73850f131a1193eefc1",
+      "0xb69d58d00d2681aae7d29aa7836c94b0f65e2d4847379b4ba09caec5762875ea",
+      "0xe1ff507974903713d6ac9451d920007303edcffa4a82190f3976ba1c0b06d932"
+     ]
+    }
+   },
+   "12": {
+    "v": 1,
+    "kind": "aere-verifiable-record",
+    "name": "conformance",
+    "version": 2,
+    "commitmentHash": "0x4cd24b27c6c17493766099e86e188abfa3ac25d5e28a86e48792d20962a3486d",
+    "i": 12,
+    "id": "r12",
+    "c": {
+     "age": "0x090dd84053907e69b2d2a99757f1a0e248d270d57fa8f442d20f9ecefef019c8",
+     "country": "0xa383f5cce4bec2b3d87ba7689f05af77bb0060b247c69ccd2cf64231592cd33a",
+     "email": "0x72559f17dfc692e8f3a8ceaa63727e94860120fe26e40bd5e81bccc7d0a836e4",
+     "note": "0x89a3d01a0711b2bc1697ec4cb82ca0dc4bcd5bc17bb7b10f22623f579833df54"
+    },
+    "disclosed": {
+     "country": {
+      "value": "RO",
+      "salt": "2acf87c71b169c498b2cbd745469589a"
+     }
+    },
+    "logProof": {
+     "index": 12,
+     "treeSize": 16,
+     "path": [
+      "0xc383e9a1e188c33996ec8ed77bb82230a72a4f52facef6bb31482535a09c30e0",
+      "0x85c6057fcfb4dd1d0fdfc0e4a925284def148b2ee0513c6858a29070aca4d50d",
+      "0xaa5a00c12fedc13a01a588cd3a41470e0fcaf2a5ee7b1dc27ffa5b4ff7a3311b",
+      "0x130f443c7aa19dcb7d32586835a4260e4f181c1a36a43083e0e15d6aa4a41ecc"
+     ]
+    }
+   },
+   "14": {
+    "v": 1,
+    "kind": "aere-verifiable-record",
+    "name": "conformance",
+    "version": 2,
+    "commitmentHash": "0x4cd24b27c6c17493766099e86e188abfa3ac25d5e28a86e48792d20962a3486d",
+    "i": 14,
+    "id": "r14",
+    "c": {
+     "age": "0x2a86b9afad1aff1234aa90bdf96095d07ef5d479992a9081c21adc965a3c20c3",
+     "country": "0xebd5ee1cac77bb2b170c930d964032218f9f9c69284c89b213dbefb2d54b8eee",
+     "email": "0xb9319475dca37efe658a39f9f7c10d13dd21a32276ec911dc57a2677a4e4bb50",
+     "note": "0x3fdbec96439422e50f7faabf111c8c8c2690460aad638b745a6875678fd38f34"
+    },
+    "disclosed": {
+     "country": {
+      "value": "FR",
+      "salt": "15d426374424c484ffc8ae1bb736d960"
+     }
+    },
+    "logProof": {
+     "index": 14,
+     "treeSize": 16,
+     "path": [
+      "0x12c9a4faf655bb09dbbb6a5fb3a24e44330e5d83222439ab2d2c2224c3791d84",
+      "0x1dd8a5c51c6218cb8ca3a57ee7683a06b1e94aaedc7252a6b296e4091c975377",
+      "0xaa5a00c12fedc13a01a588cd3a41470e0fcaf2a5ee7b1dc27ffa5b4ff7a3311b",
+      "0x130f443c7aa19dcb7d32586835a4260e4f181c1a36a43083e0e15d6aa4a41ecc"
+     ]
+    }
+   }
+  }
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

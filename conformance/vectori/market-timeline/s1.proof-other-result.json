@@ -1,0 +1,164 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "market-timeline/s1.proof-other-result",
+ "artifact": "market-timeline",
+ "title": "the execution envelope names another result (and so no longer hashes to its statementHash)",
+ "source": "derived from market-timeline/s1-paid-claim.partial",
+ "requires": [],
+ "exercises": [
+  "envelope.form",
+  "envelope.integrity",
+  "market.arbiter",
+  "market.complete",
+  "market.deadline",
+  "market.form",
+  "market.payout",
+  "market.posting",
+  "market.proof",
+  "market.replay",
+  "market.result",
+  "market.window"
+ ],
+ "base": "market-timeline/s1-paid-claim.partial",
+ "mutation": {
+  "op": "set",
+  "path": [
+   "envelope",
+   "statement",
+   "outputHash"
+  ],
+  "value": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+ },
+ "input": {
+  "chainId": 28001,
+  "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+  "jobId": "5",
+  "constants": {
+   "arbiter": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+   "governance": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+   "arbitrationTimeout": 1209600,
+   "zkVerifier": "0x70099E62735500AA2F85B60C518551a57B202d54",
+   "pinnedProofSelector": "0x4388a21c"
+  },
+  "job": {
+   "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+   "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+   "token": "0x0000000000000000000000000000000000000000",
+   "reward": "0",
+   "providerBond": "0",
+   "specHash": "0xf2a0d3e03521234fd6be921e346817e6f77e20db038ff5325318a2a5a47cfd25",
+   "resultHash": "0xeba5b6ff363f15d358926ab16bc4c7c8c979ec2d217868134810488304dde0be",
+   "zkProgramVKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "mode": 0,
+   "status": 5,
+   "pqcSettlement": false,
+   "offchainResult": false,
+   "deadline": 1790960218,
+   "challengeWindow": 90,
+   "submittedAt": 1790959639,
+   "disputedAt": 0
+  },
+  "events": [
+   {
+    "name": "JobPosted",
+    "args": {
+     "id": "5",
+     "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "10000000000000000",
+     "mode": "0",
+     "specHash": "0xf2a0d3e03521234fd6be921e346817e6f77e20db038ff5325318a2a5a47cfd25",
+     "deadline": "1790960218",
+     "pqcSettlement": false
+    },
+    "blockNumber": 4446103,
+    "blockHash": "0xfc22d0155293bef0b5349507a2a45495de7d3baa37b1f9e5e482585d93ecdc3e",
+    "timestamp": 1790959620,
+    "txHash": "0x5178c7b523d9ad5516f5e649f50bc98c44aacd6c4564403ac6b7528a9e63791e",
+    "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+    "logIndex": 0
+   },
+   {
+    "name": "JobClaimed",
+    "args": {
+     "id": "5",
+     "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "providerBond": "4000000000000000"
+    },
+    "blockNumber": 4446113,
+    "blockHash": "0xd59b44a60e225a952c0ef940a62f6ebe7325dc4d75627161c329aa6f48bc9ce4",
+    "timestamp": 1790959626,
+    "txHash": "0xf46a947200113d014c3e8b0282267feb2882f0d8895ae4b13a72f1db20fa7ee3",
+    "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+    "logIndex": 0
+   },
+   {
+    "name": "ResultSubmitted",
+    "args": {
+     "id": "5",
+     "resultHash": "0xeba5b6ff363f15d358926ab16bc4c7c8c979ec2d217868134810488304dde0be",
+     "result": "0x7b22646967657374223a22307864346139306165303264396364623232353863373239633532636166613662613263623164306539323532326135313739313733383362366535386131323535222c226974657273223a32303030302c2273656564223a22307862666366386461653665366631303562346537656164383938613466646230333139373435646562336433383034326533383135643735383035653130363064222c227461736b223a226b656363616b2d636861696e227d"
+    },
+    "blockNumber": 4446136,
+    "blockHash": "0x7cedaf1f5da474b94c41fd0925f181459ff642fa449843886d94226daaf2650f",
+    "timestamp": 1790959639,
+    "txHash": "0xea128ff1992e39f6690ebfbfbd9896ff27bcea0db4b0070c32062d2de599d446",
+    "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+    "logIndex": 0
+   },
+   {
+    "name": "JobPaid",
+    "args": {
+     "id": "5",
+     "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "10000000000000000",
+     "bondReturned": "4000000000000000"
+    },
+    "blockNumber": 4446295,
+    "blockHash": "0x736c818d1833f0c88ccda5ec5101d392fd842af32a6b152018a085c7a75a7c5c",
+    "timestamp": 1790959733,
+    "txHash": "0x5e4bfedda879e4e016b7f4434f75da4a8af63ccc4cce285d714b9e56e453e65f",
+    "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+    "logIndex": 0
+   }
+  ],
+  "result": "0x7b22646967657374223a22307864346139306165303264396364623232353863373239633532636166613662613263623164306539323532326135313739313733383362366535386131323535222c226974657273223a32303030302c2273656564223a22307862666366386461653665366631303562346537656164383938613466646230333139373435646562336433383034326533383135643735383035653130363064222c227461736b223a226b656363616b2d636861696e227d",
+  "envelope": {
+   "v": 1,
+   "kind": "aere-proof-of-execution-attestation",
+   "statement": {
+    "v": 1,
+    "kind": "aere-proof-of-execution",
+    "inputHash": "0xf2a0d3e03521234fd6be921e346817e6f77e20db038ff5325318a2a5a47cfd25",
+    "outputHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "programSha256": "0x1824b9e133c368fab195cb2f33e35bee78abdb4de7b03f0c377ac5af951eb9e0",
+    "program": "keccak-chain",
+    "exitCode": 0,
+    "createdAt": "2026-10-02T16:47:11.789Z"
+   },
+   "statementHash": "0xfffa43d50b6222a17f915d528f0f636b16882f736f357b8418d30dfec2f88200",
+   "notarization": {
+    "chainId": 28001,
+    "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+    "firstSeen": 1790959633,
+    "txHash": "0x86f094ae0ba1030b97060792344eda1b6018367dbf14088c6c2de1e5a4e2fc6e",
+    "block": 4446125
+   }
+  }
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "envelope.integrity",
+   "market.proof"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

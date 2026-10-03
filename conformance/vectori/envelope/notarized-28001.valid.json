@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "envelope/notarized-28001.valid",
+ "artifact": "envelope",
+ "title": "a dataset commitment notarized on testnet 28001, read back under a verified post-quantum anchor",
+ "source": "recorded (verifiable-data, 2026-10-02)",
+ "requires": [
+  "rpc-28001"
+ ],
+ "exercises": [
+  "envelope.finality",
+  "envelope.form",
+  "envelope.integrity"
+ ],
+ "base": null,
+ "mutation": null,
+ "input": {
+  "envelope": {
+   "v": 1,
+   "kind": "aere-proof-of-data-attestation",
+   "statement": {
+    "v": 1,
+    "kind": "aere-proof-of-data",
+    "sha256": "0xea7441856ff78c64bc549b763816a76fbe40b049c024843427d42761981741cb",
+    "name": "proba@2",
+    "createdAt": "2026-10-02T08:01:00.000Z"
+   },
+   "statementHash": "0xeb177d94c7bfa1de42c35a7096b454bda04c9456dad0ca6e5922f78b92192260",
+   "notarization": {
+    "chainId": 28001,
+    "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+    "firstSeen": 1790929167,
+    "txHash": "0x39938e8ef28f62f60ad3d5f6a205d248e499fe1eda0e1e1851b1c43cc8f08c62",
+    "block": 4400052
+   }
+  },
+  "chain": 28001
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "PASSED",
+   "finality": "PASSED"
+  }
+ }
+}

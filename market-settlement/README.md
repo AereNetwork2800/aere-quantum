@@ -22,11 +22,14 @@ state and every event with its block time and sender, and `judeca` is a pure fun
 the deadline, dispute strictly inside the window, finalize only after it (unless the requester accepts early), resolution only by the
 arbiter or after `ARBITRATION_TIMEOUT`, the terminal payout matching the state, the result bytes hashing to the commitment, the replay of
 the public spec agreeing with whoever won, and the notarized envelope naming this job's spec and result before the window closed.
+Every refusal names its rule (`reguli`). A timeline the judge cannot read is refused by name, not thrown, and so is one that lacks an
+event the job state implies: a timeline with its submission event withheld used to skip the window rule and come out VALID (found by
+the conformance suite on 2026-10-03, `conformance/`).
 
 ```
 AERE_TESTNET_KEY_FILE=<key> AERE_ETHERS_DIR=<dir with node_modules/ethers> node proba-piata-28001.mjs    # the flow on 28001 (five scenarios)
-node proba-judecata.mjs                       # the judge on the recorded timelines: 5 honest VALID, 10 forged INVALID, the receipt
-node proba-judecata.mjs --control-negativ     # 7 plantings on a copy of piata.mjs; each forged fixture must then be accepted
+node proba-judecata.mjs                       # the judge on the recorded timelines: 5 honest VALID, 15 forged or malformed INVALID, the receipt
+node proba-judecata.mjs --control-negativ     # 10 plantings on a copy of piata.mjs; each forged fixture must then be accepted
 node extrage-artefact.mjs                     # regenerate AereComputeMarketV3.json from the contracts build (refuses a changed source)
 ```
 

@@ -1,0 +1,163 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "market-timeline/s2.result",
+ "artifact": "market-timeline",
+ "title": "the result bytes shown do not hash to the commitment on chain",
+ "source": "derived from market-timeline/s2-slashed.valid",
+ "requires": [],
+ "exercises": [
+  "market.arbiter",
+  "market.complete",
+  "market.deadline",
+  "market.form",
+  "market.payout",
+  "market.posting",
+  "market.proof",
+  "market.replay",
+  "market.result",
+  "market.window"
+ ],
+ "base": "market-timeline/s2-slashed.valid",
+ "mutation": {
+  "op": "set",
+  "path": [
+   "result"
+  ],
+  "value": "0x7b22646967657374223a22307865656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565222c226974657273223a32303030302c2273656564223a22307835646532353538363237666363653664393533623161373033353866313637633962333634666339343461343566653037343161626330633062386434326365222c227461736b223a226b656363616b2d636861696e2200"
+ },
+ "input": {
+  "chainId": 28001,
+  "market": "0x4145d6f639436d840957F2D4B9f2e73f34F56B5D",
+  "jobId": "6",
+  "constants": {
+   "arbiter": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+   "governance": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+   "arbitrationTimeout": 1209600,
+   "zkVerifier": "0x70099E62735500AA2F85B60C518551a57B202d54",
+   "pinnedProofSelector": "0x4388a21c"
+  },
+  "job": {
+   "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+   "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+   "token": "0x0000000000000000000000000000000000000000",
+   "reward": "0",
+   "providerBond": "0",
+   "specHash": "0x307e7d75c2de86416fd1df625fd5c00a12a4ff6257bea57871de8c7d47cf5a89",
+   "resultHash": "0x2dea74737284c05166223abbb28b3eaf367e8964a5a12bffa0ab4bd1e2b300ae",
+   "zkProgramVKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "mode": 0,
+   "status": 7,
+   "pqcSettlement": false,
+   "offchainResult": false,
+   "deadline": 1790960353,
+   "challengeWindow": 90,
+   "submittedAt": 1790959767,
+   "disputedAt": 1790959773
+  },
+  "events": [
+   {
+    "name": "JobPosted",
+    "args": {
+     "id": "6",
+     "requester": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "token": "0x0000000000000000000000000000000000000000",
+     "reward": "10000000000000000",
+     "mode": "0",
+     "specHash": "0x307e7d75c2de86416fd1df625fd5c00a12a4ff6257bea57871de8c7d47cf5a89",
+     "deadline": "1790960353",
+     "pqcSettlement": false
+    },
+    "blockNumber": 4446332,
+    "blockHash": "0x373ef4cd4095e1db711ba4748c2a5bd2d78a26dd7892a98c14929aeb0b62cf1f",
+    "timestamp": 1790959755,
+    "txHash": "0xdf242547d54507d84bb9ac8d91ce24b65529d17940bd95504f5267ee74bdd92a",
+    "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+    "logIndex": 0
+   },
+   {
+    "name": "JobClaimed",
+    "args": {
+     "id": "6",
+     "provider": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+     "providerBond": "4000000000000000"
+    },
+    "blockNumber": 4446342,
+    "blockHash": "0xa81e65065cd3c472cc571c64035031c66e975906a92e5b88acba4a6e08c9d7a1",
+    "timestamp": 1790959761,
+    "txHash": "0xfcfc913a260d29b519276a484199d372ed39aac81005166e5231025bf948d35b",
+    "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+    "logIndex": 0
+   },
+   {
+    "name": "ResultSubmitted",
+    "args": {
+     "id": "6",
+     "resultHash": "0x2dea74737284c05166223abbb28b3eaf367e8964a5a12bffa0ab4bd1e2b300ae",
+     "result": "0x7b22646967657374223a22307865656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565222c226974657273223a32303030302c2273656564223a22307835646532353538363237666363653664393533623161373033353866313637633962333634666339343461343566653037343161626330633062386434326365222c227461736b223a226b656363616b2d636861696e227d"
+    },
+    "blockNumber": 4446353,
+    "blockHash": "0xd4d23bd3f6d3883330ff25de0a81696c0e9ba473c5457b918c5aa82e55601777",
+    "timestamp": 1790959767,
+    "txHash": "0x5f921a8d67de79bfcfd4d77085fa220d5ecc4191631a7e4dc050e003e612c6c6",
+    "from": "0xeC2261CECBB06768F6db095822b429AF5c861E2e",
+    "logIndex": 0
+   },
+   {
+    "name": "JobDisputed",
+    "args": {
+     "id": "6",
+     "challenger": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "bond": "4000000000000000",
+     "recomputedResultHash": "0xb37eb93d1b69a562f94bb2de482a0a4dd3e04493d3020cb29eeef8df82c713c3"
+    },
+    "blockNumber": 4446364,
+    "blockHash": "0xf6a3e7e6f51312f624cbed5251b0c5abe05f9bd2b1d255ec8fe65114d408311c",
+    "timestamp": 1790959773,
+    "txHash": "0x72c54a067ebf1341a588db66f61223a28d7f6977bc60ab8eff5e59e008ddf8de",
+    "from": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+    "logIndex": 0
+   },
+   {
+    "name": "JobSlashed",
+    "args": {
+     "id": "6",
+     "challenger": "0x86D6C68408DDb2CC0d1cf4dFd6e07d3830600fAF",
+     "slashedProviderBond": "4000000000000000"
+    },
+    "blockNumber": 4446375,
+    "blockHash": "0xf5aa67bf1e48b8fc8a8ff44b794b0f9cd501f45d10b7979b7b5fdc37e9d70a9a",
+    "timestamp": 1790959780,
+    "txHash": "0x7b1916485981fef836d5f43c3d8c4528678931f78d4b3110859198c630e5e69f",
+    "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+    "logIndex": 0
+   },
+   {
+    "name": "DisputeResolved",
+    "args": {
+     "id": "6",
+     "providerWon": false
+    },
+    "blockNumber": 4446375,
+    "blockHash": "0xf5aa67bf1e48b8fc8a8ff44b794b0f9cd501f45d10b7979b7b5fdc37e9d70a9a",
+    "timestamp": 1790959780,
+    "txHash": "0x7b1916485981fef836d5f43c3d8c4528678931f78d4b3110859198c630e5e69f",
+    "from": "0x5521aC7371Afdbf6BE986B46Da4116fb256d9e58",
+    "logIndex": 1
+   }
+  ],
+  "result": "0x7b22646967657374223a22307865656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565222c226974657273223a32303030302c2273656564223a22307835646532353538363237666363653664393533623161373033353866313637633962333634666339343461343566653037343161626330633062386434326365222c227461736b223a226b656363616b2d636861696e2200"
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "market.result"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

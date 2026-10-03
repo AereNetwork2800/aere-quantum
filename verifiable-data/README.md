@@ -50,7 +50,7 @@ unit, in one function both sides use). A dataset appends; it never rewrites.
 ## Probes
 
 ```
-AERE_VERIFY_PROOF=<verify-proof.mjs from aere-node> node proba-verifiable-data.mjs      # 22 rows: honest answers VALID, nine forged ones INVALID
+AERE_VERIFY_PROOF=<verify-proof.mjs from aere-node> node proba-verifiable-data.mjs      # 23 rows: honest answers VALID, ten forged or malformed ones INVALID
                                                                                         # for their named reason, sampling on a local server
 AERE_VERIFY_PROOF=... node proba-verifiable-data.mjs --control-negativ                  # 5 plantings on a copy of baza.mjs; each must make its
                                                                                         # forged fixture pass, which proves the check is load-bearing

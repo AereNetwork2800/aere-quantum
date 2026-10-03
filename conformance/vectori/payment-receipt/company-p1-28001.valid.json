@@ -1,0 +1,173 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "payment-receipt/company-p1-28001.valid",
+ "artifact": "payment-receipt",
+ "title": "the notarized receipt judged with the chain: integrity, anchoring and finality in one verdict",
+ "source": "recorded (payments, 2026-10-02)",
+ "requires": [
+  "rpc-28001"
+ ],
+ "exercises": [
+  "envelope.finality",
+  "envelope.form",
+  "envelope.integrity",
+  "receipt.amount",
+  "receipt.binding",
+  "receipt.chain",
+  "receipt.policy",
+  "receipt.risk"
+ ],
+ "base": "payment-receipt/company-p1.valid",
+ "mutation": {
+  "op": "add",
+  "path": [
+   "receipt",
+   "envelope",
+   "notarization"
+  ],
+  "value": {
+   "chainId": 28001,
+   "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+   "firstSeen": 1790961411,
+   "txHash": "0x0c3ec57754dc3ab47221cb18c29be70099e3ca993fecd0c9de3b65ee0e1bba3b",
+   "block": 4449144
+  }
+ },
+ "input": {
+  "receipt": {
+   "instruction": {
+    "v": 1,
+    "kind": "aere-payment-receipt-instruction",
+    "chainId": 28001,
+    "payer": "0x86d6c68408ddb2cc0d1cf4dfd6e07d3830600faf",
+    "payee": "0x5c5dc3eb504affbb15d0237fd0bff509840ebf64",
+    "asset": "native",
+    "decimals": 18,
+    "amount": "400000000000000000",
+    "amountUsd": "0.200000",
+    "rate": {
+     "usdPerUnit": "0.5",
+     "source": "declared by the payee for this test (28001 has no market price; tAERE is a test asset)",
+     "at": "2026-10-02T17:16:44.549Z"
+    },
+    "txHash": "0xfd50a39264c2498e675edeaa45622b93244bb72b0f384380bc20840e3bb19cb6",
+    "blockHash": "0x3c2fc5e4071a6ddcc4b5f843d142dbaeaa7019edf9ceee45fe51a0365dd0c102",
+    "risk": {
+     "policyId": "payee-company-28001-2026-10-02",
+     "policyHash": "0x49c2478b8a5a5bc30dbfc8d2a10e1365126f1b10bc94beb67d678cd02d5bf390",
+     "inputsHash": "0xfc4cf1b16150c6a614c2184cd88673aa2b13b7fd6b56ec0bff1ec835b83afe13",
+     "verdictHash": "0xf3ed4242b45057c3569846e9168bab453702206578250810732351ce7f196f66",
+     "decision": "ALLOW",
+     "unmeasured": [
+      "sanctions screening: no source consulted",
+      "identity or verification tier of the payer: none",
+      "device, session or location of the payer: none",
+      "chargeback or fraud history: none",
+      "the payer's payments outside this issuer's own receipts: none"
+     ]
+    },
+    "purpose": "test purchase P1",
+    "issuedAt": "2026-10-02T17:16:49.250Z"
+   },
+   "envelope": {
+    "v": 1,
+    "kind": "aere-proof-of-settlement-attestation",
+    "statement": {
+     "v": 1,
+     "kind": "aere-proof-of-settlement",
+     "instructionHash": "0xd98c5c84b4994e7310f777a504df09925c6917363794d89cffd92beed2b12b78",
+     "txHash": "0xfd50a39264c2498e675edeaa45622b93244bb72b0f384380bc20840e3bb19cb6",
+     "blockHash": "0x3c2fc5e4071a6ddcc4b5f843d142dbaeaa7019edf9ceee45fe51a0365dd0c102",
+     "chainId": 28001,
+     "from": "0x86d6c68408ddb2cc0d1cf4dfd6e07d3830600faf",
+     "to": "0x5c5dc3eb504affbb15d0237fd0bff509840ebf64",
+     "amount": "400000000000000000",
+     "asset": "native",
+     "createdAt": "2026-10-02T17:16:49.250Z"
+    },
+    "statementHash": "0x1a76b3cfeab71bf185344b8c64571117c8194300bd969f48469f4a451bf51fa0",
+    "notarization": {
+     "chainId": 28001,
+     "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+     "firstSeen": 1790961411,
+     "txHash": "0x0c3ec57754dc3ab47221cb18c29be70099e3ca993fecd0c9de3b65ee0e1bba3b",
+     "block": 4449144
+    }
+   }
+  },
+  "policy": {
+   "v": 1,
+   "kind": "aere-payment-risk-policy",
+   "id": "payee-company-28001-2026-10-02",
+   "currency": "USD",
+   "perPaymentMaxUsd": "1.000000",
+   "window": {
+    "seconds": 86400,
+    "maxUsd": "2.500000",
+    "maxCount": 3
+   },
+   "allowedAssets": [
+    {
+     "chainId": 28001,
+     "asset": "native",
+     "decimals": 18
+    }
+   ],
+   "refusedCounterparties": [
+    {
+     "address": "0x0000000000000000000000000000000000000000",
+     "reason": "the zero address: funds sent there are unrecoverable",
+     "source": "measured on every EVM chain"
+    },
+    {
+     "address": "0x4145d6f639436d840957f2d4b9f2e73f34f56b5d",
+     "reason": "a contract that only pays out through its own job flow (AereComputeMarketV3 on 28001): a plain transfer to it is lost",
+     "source": "tools/aere-market-settlement/desfasurare-28001.json"
+    },
+    {
+     "address": "0x70099e62735500aa2f85b60c518551a57b202d54",
+     "reason": "a contract with no path to withdraw what is sent to it (AereNotary on 28001)",
+     "source": "contracts/deployments/notary-28001.json"
+    }
+   ],
+   "requireRate": true
+  },
+  "inputs": {
+   "chainId": 28001,
+   "payer": "0x86d6c68408ddb2cc0d1cf4dfd6e07d3830600faf",
+   "payee": "0x5c5dc3eb504affbb15d0237fd0bff509840ebf64",
+   "asset": "native",
+   "amount": "400000000000000000",
+   "rate": {
+    "usdPerUnit": "0.5",
+    "source": "declared by the payee for this test (28001 has no market price; tAERE is a test asset)",
+    "at": "2026-10-02T17:16:44.549Z"
+   },
+   "identity": null,
+   "history": [],
+   "now": 1790961406
+  },
+  "tx": {
+   "from": "0x86d6c68408ddb2cc0d1cf4dfd6e07d3830600faf",
+   "to": "0x5c5dc3eb504affbb15d0237fd0bff509840ebf64",
+   "value": "0x58d15e176280000",
+   "blockHash": "0x3c2fc5e4071a6ddcc4b5f843d142dbaeaa7019edf9ceee45fe51a0365dd0c102"
+  },
+  "txReceipt": {
+   "status": "0x1",
+   "blockHash": "0x3c2fc5e4071a6ddcc4b5f843d142dbaeaa7019edf9ceee45fe51a0365dd0c102"
+  },
+  "chain": 28001
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "PASSED",
+   "finality": "PASSED"
+  }
+ }
+}

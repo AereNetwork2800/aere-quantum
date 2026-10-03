@@ -1,0 +1,140 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "dataset-answer/two-records.order",
+ "artifact": "dataset-answer",
+ "title": "the same two records from a publisher whose index is not sorted: every proof holds, the order does not",
+ "source": "derived from dataset-answer/two-records.valid",
+ "requires": [],
+ "exercises": [
+  "dataset.commitment",
+  "dataset.completeness",
+  "dataset.field",
+  "dataset.form",
+  "dataset.inclusion",
+  "dataset.index",
+  "dataset.order",
+  "dataset.range"
+ ],
+ "base": "dataset-answer/two-records.valid",
+ "mutation": {
+  "producer": "the publisher built the index in record order instead of sorted order; the index root, the commitment hash and the rows follow from that",
+  "changed": [
+   [
+    "commitment",
+    "indexes",
+    "k",
+    "root"
+   ],
+   [
+    "answer",
+    "commitmentHash"
+   ],
+   [
+    "answer",
+    "rows"
+   ]
+  ]
+ },
+ "input": {
+  "answer": {
+   "v": 1,
+   "kind": "aere-verifiable-query-answer",
+   "name": "two-records",
+   "version": 1,
+   "commitmentHash": "0xbf2c033142e1cd6b1640d50893104e4b83f8874e9c258c1c03d51559a08eb01e",
+   "field": "k",
+   "from": "a",
+   "to": "b",
+   "indexSize": 2,
+   "rows": [
+    {
+     "pos": 0,
+     "i": 0,
+     "id": "x",
+     "c": {
+      "k": "0x76033da6d09086feaabc4eb02ccdb0998b8b3ffebe6dc06d7bb294e59332739a"
+     },
+     "disclosed": {
+      "k": {
+       "value": "b",
+       "salt": "00000000000000000000000000000000"
+      }
+     },
+     "logProof": {
+      "index": 0,
+      "treeSize": 2,
+      "path": [
+       "0xe56792b2e606926733363d24ea96408682b9ec24ee756ce3e4230fbd7876102d"
+      ]
+     },
+     "indexProof": {
+      "index": 0,
+      "treeSize": 2,
+      "path": [
+       "0xe6e81e861c206d6d78dd70ec5c986e810ba1fced13c1b1be014ee3203164c735"
+      ]
+     }
+    },
+    {
+     "pos": 1,
+     "i": 1,
+     "id": "y",
+     "c": {
+      "k": "0xd1d31bb11fa2bd2db5cf1e6e6724ba3e8bacdc4dc39a6f0b56456c3d9c4f0209"
+     },
+     "disclosed": {
+      "k": {
+       "value": "a",
+       "salt": "11111111111111111111111111111111"
+      }
+     },
+     "logProof": {
+      "index": 1,
+      "treeSize": 2,
+      "path": [
+       "0x3797340e506f3531b126aed66af5eca599669bd2d88d12b4746015d81bc8d0dc"
+      ]
+     },
+     "indexProof": {
+      "index": 1,
+      "treeSize": 2,
+      "path": [
+       "0x0fed8760ae373fc2218213aaad78b44ecf7bf7cc513234d280f66748b4c312fd"
+      ]
+     }
+    }
+   ],
+   "before": null,
+   "after": null
+  },
+  "commitment": {
+   "v": 1,
+   "format": "aere-verifiable-dataset-1",
+   "name": "two-records",
+   "version": 1,
+   "size": 2,
+   "logRoot": "0xe1f12ed2764771c41437aef83b8e85eed42d1c3f73bf318d349eb84fc3e5c0d3",
+   "createdAt": "2026-10-03T00:00:00.000Z",
+   "indexes": {
+    "k": {
+     "root": "0x61e627e4e147a0e085e099acd40e2117cdbdc05649a4a9b121d317ab223e641c",
+     "size": 2
+    }
+   },
+   "previous": null
+  }
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "dataset.order"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}
