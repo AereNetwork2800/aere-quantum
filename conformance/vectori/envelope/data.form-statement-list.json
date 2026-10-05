@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "envelope/data.form-statement-list",
+ "artifact": "envelope",
+ "title": "the statement is a list, with the hash of that list",
+ "source": "derived from envelope/data.valid",
+ "requires": [],
+ "exercises": [
+  "envelope.form",
+  "envelope.integrity"
+ ],
+ "base": "envelope/data.valid",
+ "mutation": {
+  "producer": "a producer that made the statement a list and hashed it",
+  "changed": [
+   [
+    "envelope",
+    "statement"
+   ],
+   [
+    "envelope",
+    "statementHash"
+   ]
+  ]
+ },
+ "input": {
+  "envelope": {
+   "v": 1,
+   "kind": "aere-proof-of-data-attestation",
+   "statement": [],
+   "statementHash": "0x4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "envelope.form"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

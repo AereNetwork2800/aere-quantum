@@ -94,6 +94,11 @@ def verdict(artifact, failed_by_level, reasons, passed, partial=None):
 
 def judge_envelope(inp):
     env = inp.get('envelope')
+    if isinstance(inp.get('raw'), str):  # the text of a file, in place of the envelope: it may not be JSON at all
+        try:
+            env = json.loads(inp['raw'])
+        except ValueError:
+            return verdict('envelope', {'integrity': ['envelope.form']}, ['the file is not JSON'], {})
     ok_form = isinstance(env, dict) and isinstance(env.get('statement'), dict) and isinstance(env.get('statementHash'), str) and bool(H64.match(env['statementHash']))
     if not ok_form:
         return verdict('envelope', {'integrity': ['envelope.form']}, ['the envelope lacks a statement (object) and a statementHash (0x + 64 hex)'], {})

@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "envelope/data.form-string",
+ "artifact": "envelope",
+ "title": "the file holds a string",
+ "source": "derived from envelope/data.valid",
+ "requires": [],
+ "exercises": [
+  "envelope.form",
+  "envelope.integrity"
+ ],
+ "base": "envelope/data.valid",
+ "mutation": {
+  "op": "set",
+  "path": [
+   "envelope"
+  ],
+  "value": "x"
+ },
+ "input": {
+  "envelope": "x"
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "envelope.form"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

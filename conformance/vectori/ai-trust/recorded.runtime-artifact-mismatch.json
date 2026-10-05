@@ -1,0 +1,268 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "ai-trust/recorded.runtime-artifact-mismatch",
+ "artifact": "ai-trust-bundle",
+ "title": "the host declared another artifact running",
+ "source": "derived from ai-trust/recorded.partial",
+ "requires": [],
+ "exercises": [
+  "aitrust.action-refused",
+  "aitrust.audit-head",
+  "aitrust.audit-log-broken",
+  "aitrust.form",
+  "aitrust.identity-key",
+  "aitrust.identity-mismatch",
+  "aitrust.ledger-invalid",
+  "aitrust.ledger-time-mismatch",
+  "aitrust.output-not-in-ledger",
+  "aitrust.policy",
+  "aitrust.policy-hash",
+  "aitrust.provenance-envelope",
+  "aitrust.runtime-after-output",
+  "aitrust.runtime-artifact-mismatch",
+  "aitrust.runtime-not-in-audit-log",
+  "aitrust.runtime-record",
+  "aitrust.version-artifact-mismatch",
+  "aitrust.version-attestation",
+  "aitrust.version-label-mismatch"
+ ],
+ "base": "ai-trust/recorded.partial",
+ "mutation": {
+  "producer": "the host recorded another artifact digest (statement rehashed)",
+  "changed": [
+   [
+    "bundle",
+    "runtime",
+    "record",
+    "statement",
+    "artifactSha256"
+   ],
+   [
+    "bundle",
+    "runtime",
+    "record",
+    "statementHash"
+   ]
+  ]
+ },
+ "input": {
+  "bundle": {
+   "format": "aere-ai-trust-chain-1",
+   "createdAt": "2026-10-02T05:18:59.202Z",
+   "identity": {
+    "agentId": "aere-agent:965ac8dd3578bd4c32289394319a516b5f513947",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\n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\nr4bN7MGD\n-----END PUBLIC KEY-----\n"
+   },
+   "permissions": {
+    "policy": {
+     "v": 1,
+     "kind": "aere-agent-policy",
+     "agentId": "aere-agent:965ac8dd3578bd4c32289394319a516b5f513947",
+     "spend": null,
+     "tools": [
+      "model:aere-model-proba"
+     ],
+     "recipients": null
+    },
+    "policyHash": "0x5040392a96c4f93295031ecc408d40b2ab717df5d6a8031d915377900bf06b76",
+    "ledger": {
+     "version": "aere-agent-ledger/2 (2026-09-29)",
+     "agentId": "aere-agent:965ac8dd3578bd4c32289394319a516b5f513947",
+     "publicKeyPem": "-----BEGIN PUBLIC KEY-----\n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\nr4bN7MGD\n-----END PUBLIC KEY-----\n",
+     "policyHash": "0x5040392a96c4f93295031ecc408d40b2ab717df5d6a8031d915377900bf06b76",
+     "session": "08bdf8fc04fba02a829bc11220a86e40",
+     "entries": [
+      {
+       "seq": 0,
+       "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+       "body": {
+        "v": 2,
+        "agentId": "aere-agent:965ac8dd3578bd4c32289394319a516b5f513947",
+        "policyHash": "0x5040392a96c4f93295031ecc408d40b2ab717df5d6a8031d915377900bf06b76",
+        "session": "08bdf8fc04fba02a829bc11220a86e40",
+        "at": 1790918267,
+        "action": {
+         "kind": "tool",
+         "tool": "model:aere-model-proba",
+         "args": {
+          "promptHash": "0x1ed19f00c605cc860b3f375197b2c94d03d99a81c15d949294f8417d9edd1f93"
+         },
+         "at": 1790918267
+        },
+        "decision": {
+         "allowed": true,
+         "reason": "tool allowed"
+        },
+        "provenance": "b31b4582c8ee4caab3587b80378f8e7ef0345328b9616b046b5ac0c7af35bcee",
+        "seq": 0
+       },
+       "signature": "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",
+       "hash": "bd9095330bb9b9bec67463d842b9eaec595f108ec221bcfff3cf14104a0e4dcb"
+      }
+     ]
+    },
+    "revocations": []
+   },
+   "provenance": {
+    "proofOfAi": {
+     "v": 1,
+     "kind": "aere-proof-of-ai-attestation",
+     "statement": {
+      "v": 1,
+      "kind": "aere-proof-of-ai",
+      "model": {
+       "name": "aere-model-proba",
+       "version": "1.0.0",
+       "weightsSha256": "0xd0ce419be4152cc92aaf23799d6551044e286057bf9583032e4277317c742d1b"
+      },
+      "promptHash": "0x1ed19f00c605cc860b3f375197b2c94d03d99a81c15d949294f8417d9edd1f93",
+      "inputHash": "0x101246d82b1883367c721f286b66a06272464e9de4a6b3c76818ea4f22dad2cb",
+      "outputHash": "0xd49920d0712d4c9ead9845329b4c921c5423fa71330c464363690d352b273e3c",
+      "tools": [
+       "model:aere-model-proba"
+      ],
+      "agentId": "aere-agent:965ac8dd3578bd4c32289394319a516b5f513947",
+      "requesterHash": "0x9bba5c53a0545e0c80184b946153c9f58387e3bd1d4ee35740f29ac2e718b019",
+      "createdAt": "2026-10-02T05:17:47.000Z"
+     },
+     "statementHash": "0xbf61d868ca971d865fd0ee807439b77f2456ef7a4cd0b56e6abf4bdb4185c196"
+    }
+   },
+   "version": {
+    "attestation": {
+     "v": 1,
+     "kind": "aere-proof-of-software-attestation",
+     "statement": {
+      "v": 1,
+      "kind": "aere-proof-of-software",
+      "tool": "aere-proof-of-software/1.5.0",
+      "subject": {
+       "name": "aere-model-proba",
+       "version": "1.0.0"
+      },
+      "artifacts": [
+       {
+        "name": "model-weights.bin",
+        "sha256": "0xd0ce419be4152cc92aaf23799d6551044e286057bf9583032e4277317c742d1b",
+        "bytes": 4096
+       }
+      ],
+      "sbom": null,
+      "source": null,
+      "builder": {
+       "platform": "win32/x64",
+       "node": "v24.14.1"
+      },
+      "createdAt": "2026-10-02T05:18:47.385Z"
+     },
+     "statementHash": "0x2054e2817854b8b600079cde2041b07f459b332784a56dfc744ea09f041507c7",
+     "signature": {
+      "v": 1,
+      "kind": "aere-hybrid-signature",
+      "alg": "secp256k1+ml-dsa-65",
+      "hash": "sha256",
+      "messageHash": "0x2054e2817854b8b600079cde2041b07f459b332784a56dfc744ea09f041507c7",
+      "toSign": "0xf29da105e3cb554c05d79eeb5b710ac763cf91b7cbd7ab719cf35ea0bb812a70",
+      "classicalPublicKey": "0x02fb216d6425b1639575de6b318a2208735e855017d69e2d0ce8b19651adc0b4a3",
+      "classicalSignature": "0x2f97f740add016e61a5a4bd25221922beb3cf00ca2660506a865a4cc5a91538175dcf4c1cf9162f3bd78b0b84fd4f9f8d2817c9cc4a80d8026991003441dcf94",
+      "pqPublicKey": "0x72b4db6f419f2ae35f60b12d22252ddc49f5746d5187a91a27f1553043324844cef20b04a78d2612e77e2c4663215851e34b5a9142bafa9f459eae8795d2ca7b103c956ae1e6b87547b32fcd0e741daef9f4dd878a1a2ecb04624d499900b9718eb5b91d1d295f53e8ee793e21962fcd13eada511cb75fe5c42d3a1d72ea1ba99d727f26502b3259b9d8c29d487b47f3dc9711adc425897c01be4f20c01d99da3b36bffa28ef5dec0984b052cbb1db728686669313e02e42c3b844a2eba0bbbca79faaccab686014c8bfebaf37b1ee2285db9111be069d858ca5e14198c42067380add6f282a4b4701a1390f7ca5b69e62817f41c44961a70496ed1b8fb4283d4f05d59e8ce0293237d115e1269d3b73815b7bc67d52e7c55a550722eba20ee63c4c04256080c915f9a4f7e0e0a790322b371e50c9992deeb22a329e25986fd2ecd61125465f04d23f9a13aa786e453d932d0339bf3f0951d652d1d652de4b2ac3aed28d22a36371a65a27ad254f9435519c15e4b63a28b1f73eb4810cbf83a575d23aae1470c6ccb37b1095033d06ce050a200aead03bd5b36157755cfb33ee104bea6e1118ad730f817038f0abd78b460b922f6ff508f0ec84035988bdc3de5c7b5e3f29986d750ae9c07dd74aae47b48cd9c2cd875d0a9d36b0caa857ad3e74928fd6ecc57fc3a98edc9aa68fcf902f8b6d28b631b79f7cd24efb0f351072027d0bcd0018f93d84e7460e42e6cd1d7b9f4859b8030dd55774271bfccd38372db7a8181ca60a14d1f998e7ee2e190a0bd95a3251712460adc915175dce10c3399df069c05f74a7ae1d6e009bff2810598506d09df508517a0c800f135b3a06d96c7a2bd94c77aa44d6e5d7f74768cf6730f046b8ecf60ef499738e7acd676d6122968cd18956185dbdd965ed199650de4fc5bf96a2cd5f0bd1e0e721223d4def12241714961c806c131b283d0697ca4966d4460e5eeb0a92b3373a8efba2ed303db7f107c597cfa97c1ce0535a4278e09dd365c82e8587573c94eb3a66c057a5ed2751dfc4f9c68823992aed6543e4abb25b6ba423b5bc423cd1068be6149467ef03a3d156c0838aa6584c07620a7d9a0b9c2c3bc4365873e3051009d8e0b3159c9eb437d13c757eb3f77ed2e82eb1fbc2530ffe09d0e57d4f3c720f46517512a12a2fe7185f3d7ad4416ff1f115c39e6da0653850f285294d8175f2f13964c8e03086d8cdedfd264b12dceb3a7695781bfb1a9102cb9abf1a367abfcf3024e923eba458bbc72e5928bd71d4afa1768698617c552ba034c5deee00e76f7af3d9a8e06b2c60e4562a83dec816ce902bcc70a7cd6b35d7ddc68d4e322a215ecf0df3930107a2c7cd334a2ea14e7ebe73b685973998852ee4f7d6781fbe49fa3a27353b15a0380db2f3252f2c57de907b2454211dc7a6d364429c0737a05c53911f7d8af8852e1a289f02229ad2906d1758a65002fc0d31e2f46b177297bbedaa8d00d74f66a6689d958adb5aa2f816f7f785d1b0037303ba4d9c14eb358465d3c280a078af64df6bd5dfb5d61c4cad4ed1be8eb42589e6854f23a8f9d58825438001cfded789076fd108e7aecc6f334beb1b0cad4d091bc09c69ed312bf1abd55666b9e6e7fce1b308539a8f3ae4c59cd706fad2c2c533892028a105c266ae0ed1da5f96e1aa6a95f3b88f9a5a141d6c2c7d0fa89f0fd4c2da1e96cc9cd9a53135abb1f2aeb1fff061664e5c22338272c3d8e66b67cec4de3ccda1baabcd1639dc188d914cce1eac8c81989477de3cb5a31a38ac8276ffe5ca3f1aa91db55fd3da2a1e679735ade7f542bf5d9f6277b9ef34f7176bdd6713e2fe2b7b8d58bbd4a59f7c7a20936b54b9ea720a3d3f0bfb6cfd7d67520157d865e51fe2e9bbe53717b4e429198459fa2c4f6aa1ee95eaf2a52841df1bee67481871757864466832c4ecfa2e52efbd62371d4756b940abc396f1d15efcf0eb74e82469496d39d56b3db071bf5ae517a2699db269c18f703aa461f08cf7166497eca142c6ec64013381cdaff628e540f384f416d0707bc372de592dbf9365676f747a3a0410627e6fc135f595012c5409ab002160eb61d3b9fafd044f16e05e583341bf672b5c62ab4747a2c9ac9d4637c6e35cf8308d50958ca329da06d2e2b761efa916cf79b57b2d9017d2f4e434b0420989f4742aaa44006a9cab3c7e78144d26f73b5f2a3b72853bf5163d90e53ab59e7692a642ace65e24013d568248cf3a4a1b2fdb2fc5b9c8f2633ae625ff05d2a95f59dfbab30a07000fed589e81d5c9570ec00e2c710a5f6c2fef9a41e833b314366bd8d40c2838c46a2554bfcbbccd244a97df36020989d79769bebc0121764a1a2a9e148815fa724776daeb1e09dc60305df192870c7d30f37c07529fad5340b00c31207fe3ccc2bf988cef1626195ea50c9edcf533ab3ae6cf6c3dfb06e021936319bee8d95555bbee413fbd923990d77877de4eb310b7e4fe448202e0ac532b24db5da05f404a61b885a12d9701db80facf42beaa06dfbe2fbd44d86ae772cb34595b21d4fdae659a61344b38decd2c949a837923fd7708c14236210abed998b06e013163a1c505f6fa0d3d883277c19d7eacb199bb81ceccab2c1c984fae7c408238f54d03dff3c27db2b44c02d3a96a0cc880c4e54321af7b8ea7b787b3657a3a8b40d851614f1ab9dcff17b561303181eb1a03d879977eecd0b2d8dfe519d8fc31c746294ad979689102818084732b7d37c1a1",
+      "pqSignature": "0x7a0f9915556471cc7b2719794367459c24f3b00329d43be64d57f9bedca5cda49ae10b45f36de74799d78e20215765615410be1b5373f740b2311ae26ecec0286ef62c84bcb6d3f3e228f1f4914dfb4d0454aafc09c27f95b8d44c4906523e11ca484f97af0d0060cf3470141b887b0c24186e1dd9973779de79ec9c28f47ca370cb4726a5577b55e548f5f99812c29efba78160dcc7444d268fa41ed2499ca787dff8587868b13aa95d6b3ff48d74dcfd8a81d78c21a012cb2a9e79505f4653a5d604c3e48998a73a979bfd4b3da266844905abfa74b5525c32f46d08aa88489c3f84fb2b3fc9bf6a95a5b3ad61719f027abcfa55b6f9b17a49db540b44fe4cf4a9f46e275e218da4d456e64cfff8cc40a893e5c312cf9d7f91cbfbced1f8d1d5f732a3dce8e045dd3fac19a3f009050a59ccf5ae0fea669f40f2115d1089e78b30fa21cd457f9d5008f4803074da5724e5d7e888706d8d8e638f1552c6d93d5b1ede02f603b1d7a4c25d980e88ea3d1183fcd4af233ad51ad42ac20eceb2e579a28eb31ef43cb3ef37433e645c2621380a0fd731065f36fadb53850e7708bcc4bb700eadedbf2665dbfeb7fa6f182db18058b3887dc78cbde72cfea5e0fbc69571fdb4f1a81e83f601fc11f34b2378dd7a5d39325654fd202b890adf8b172e997a575a07454f95a7612b026e93c223b2aba2ea88d491a8cb5701b3688a46696b994b3ad665771c208be8d58646f28be2aaaadfb4c577dd7dde53620aab4d19676f5bee1634bd658af388f7b1b20e5fe0fca241395b14adfca0254f936c1807e9032af3718d4490b6d54beaea77f5e78b0509f15a659cbc5cfd84970fbd02d6342ed4047abe21a030af11558566b830f13540ff68f36bc85868ec33e86022e8fd5f8512386ae17d7bbd4d27c27ab2fe9ed160e802fa36db6d5f2e84a02b3c874cef27c2aae972406a79de6763ce5d04fbdf7712da16ecf5c20427fe5bee1be3d70ec276af0ef43c7fe13c64b5531ad79e556cc4bf1d64b74e5f87d3d05c04fd17f8e5a6d6b29277778a73c7c42e9d0ce73e8dc3fc865ace955b6d9f694ae4c3a7e051e9ab68c7b91e5214d71fdd1956ea2fe8136f40e0a2849d222014c14c22b83f1cc4a2deb00904ddb6483a278f8d8e8a8edd3d12451da4098a44d8e4c79155d8818895478d3ee7a0857b2971a56266265f6b38b5affb9d878c75ecb7c4541ac7c9bb01d8030c9b057ad3ed5877137c34fbcb23cce4c7bca5aa7ce10ac3a92416b972dea33c21cc49439f2b50650576fd3bca128da6053c5f5703d7107106e05a87e97a08a03cf28ea81dcbd713e71f0ef4b4285ec88029f8937e84607598e45a518d5bb95ba47a9e48ac0139fc76c7f6d9f0134c86749c5458ed59cebbe2fbad50a60a890eec6b3ab449eb17e2d02a3308633a9310f9aa25c54bb181bb298d25367851794dad6c4c25efe8598b1e718371d16e9b89a23b8ba8f31b2da54ae7f9cdfde9328e045f85a395950d24a4d48841d317564d9c06df9a70e95efae8f218c3b63ce42510caa93605b0e63b7434b1eb96db22df88fccb40da7652382ab0f24eec598d96b0915acfaaa0a6be242da6bc242f934920de333251e1a1c217734435879e24271fcd162e317a6f926434ed2a121793eb704c208fcfe0cc165d5a00e81a526cb25dbc0e65984bd74ec6a94911ca94e1903abc638879ed006928a47f36dcfcef6857e938c65906f2d6949208ebbfd351c3142d47f8ccf31b988a6735df449e30c38788c55fa274a59cb045cd99592ea4c9e17f175db2d84e9582dd40cbd81ef7ca510eed3b40da7ce62a2269bfbd3a9d3ff6dd379dcd73eccffcb1061d038b3e9807002e51cb32d912f8e7e3d5b9dc050584c2f61e8257daa0abc88c732ac8cd0081cf14f9f21041e4bd593d0b13d63aa5d1af95c8a421303d5b89b5af1c8d3b274f188b0530a398f09fd2048852295b115a0bd58c0c996cfb62dd8874566e5e3c252743a842111d3adc3d49d9c3d381fc0ecccc19e8429d96f02244c79be7171bda8ed836331657794beba1f863c0818eb8468e4e0864fd17b2ec4c910df9e016e75e589881684bbd5aedb309ca0e67d4f5902201625b6407eae56599c61c4c18fda2f1debff684ffb26e0a88808891a09943bc96a93ce540dfceed9969af0316beeb75084a790e69be50a046daa03ffdf69f05ed07296da1325293341d987d455eb60b2067dc4e264b4bf7fa47e7f081cb10e97f13d5f3ecae20812ac4f6c83f15dffb4d011335073fb6bf3c936d27dc6c789b6f4c3881f88365b402cf110eb20d664ed5fa66e8d520113e1b320f17068017694cd6cd85ad6075d6aa9e95f8a9b5aef03295425a2ffeeb852458f26536597da2b003824011054662896649496305f0c1e99f1c08948c70c7083dabacb94d57c587906c15cd03e52916a235fd515ba5ad325e8290148926aec6a40a6b132c2de7f02b81527fadb8de5bd4390e83fe36e0f09b7072380cf05d93508c877ea95760d405e925ac54ba239140f74edc4debd28bc6eb20d310153a17baac946db25776dafe491bac594d1732a5c339e0a0e2a2bed5e77fb536807ace1abf2d60cc005ac0a8927f3824e58a33730b5b3c144788d1c3b89f2296dbb2bbca4f9150b3b13652f0d170017e312f995d86c717782f0120a8d31df1c9da16a8dff419676e91ea5bc22065e30a9794657fc2f107f4cda2af965dea3bf40f06fc9d2e97a9f3d825ff58696e9209ecbb773ccee9c284c839bbeb5f2d10a2284c17b4cc1c3c9160a73bef0fe1ce38d93218237653f14c3a761c491162a2a3351fde6068e5d94f35f7effed952f2a9cdba13cb1894154ae22ee59ed584eebf0898bc01d8d67de0d02a4e8a3507c36e1ba3f0e2014b9d707a5862dd44af253ecb3b26f79c0e8be04ca65fccf6351633618c43cf1e857e3e846e4479c6b49029e86d152d70b190bb3f2cb870526020f1f326d128cfe6dfe3912172f5db6347181b0b0a7ec1d9ae62cdbd04aaa8d98f5c59fc6c81f9cba363eb3f0d4fcf1139406173c065aebb77ab06862a1cf989c6e7e01f3e0686cf0ab683e5e5c5fd28c35a631b60655764efd1c4900e0ce154bfca4d2da9c2c0fbf1e9b3d3a8c631873789ae0828e227d872a501b63f83b8a9717d3954bc69262423046fc6a711cacab0df12fb5ddfb3f5579fd6c9949ce6b63f209bdcb669ae73d9f8f09f314029d76b223bd15e0120b6d14e26b8a5c74f69fe8908d51a0958a4d3692d95459d5384c773a21880eb6d4dc90fcab84b62b2cc66deade1b1a26e8d239c94e75781ee5e866181b2579a9b16186e67079bc35ed2bdb6c57e82e578fe3b37ad7f7983d47a49a5f0f82240fe92afdc5a7d17fe9062fe3454946952765b1cf8337691d715a9b4ce5c78be8fb0179eae49ea9fc488308d549bacd1b0d0577a2032117f02c62f12c3db1b67f8e0b0dc53eaa182676540f785267d44253acf60abd0be18b91972815b7aa80be6e20789dad365ba0a610050f081aebc1b20d80b3aa532be0b2dbbffe32359bf0cf7a97ecd0054d986a03dcdf3e8fe9b796077c6d12ece9312fb4fa38b57998ea31f2d78851520a85779ed9cf5712c7278ee9d2be1f8d8e3759cd1a49143e90edc9a6dc7fcc7d7693733693df0649a67758c55bd0acf3368534d84efdf560e8221edcee71591ea8c203146cc9d8aaf97b0b756ff54b7f826775638f3b6a2d65a99d5f27a3acd503d3a19ac732092c7d73d4dca4bf7ac546e5ffab1304f77e6d6724aade54eeaaa920eaaceacd1b78d70b787773ef4b7448cbcc485b55fadd1ca22430a824360da74d910d09aa130e1565673b1532d0231ecbaf7d3ca79ab464dea076b5dcd29b6bb9acee554788c0c8d82d145b78fe6dbafbfff729273aa7f943d6c49b7f77f0b214cb35a203598366fb8ed9e6a9e1da7203beca6b86286aab0e0608199c00c466c2ca247b7d3bf5c5255485a6507ee3959bdbefd95f98d00966925eeca3e738f6b8469c6c73a112a6fa28d448b1cc2287ea7afcc5277d417285f14eecdc9e3e5ba82215dec3f8ec22b65f8672f22385b41fcb89a96dcfcb18800b2b1461f39986eab15a8caa5a954f2ec19dd9e6d505b4fbc87478bb2178231cc214175036245f8cea200415a36b29b0bf0171840b838dde166d21bf1abe6cb45ae1d7a3c5c4831e7dd1e2c02e9cc67d5648a18330c841f00b3d9102e219e39929a300810e33e2bf0fb83949d6c220ad34b50931864810b41576f11e0c303cfb6f8a29e1429f20356f82d094714df497bc8878a8a2f965f9cc40c13c21fd7d880b7f13cbd29b894db469b5a1711b039ac1eec76a72763170c40e90e78623f73dbcba9b000c280092a8b8f6d98954c70c96f00f31ed69c47d0682cccfa6d9b11709f43573ebe9e3b54277eb961b52c5768ac4b53253021af69a646e71135eaef611e6df5a9c2f775b3f67a405b3d810eb4c1f136644105a552326e891db73149822731fcf45c37bf273449652b7c597706dbcd9f518d07c5c67b12fb5d6ba65240e7d6b07d2a70377a9dea017d518d809db75311cb410f0d518ad95c7a4d78a0bb0942ccd63b407f8699eff2175e829dd6177ce3e7fd617eabf1000000000000000000000000000000000000000000000000000004080f14191d"
+     },
+     "notarization": null
+    },
+    "artifactName": null
+   },
+   "runtime": {
+    "record": {
+     "v": 1,
+     "kind": "aere-proof-of-runtime-attestation",
+     "statement": {
+      "v": 1,
+      "kind": "aere-proof-of-runtime",
+      "artifactSha256": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "attestedSha256": "0xd0ce419be4152cc92aaf23799d6551044e286057bf9583032e4277317c742d1b",
+      "host": "lab-probe",
+      "matches": true,
+      "createdAt": "2026-10-02T05:16:47.000Z"
+     },
+     "statementHash": "0xff7a65a7c43bf51e19983e2b2c4abb5a8a1ff03ee8a9765b390d4d0e12606d4b"
+    },
+    "auditLog": [
+     {
+      "seq": 0,
+      "prev": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "proof": {
+       "v": 1,
+       "kind": "aere-proof-of-runtime-attestation",
+       "statement": {
+        "v": 1,
+        "kind": "aere-proof-of-runtime",
+        "artifactSha256": "0xd0ce419be4152cc92aaf23799d6551044e286057bf9583032e4277317c742d1b",
+        "attestedSha256": "0xd0ce419be4152cc92aaf23799d6551044e286057bf9583032e4277317c742d1b",
+        "host": "lab-probe",
+        "matches": true,
+        "createdAt": "2026-10-02T05:16:47.000Z"
+       },
+       "statementHash": "0x43be8a42d60c487d5f31d4d45f05122aaab8aad7ef851e8a3df32d8469dc9fd8"
+      },
+      "hash": "0x191e053dd8a9362c1f7be1f9fd2ec91a6a3b39c49d1255e01c55f21f14ba52d5"
+     }
+    ],
+    "head": {
+     "v": 1,
+     "kind": "aere-audit-head-attestation",
+     "statement": {
+      "v": 1,
+      "kind": "aere-audit-head",
+      "host": "lab-probe",
+      "count": 1,
+      "head": "0x191e053dd8a9362c1f7be1f9fd2ec91a6a3b39c49d1255e01c55f21f14ba52d5",
+      "createdAt": "2026-10-02T05:18:47.712Z"
+     },
+     "statementHash": "0x3df17b7cdc1197d45291c50b27ffe66c9b7317d66c7fa94589673886d07605fa"
+    }
+   },
+   "witness": {
+    "heads": [
+     {
+      "v": 1,
+      "kind": "aere-agent-ledger-head-attestation",
+      "statement": {
+       "v": 1,
+       "kind": "aere-agent-ledger-head",
+       "agentId": "aere-agent:965ac8dd3578bd4c32289394319a516b5f513947",
+       "session": "08bdf8fc04fba02a829bc11220a86e40",
+       "policyHash": "0x5040392a96c4f93295031ecc408d40b2ab717df5d6a8031d915377900bf06b76",
+       "seq": 0,
+       "hash": "bd9095330bb9b9bec67463d842b9eaec595f108ec221bcfff3cf14104a0e4dcb",
+       "createdAt": "2026-10-02T05:18:52.410Z"
+      },
+      "statementHash": "0x596f0fbc420a50a9289332a2c28a379f66b8a2d58fe4e5a458a98fb16db61e1a",
+      "notarization": {
+       "chainId": 28001,
+       "notary": "0x70099E62735500AA2F85B60C518551a57B202d54",
+       "firstSeen": 1790918334,
+       "txHash": "0x03a9151c4e6257f40548bb57b9173cc45677529302ce8666390f386e5100e9ca",
+       "block": 4383359
+      }
+     }
+    ],
+    "chainId": 28001
+   }
+  },
+  "chain": 28001
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "aitrust.runtime-artifact-mismatch"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "PASSED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

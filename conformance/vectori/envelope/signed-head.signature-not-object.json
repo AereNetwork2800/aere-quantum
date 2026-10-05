@@ -1,0 +1,51 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "envelope/signed-head.signature-not-object",
+ "artifact": "envelope",
+ "title": "the signature field is a string",
+ "source": "derived from envelope/signed-head.valid",
+ "requires": [],
+ "exercises": [
+  "envelope.form",
+  "envelope.integrity",
+  "envelope.signature"
+ ],
+ "base": "envelope/signed-head.valid",
+ "mutation": {
+  "op": "set",
+  "path": [
+   "envelope",
+   "signature"
+  ],
+  "value": "signed"
+ },
+ "input": {
+  "envelope": {
+   "v": 1,
+   "kind": "aere-audit-tree-head-attestation",
+   "statement": {
+    "v": 1,
+    "kind": "aere-audit-tree-head",
+    "host": "conformance",
+    "treeSize": 3,
+    "rootHash": "0xfeabb16d0b795805345b053ff7b77d732ca566303b0dace87992b667674b1bd3",
+    "createdAt": "2026-10-03T09:33:28.671Z"
+   },
+   "statementHash": "0xe661da6bb6f98b38d5b891debb4b72111b90852f133bed0f6dc22cb3f9ae6c41",
+   "signature": "signed"
+  }
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "envelope.signature"
+  ],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "FAILED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

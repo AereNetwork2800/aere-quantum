@@ -1,0 +1,140 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "ai-trust/fresh-agent.action-refused",
+ "artifact": "ai-trust-bundle",
+ "title": "the same action under a policy that does not allow the tool: the ledger entry of the output is a refusal",
+ "source": "derived from ai-trust/fresh-agent.partial",
+ "requires": [],
+ "exercises": [
+  "aitrust.action-refused",
+  "aitrust.audit-head",
+  "aitrust.audit-log-broken",
+  "aitrust.form",
+  "aitrust.identity-key",
+  "aitrust.identity-mismatch",
+  "aitrust.ledger-invalid",
+  "aitrust.ledger-time-mismatch",
+  "aitrust.output-not-in-ledger",
+  "aitrust.policy",
+  "aitrust.policy-hash",
+  "aitrust.provenance-envelope",
+  "aitrust.runtime-after-output",
+  "aitrust.runtime-artifact-mismatch",
+  "aitrust.runtime-not-in-audit-log",
+  "aitrust.runtime-record",
+  "aitrust.version-artifact-mismatch",
+  "aitrust.version-attestation",
+  "aitrust.version-label-mismatch"
+ ],
+ "base": "ai-trust/fresh-agent.partial",
+ "mutation": {
+  "producer": "the owner's policy lists another tool; the agent recorded the action and the ledger holds the refusal",
+  "changed": [
+   [
+    "bundle",
+    "permissions"
+   ]
+  ]
+ },
+ "input": {
+  "bundle": {
+   "format": "aere-ai-trust-chain-1",
+   "createdAt": "2026-10-03T09:55:10.000Z",
+   "identity": {
+    "agentId": "aere-agent:eb2e77d319f1e34586c982215e9702ada9c88765",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\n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\nC07zEjJF\n-----END PUBLIC KEY-----\n"
+   },
+   "permissions": {
+    "policy": {
+     "v": 1,
+     "kind": "aere-agent-policy",
+     "agentId": "aere-agent:eb2e77d319f1e34586c982215e9702ada9c88765",
+     "spend": null,
+     "tools": [
+      "model:another-model"
+     ],
+     "recipients": null
+    },
+    "policyHash": "0x2950da7c240b5877859018244b8aa74d4a8bb3212111e3d2d639b5704c6962a5",
+    "ledger": {
+     "version": "aere-agent-ledger/2 (2026-09-29)",
+     "agentId": "aere-agent:eb2e77d319f1e34586c982215e9702ada9c88765",
+     "publicKeyPem": "-----BEGIN PUBLIC KEY-----\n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\nC07zEjJF\n-----END PUBLIC KEY-----\n",
+     "policyHash": "0x2950da7c240b5877859018244b8aa74d4a8bb3212111e3d2d639b5704c6962a5",
+     "session": "be6579a9db8cc4e59257f55e34c84427",
+     "entries": [
+      {
+       "seq": 0,
+       "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+       "body": {
+        "v": 2,
+        "agentId": "aere-agent:eb2e77d319f1e34586c982215e9702ada9c88765",
+        "policyHash": "0x2950da7c240b5877859018244b8aa74d4a8bb3212111e3d2d639b5704c6962a5",
+        "session": "be6579a9db8cc4e59257f55e34c84427",
+        "at": 1791021310,
+        "action": {
+         "kind": "tool",
+         "tool": "model:example-model",
+         "args": {
+          "promptHash": "0x1ed19f00c605cc860b3f375197b2c94d03d99a81c15d949294f8417d9edd1f93"
+         },
+         "at": 1791021310
+        },
+        "decision": {
+         "allowed": false,
+         "reason": "tool \"model:example-model\" is not in the allowed list"
+        },
+        "provenance": "ca0874f77b4586ec2f7e466a15c7c5f471e8aeaa84707312da0a9e7409538847",
+        "seq": 0
+       },
+       "signature": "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",
+       "hash": "f3663629cd9118b5b5bbd41002b656b3698a29b5171b9bb47d9c43bd9d5d7545"
+      }
+     ]
+    },
+    "revocations": []
+   },
+   "provenance": {
+    "proofOfAi": {
+     "v": 1,
+     "kind": "aere-proof-of-ai-attestation",
+     "statement": {
+      "v": 1,
+      "kind": "aere-proof-of-ai",
+      "model": {
+       "name": "example-model",
+       "version": "1.0",
+       "weightsSha256": null
+      },
+      "promptHash": "0x1ed19f00c605cc860b3f375197b2c94d03d99a81c15d949294f8417d9edd1f93",
+      "inputHash": "0x389e6caa2228e03f26010e68fe58dfeef97c892b1e5554fda1bdc9a7b1eca8df",
+      "outputHash": "0xd49920d0712d4c9ead9845329b4c921c5423fa71330c464363690d352b273e3c",
+      "tools": [
+       "model:example-model"
+      ],
+      "agentId": "aere-agent:eb2e77d319f1e34586c982215e9702ada9c88765",
+      "requesterHash": "0x9bba5c53a0545e0c80184b946153c9f58387e3bd1d4ee35740f29ac2e718b019",
+      "createdAt": "2026-10-03T09:55:10.000Z"
+     },
+     "statementHash": "0xd038978f96fcc37004d612e55c6ba079bf9cbce069c48ebdaf2ae5552601541c"
+    }
+   },
+   "version": null,
+   "runtime": null,
+   "witness": null
+  }
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "aitrust.action-refused"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "PASSED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

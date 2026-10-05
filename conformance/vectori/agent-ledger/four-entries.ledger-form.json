@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "agent-ledger/four-entries.ledger-form",
+ "artifact": "agent-ledger",
+ "title": "the entries are not a list",
+ "source": "derived from agent-ledger/four-entries.valid",
+ "requires": [],
+ "exercises": [
+  "agents.anchor",
+  "agents.approvals",
+  "agents.body",
+  "agents.chain",
+  "agents.decision",
+  "agents.hash",
+  "agents.identity",
+  "agents.key",
+  "agents.ledger-form",
+  "agents.other-policy",
+  "agents.policy",
+  "agents.revocation",
+  "agents.seq",
+  "agents.session",
+  "agents.signature",
+  "agents.time"
+ ],
+ "base": "agent-ledger/four-entries.valid",
+ "mutation": {
+  "op": "set",
+  "path": [
+   "ledger",
+   "entries"
+  ],
+  "value": "none"
+ },
+ "input": {
+  "ledger": {
+   "version": "aere-agent-ledger/2 (2026-09-29)",
+   "agentId": "aere-agent:d1ba277c887d6a2720b1aec21278b63aa2756430",
+   "publicKeyPem": "-----BEGIN PUBLIC KEY-----\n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\nzkO2JU2H\n-----END PUBLIC KEY-----\n",
+   "policyHash": "0x0e3c4a295d1b020f50a1dde05d2f95e46f505481dcb6ce88c00c3270e006b1f7",
+   "session": "9a38b91bc07691a3326ff629760dc149",
+   "entries": "none"
+  },
+  "policy": {
+   "v": 1,
+   "kind": "aere-agent-policy",
+   "agentId": "aere-agent:d1ba277c887d6a2720b1aec21278b63aa2756430",
+   "spend": {
+    "amount": "100",
+    "windowSeconds": 3600,
+    "asset": "AERE"
+   },
+   "tools": [
+    "retrieval"
+   ],
+   "recipients": [
+    "0xbbbb"
+   ]
+  }
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "agents.ledger-form"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

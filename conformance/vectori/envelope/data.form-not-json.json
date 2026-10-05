@@ -1,0 +1,40 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "envelope/data.form-not-json",
+ "artifact": "envelope",
+ "title": "the file is not JSON (the envelope cut short)",
+ "source": "derived from envelope/data.valid",
+ "requires": [],
+ "exercises": [
+  "envelope.form",
+  "envelope.integrity"
+ ],
+ "base": "envelope/data.valid",
+ "mutation": {
+  "producer": "the file holds text that is not JSON: the input carries it as `raw`, the text of the file, in place of `envelope`",
+  "changed": [
+   [
+    "envelope"
+   ],
+   [
+    "raw"
+   ]
+  ]
+ },
+ "input": {
+  "raw": "{\"v\":1,\"kind\":\"aere-proof-of-data-attestation\",\"statement\":{"
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "envelope.form"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

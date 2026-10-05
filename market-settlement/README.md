@@ -24,11 +24,14 @@ arbiter or after `ARBITRATION_TIMEOUT`, the terminal payout matching the state, 
 the public spec agreeing with whoever won, and the notarized envelope naming this job's spec and result before the window closed.
 Every refusal names its rule (`reguli`). A timeline the judge cannot read is refused by name, not thrown, and so is one that lacks an
 event the job state implies: a timeline with its submission event withheld used to skip the window rule and come out VALID (found by
-the conformance suite on 2026-10-03, `conformance/`).
+the conformance suite on 2026-10-03, `conformance/`). WHEN the provider's envelope was notarized is the chain's word, not the
+envelope's: the caller hands the judge the reading of the AIP-23 reference verifier for that envelope (`certified`: the first-seen
+time held by the notary under a verified post-quantum anchor); the judge takes the time from it and only compares the envelope's own
+claim with it. Until 2026-10-03 the time was taken from the claim. Without a certified reading the judge says so (`nemasurat`).
 
 ```
 AERE_TESTNET_KEY_FILE=<key> AERE_ETHERS_DIR=<dir with node_modules/ethers> node proba-piata-28001.mjs    # the flow on 28001 (five scenarios)
-node proba-judecata.mjs                       # the judge on the recorded timelines: 5 honest VALID, 15 forged or malformed INVALID, the receipt
+node proba-judecata.mjs                       # the judge on the recorded timelines: 7 honest VALID, 18 forged or malformed INVALID, the receipt
 node proba-judecata.mjs --control-negativ     # 10 plantings on a copy of piata.mjs; each forged fixture must then be accepted
 node extrage-artefact.mjs                     # regenerate AereComputeMarketV3.json from the contracts build (refuses a changed source)
 ```

@@ -1,0 +1,90 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "audit-inclusion/entry-2.inclusion-envelope",
+ "artifact": "audit-inclusion",
+ "title": "the host logged an envelope that does not hash to its statementHash: the entry is in the tree, and it is not an envelope",
+ "source": "derived from audit-inclusion/entry-2.valid",
+ "requires": [],
+ "exercises": [
+  "audittree.head-form",
+  "audittree.head-hash",
+  "audittree.inclusion-entry",
+  "audittree.inclusion-envelope",
+  "audittree.inclusion-head",
+  "audittree.inclusion-index",
+  "audittree.inclusion-leaf",
+  "audittree.inclusion-path",
+  "audittree.proof-form"
+ ],
+ "base": "audit-inclusion/entry-2.valid",
+ "mutation": {
+  "producer": "the host wrote a broken envelope into entry 2 and chained the log over it",
+  "changed": [
+   [
+    "proof"
+   ],
+   [
+    "head"
+   ]
+  ]
+ },
+ "input": {
+  "proof": {
+   "v": 1,
+   "kind": "aere-audit-inclusion-proof",
+   "entry": {
+    "seq": 2,
+    "prev": "0xfa923655dd1c178a0474df55d6cd29d47724fa83324fc471ac5a07fdc12e7640",
+    "proof": {
+     "v": 1,
+     "kind": "aere-proof-of-time-attestation",
+     "statement": {
+      "v": 1,
+      "kind": "aere-proof-of-time",
+      "subjectHash": "0xe12e3d24bc08d052711daa489e746297af597599f2726d945c1d6309427b9394",
+      "source": "aere-anchor",
+      "at": "2026-09-26T00:00:00Z",
+      "createdAt": "2026-09-26T00:00:00Z"
+     },
+     "statementHash": "0xbd803c1eae1875ac755df34e94e9cb20e30c12fe3c02b0c7c4cfe677040ecd30"
+    },
+    "hash": "0x8f47ac6e00b8130cef6f0b7ef475e2ba736d56e53966fbfebb8742b637d2d93f"
+   },
+   "index": 2,
+   "treeSize": 6,
+   "leafHash": "0x8bd81609c2b0a1c911a55449a52cc2de9431549648a8eed20173e9b491e26cbc",
+   "path": [
+    "0xed26b7849a8147d092ec0c0f061d16c807bf4e7f2ca018c0d363d74fc288ee21",
+    "0xb39cb026e638f9697949ddad41bd806b75a544189212669202778031310781cd",
+    "0x4b851a258b9421cebcd4132a323322a5c4df1da7970d033f9f9323ad77632af7"
+   ],
+   "rootHash": "0xff6e68fc9824fa8611ec987d9207425d6567cf8e0753a8c995daa5e1e93582a5"
+  },
+  "head": {
+   "v": 1,
+   "kind": "aere-audit-tree-head-attestation",
+   "statement": {
+    "v": 1,
+    "kind": "aere-audit-tree-head",
+    "host": "conformance",
+    "treeSize": 6,
+    "rootHash": "0xff6e68fc9824fa8611ec987d9207425d6567cf8e0753a8c995daa5e1e93582a5",
+    "createdAt": "2026-10-03T00:00:00Z"
+   },
+   "statementHash": "0x64f699c8c0cb6050bb76f63a056ac069387a44218501f4dd634f7c5969d02d1d"
+  }
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "audittree.inclusion-envelope"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

@@ -110,7 +110,7 @@ other, so both verify commands then say whether each head is signed and by which
 
 ## Tests
 
-    node proba-sidecar.mjs              # 44 checks
+    node proba-sidecar.mjs              # 45 checks
     node control-negativ-sidecar.mjs    # puts each guard back to its absent form and requires the named check to fail
     node proba-arbore.mjs               # 20: the tree (the reference roots of Certificate Transparency for 1..8 leaves, every proof up to 64 leaves, each attack)
     node control-negativ-arbore.mjs     # 14 guards removed in a copy, each turns its named test red
@@ -119,17 +119,25 @@ other, so both verify commands then say whether each head is signed and by which
 seq, a changed hash is caught, and nothing is appended to a broken chain; that a chain **rebuilt from genesis** passes
 `verify-log` alone (the stated limit) but fails against the attested head, as do a shortened log and a modified attestation,
 while a log that only grew passes; that a signed head passes the verifier's signature level and `--signer`, while a head
-signed by another key, an unsigned head with `--signer`, and a damaged signature are refused; that two writers appending 150 entries each at the same time leave an intact chain of 300;
+signed by another key, an unsigned head with `--signer`, a damaged signature, and a head signed with a classical key that
+declares `ml-dsa-65` are refused; that two writers appending 150 entries each at the same time leave an intact chain of 300;
 that a line that is not JSON is reported as broken at its seq; that the Docker and Kubernetes adapters record only running
 containers and no secret value; and that every envelope is `VALID` for the AIP-23 reference verifier. The verifier is looked
 for at `AERE_VERIFY_PROOF` (for example `verify-proof.mjs` from the `aere-node` repository, after `npm install` there); without
 it, the five checks that need it are reported as skipped and the exit code is 2, not 0.
 
-`control-negativ-sidecar.mjs` measured 10 of 10 on 2026-09-29: the version before the review (taken from the development
-history, skipped where that history is absent) and nine plantings, each disabling one guard (the writer lock, the head
+`control-negativ-sidecar.mjs` measured 11 of 11 on 2026-10-05: the version before the review (taken from the development
+history, skipped where that history is absent) and ten plantings, each disabling one guard (the requirement that the key of a
+head signature be an ML-DSA-65 key, the writer lock, the head
 comparison, the length check, the attestation hash check, the handling of an unreadable line, the digest check of `--attested`,
 the head signature check, the comparison with `--signer`, the refusal of an unsigned head when `--signer` is given).
 `proba-notarizare-testnet.mjs --key-file <testnet key>` repeats the on-chain run above (9 checks, it needs a funded testnet key).
+
+**Corrected on 2026-10-03.** Until then the check of a head's signature required the DECLARED scheme to be `ml-dsa-65` but not
+the key to be an ML-DSA-65 key: a head signed with an Ed25519, RSA or P-256 key that declared `ml-dsa-65` was reported as a head
+signed with ML-DSA-65. Found while this verifier was enrolled in the conformance suite (`conformance/`), where it is now a vector.
+The key must be an ML-DSA-65 key, or the head is refused by name. Every refusal of `verify-log`, of the inclusion check and of the
+consistency check now also carries a rule id from a declared list (`REGULI` in `sidecar.mjs` and `jurnal-arbore.mjs`).
 
 ## What it is not (yet)
 
