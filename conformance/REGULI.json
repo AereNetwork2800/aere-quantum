@@ -793,13 +793,290 @@
     }
    ],
    "marked": "by a marker on every check"
+  },
+  "identity": {
+   "artifacts": [
+    "identity-presentation"
+   ],
+   "rules": [
+    {
+     "id": "identity.form",
+     "source": "form",
+     "level": "integrity",
+     "sites": 3,
+     "says": "the presentation, its credential and its binding are well formed"
+    },
+    {
+     "id": "identity.issuer-id",
+     "source": "issuer-id",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the issuer id is the id derived from the issuer keys in the credential"
+    },
+    {
+     "id": "identity.holder-id",
+     "source": "holder-id",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the holder id is the id derived from the holder keys in the credential"
+    },
+    {
+     "id": "identity.credential-signature",
+     "source": "credential-signature",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the credential is signed by its issuer, Ed25519 and ML-DSA-65, both"
+    },
+    {
+     "id": "identity.issuer-trusted",
+     "source": "issuer-trusted",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the issuer is one of the issuers the verifier trusts"
+    },
+    {
+     "id": "identity.credential-window",
+     "source": "credential-window",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the credential is valid on the verifier's clock"
+    },
+    {
+     "id": "identity.status-list",
+     "source": "status-list",
+     "level": "integrity",
+     "sites": 1,
+     "says": "a current status list of the issuer, handed to the verifier, can be read at the credential's index"
+    },
+    {
+     "id": "identity.credential-revoked",
+     "source": "credential-revoked",
+     "level": "integrity",
+     "sites": 1,
+     "says": "no current status list of the issuer revokes the credential"
+    },
+    {
+     "id": "identity.sd-distinct",
+     "source": "sd-distinct",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the digests the credential signs are distinct"
+    },
+    {
+     "id": "identity.disclosure-readable",
+     "source": "disclosure-readable",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every disclosure shown is in its one canonical form (salt of 16 bytes or more, an allowed name)"
+    },
+    {
+     "id": "identity.disclosure-signed",
+     "source": "disclosure-signed",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the digest of every disclosure shown is one the issuer signed"
+    },
+    {
+     "id": "identity.disclosure-once",
+     "source": "disclosure-once",
+     "level": "integrity",
+     "sites": 1,
+     "says": "no claim is disclosed twice"
+    },
+    {
+     "id": "identity.disclosure-plain",
+     "source": "disclosure-plain",
+     "level": "integrity",
+     "sites": 1,
+     "says": "no disclosure covers a claim the credential has in the clear"
+    },
+    {
+     "id": "identity.claim-name",
+     "source": "claim-name",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every plain claim has an allowed name"
+    },
+    {
+     "id": "identity.binding-credential",
+     "source": "binding-credential",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the presenter signed for this credential"
+    },
+    {
+     "id": "identity.binding-disclosures",
+     "source": "binding-disclosures",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the presenter signed for exactly the disclosures shown"
+    },
+    {
+     "id": "identity.binding-delegations",
+     "source": "binding-delegations",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the presenter signed for exactly the delegation chain shown"
+    },
+    {
+     "id": "identity.presenter",
+     "source": "presenter",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the presenter is the holder, or the last delegate of the chain"
+    },
+    {
+     "id": "identity.presentation-signature",
+     "source": "presentation-signature",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the presentation is signed by the presenter, Ed25519 and ML-DSA-65, both"
+    },
+    {
+     "id": "identity.audience",
+     "source": "audience",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the presentation was made for this verifier"
+    },
+    {
+     "id": "identity.nonce",
+     "source": "nonce",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the presentation carries the nonce this verifier gave"
+    },
+    {
+     "id": "identity.freshness",
+     "source": "freshness",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the presentation was made within the allowed age of the verifier's clock"
+    },
+    {
+     "id": "identity.chain-length",
+     "source": "chain-length",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the delegation chain has at most eight links"
+    },
+    {
+     "id": "identity.delegation-form",
+     "source": "delegation-form",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every link of the chain is a delegation"
+    },
+    {
+     "id": "identity.delegation-ids",
+     "source": "delegation-ids",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "in every link, the giver and the delegate carry the ids derived from their keys"
+    },
+    {
+     "id": "identity.delegation-from",
+     "source": "delegation-from",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the first link is given by the holder, every other by the delegate of the link before"
+    },
+    {
+     "id": "identity.delegation-parent",
+     "source": "delegation-parent",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every link names the hash of the link before it"
+    },
+    {
+     "id": "identity.delegation-signature",
+     "source": "delegation-signature",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "every link is signed by who gave it, Ed25519 and ML-DSA-65, both"
+    },
+    {
+     "id": "identity.delegation-scope",
+     "source": "delegation-scope",
+     "level": "integrity",
+     "sites": 2,
+     "says": "the scope of every link can be read and is in its normal form"
+    },
+    {
+     "id": "identity.delegation-window",
+     "source": "delegation-window",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every link is valid on the verifier's clock and when the presentation was made"
+    },
+    {
+     "id": "identity.delegation-depth",
+     "source": "delegation-depth",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every link allows as many links as come after it"
+    },
+    {
+     "id": "identity.delegation-narrows",
+     "source": "delegation-narrows",
+     "level": "integrity",
+     "sites": 1,
+     "says": "a link only narrows the one before: scope, window and depth"
+    },
+    {
+     "id": "identity.delegation-credential",
+     "source": "delegation-credential",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the scope of every link covers this credential"
+    },
+    {
+     "id": "identity.delegation-claims",
+     "source": "delegation-claims",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the scope of every link covers the claims disclosed"
+    },
+    {
+     "id": "identity.delegation-audience",
+     "source": "delegation-audience",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the scope of every link covers the audience"
+    },
+    {
+     "id": "identity.delegation-revoked",
+     "source": "delegation-revoked",
+     "level": "integrity",
+     "sites": 1,
+     "says": "no revocation handed to the verifier, signed by the giver of a link or by the holder, has taken effect"
+    },
+    {
+     "id": "identity.unreadable",
+     "source": "unreadable",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every field a check reads can be read (a time is an RFC 3339 UTC time, a hash input is JSON)"
+    }
+   ],
+   "marked": "by a marker on every check"
   }
  },
  "notEnrolled": [
   {
-   "verifier": "identity",
-   "refusalSites": 41,
-   "why": "its checks are labelled rows, not rule ids (counted: the check rows of its presentation verifier; its SD-JWT, Travel Rule and compliance verifiers are not counted)"
+   "verifier": "identity: SD-JWT (RFC 9901)",
+   "refusalSites": 26,
+   "why": "its refusals carry texts, not rule ids (counted: the calls of its refusal helper); it is checked by its own probe, on the RFC 9901 vectors"
+  },
+  {
+   "verifier": "identity: Travel Rule",
+   "refusalSites": 20,
+   "why": "its refusals are reasons in a list, not rule ids (counted: the places that add one); it takes the presentation verdict from the enrolled verifier"
+  },
+  {
+   "verifier": "identity: compliance",
+   "refusalSites": 3,
+   "why": "its refusals are reasons in a list, not rule ids (counted: the places that add one); it takes the presentation verdict from the enrolled verifier"
   }
  ]
 }

@@ -19,6 +19,12 @@ Verdict: `VALID` when every present level PASSED **and** the witness PASSED; `IN
 (an UNMEASURED level, or no witness). Every level reports what it rests on. A verdict says that the bytes link and who vouches for
 each link. It does not say the model is good, the host is honest, or the output is true.
 
+Since 2026-10-03 the verdict also carries `rules`: the reason code of every level that failed, sorted (`reason` is only the first
+of them). The chain inherits what its children refuse. Since that same day the agents' ledger verifier refuses a ledger whose agent
+key is not an ML-DSA-65 key, and the audit log verifier refuses a head whose signature declares `ml-dsa-65` and was made with a
+classical key; a bundle that carries either is `INVALID` here, as `ledger-invalid` or `audit-head`. Measured on 2026-10-05 by rows
+F11, F12 and F13 of the probe below, each with its planting in the negative control.
+
 ```
 import { construieste, verifica } from './lant-de-incredere.mjs';
 const bundle = construieste({ ledger, policy: { policy, policyHash }, proofOfAi, software: { attestation }, runtime: { record, auditLog, head }, witness: { heads: [notarizedHead], chainId: 28001 } });
@@ -36,8 +42,8 @@ const v = await verifica(bundle, { rpc: 'https://testnet-rpc.aere.network', chai
 ## Probes
 
 ```
-AERE_VERIFY_PROOF=<verify-proof.mjs from aere-node> node proba-lant-de-incredere.mjs   # no network: 13 rows (the chain, then every link broken on purpose)
-AERE_VERIFY_PROOF=... node proba-lant-de-incredere.mjs --control-negativ               # 8 plantings in a copy of the verifier; each must turn its fixture red
+AERE_VERIFY_PROOF=<verify-proof.mjs from aere.network/tools> node proba-lant-de-incredere.mjs   # no network: 16 rows (the chain, then every link broken on purpose)
+AERE_VERIFY_PROOF=... node proba-lant-de-incredere.mjs --control-negativ               # 11 plantings in a copy of the verifier; each must turn its fixture red
 AERE_VERIFY_PROOF=... AERE_NOTARY_KEY_FILE=<key> AERE_ETHERS_DIR=<dir with node_modules/ethers> node proba-lant-de-incredere.mjs --viu
                                                                                        # plus the witness on testnet 28001 (a notarization paid with a test key)
 ```

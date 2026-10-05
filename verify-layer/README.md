@@ -81,7 +81,7 @@ messages are cut before any long hex string.
 head, notarized in block 3,699,939 on 2026-09-27. Anyone can check both halves:
 
     node sidecar.mjs verify-log --log dovezi-notarizare-testnet/audit.log --attested dovezi-notarizare-testnet/cap-notarizat-28001.json
-    node verify-proof.mjs dovezi-notarizare-testnet/cap-notarizat-28001.json      # the AIP-23 reference verifier (aere-node/tools)
+    node verify-proof.mjs dovezi-notarizare-testnet/cap-notarizat-28001.json      # the AIP-23 reference verifier (aere.network/tools)
 
 The first says the log is the one that was notarized; the second, measured on 2026-09-29, reports `finality: PASSED
 post-quantum` under a certified anchor of the testnet, and `VALID`.
@@ -123,7 +123,7 @@ signed by another key, an unsigned head with `--signer`, a damaged signature, an
 declares `ml-dsa-65` are refused; that two writers appending 150 entries each at the same time leave an intact chain of 300;
 that a line that is not JSON is reported as broken at its seq; that the Docker and Kubernetes adapters record only running
 containers and no secret value; and that every envelope is `VALID` for the AIP-23 reference verifier. The verifier is looked
-for at `AERE_VERIFY_PROOF` (for example `verify-proof.mjs` from the `aere-node` repository, after `npm install` there); without
+for at `AERE_VERIFY_PROOF` (`verify-proof.mjs` as published at aere.network/tools, with `verify-anchor.mjs`, `mpt.mjs`, `falcon512.mjs`, `registry-v3.mjs` and `package.json` beside it and `npm install` done there); without
 it, the five checks that need it are reported as skipped and the exit code is 2, not 0.
 
 `control-negativ-sidecar.mjs` measured 11 of 11 on 2026-10-05: the version before the review (taken from the development

@@ -17,5 +17,5 @@ an incomplete envelope. Notarization and the post-quantum certificate over it co
 
 Test: `node proba-proof-kinds.mjs` (24 checks: every kind built and found `VALID` by the reference verifier, six negative
 controls such as content changed after hashing or a required field missing, no raw content in any envelope, bytes hashed as
-bytes). It needs the AIP-23 reference verifier: `AERE_VERIFY_PROOF=<path to verify-proof.mjs>` (from the `aere-node`
-repository, after `npm install` there); without it the test reports that it did not measure and exits with 2. Node.js 24.
+bytes). It needs the AIP-23 reference verifier: `AERE_VERIFY_PROOF=<path to verify-proof.mjs>` (as published at
+aere.network/tools, with `verify-anchor.mjs`, `mpt.mjs`, `falcon512.mjs`, `registry-v3.mjs` and `package.json` beside it and `npm install` done there); without it the test reports that it did not measure and exits with 2. Node.js 24.

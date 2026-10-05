@@ -95,5 +95,5 @@ computes nothing in the browser, and a bundle pasted there directly is shown as 
     node proba-consola-web.mjs          # 26: the viewer in a real Chromium, phone (390 px) and desktop (1440 px); needs playwright-core and a Chromium
     node control-negativ-consola-web.mjs   # 8 defects planted in a copy of the page, each turns its named check red
 
-The report test runs the envelope through the AIP-23 reference verifier (`AERE_VERIFY_PROOF=<verify-proof.mjs from aere-node>`).
+The report test runs the envelope through the AIP-23 reference verifier (`AERE_VERIFY_PROOF=<verify-proof.mjs from aere.network/tools>`).
 No third party has reviewed any of this.

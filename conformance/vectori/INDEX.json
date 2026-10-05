@@ -1,23 +1,24 @@
 {
  "v": 1,
  "kind": "aere-conformance-vector-index",
- "count": 206,
+ "count": 273,
  "artifacts": {
   "envelope": 64,
   "payment-risk": 11,
   "payment-receipt": 10,
   "market-timeline": 26,
   "ai-trust-bundle": 24,
-  "audit-log": 17,
+  "audit-log": 19,
   "audit-inclusion": 10,
   "audit-consistency": 4,
   "agent-ledger": 18,
+  "identity-presentation": 65,
   "dataset-record": 6,
   "dataset-answer": 11,
   "dataset-consistency": 3,
   "dataset-sample": 2
  },
- "offline": 197,
+ "offline": 264,
  "online": 9,
  "rules": {
   "agents.anchor": [
@@ -157,7 +158,8 @@
   ],
   "auditlog.head-scheme": [
    "audit-log/signed-head.head-scheme",
-   "audit-log/signed-head.head-scheme-classical-key"
+   "audit-log/signed-head.head-scheme-classical-key",
+   "audit-log/signed-head-any-signer.head-scheme-classical-key"
   ],
   "auditlog.head-short": [
    "audit-log/head-at-four.head-short"
@@ -299,6 +301,139 @@
    "envelope/signed-head.signature-classical-key",
    "envelope/signed-head.signature-not-object",
    "envelope/signed-head.signature-no-key"
+  ],
+  "identity.audience": [
+   "identity-presentation/direct.audience"
+  ],
+  "identity.binding-credential": [
+   "identity-presentation/direct.binding-credential"
+  ],
+  "identity.binding-delegations": [
+   "identity-presentation/delegated.chain-cut",
+   "identity-presentation/delegated.binding-delegations"
+  ],
+  "identity.binding-disclosures": [
+   "identity-presentation/direct.binding-disclosures-removed",
+   "identity-presentation/direct.binding-disclosures-added"
+  ],
+  "identity.chain-length": [
+   "identity-presentation/delegated.chain-length"
+  ],
+  "identity.claim-name": [
+   "identity-presentation/direct.claim-name"
+  ],
+  "identity.credential-revoked": [
+   "identity-presentation/direct.credential-revoked",
+   "identity-presentation/direct.credential-revoked-second-list"
+  ],
+  "identity.credential-signature": [
+   "identity-presentation/direct.issuer-classical-key",
+   "identity-presentation/direct.credential-signature",
+   "identity-presentation/direct.credential-signature-ed25519",
+   "identity-presentation/direct.credential-signature-claim-edited"
+  ],
+  "identity.credential-window": [
+   "identity-presentation/direct.clock-years-later",
+   "identity-presentation/direct.credential-window-expired",
+   "identity-presentation/direct.credential-window-not-yet"
+  ],
+  "identity.delegation-audience": [
+   "identity-presentation/delegated.delegation-audience"
+  ],
+  "identity.delegation-claims": [
+   "identity-presentation/delegated.delegation-claims"
+  ],
+  "identity.delegation-credential": [
+   "identity-presentation/delegated.delegation-credential"
+  ],
+  "identity.delegation-depth": [
+   "identity-presentation/delegated.delegation-depth-zero",
+   "identity-presentation/delegated.delegation-depth-negative"
+  ],
+  "identity.delegation-form": [
+   "identity-presentation/delegated.delegation-form"
+  ],
+  "identity.delegation-from": [
+   "identity-presentation/delegated.delegation-from"
+  ],
+  "identity.delegation-ids": [
+   "identity-presentation/delegated.delegation-ids"
+  ],
+  "identity.delegation-narrows": [
+   "identity-presentation/delegated.delegation-depth-zero",
+   "identity-presentation/delegated.delegation-narrows"
+  ],
+  "identity.delegation-parent": [
+   "identity-presentation/delegated.delegation-parent"
+  ],
+  "identity.delegation-revoked": [
+   "identity-presentation/delegated.delegation-revoked",
+   "identity-presentation/delegated.delegation-revoked-by-giver"
+  ],
+  "identity.delegation-scope": [
+   "identity-presentation/delegated.delegation-scope-field",
+   "identity-presentation/delegated.delegation-scope-unsorted"
+  ],
+  "identity.delegation-signature": [
+   "identity-presentation/delegated.delegation-signature"
+  ],
+  "identity.delegation-window": [
+   "identity-presentation/delegated.delegation-window"
+  ],
+  "identity.disclosure-once": [
+   "identity-presentation/direct.disclosure-once"
+  ],
+  "identity.disclosure-plain": [
+   "identity-presentation/direct.disclosure-plain"
+  ],
+  "identity.disclosure-readable": [
+   "identity-presentation/direct.disclosure-readable"
+  ],
+  "identity.disclosure-signed": [
+   "identity-presentation/direct.disclosure-signed"
+  ],
+  "identity.form": [
+   "identity-presentation/direct.form",
+   "identity-presentation/direct.form-null",
+   "identity-presentation/direct.form-credential",
+   "identity-presentation/direct.form-binding"
+  ],
+  "identity.freshness": [
+   "identity-presentation/direct.freshness",
+   "identity-presentation/direct.clock-years-later"
+  ],
+  "identity.holder-id": [
+   "identity-presentation/direct.holder-id"
+  ],
+  "identity.issuer-id": [
+   "identity-presentation/direct.issuer-id-impostor",
+   "identity-presentation/direct.issuer-classical-key"
+  ],
+  "identity.issuer-trusted": [
+   "identity-presentation/direct.issuer-trusted"
+  ],
+  "identity.nonce": [
+   "identity-presentation/direct.nonce"
+  ],
+  "identity.presentation-signature": [
+   "identity-presentation/direct.presentation-signature",
+   "identity-presentation/direct.presentation-signature-ed25519",
+   "identity-presentation/direct.presentation-signature-no-ml-dsa",
+   "identity-presentation/direct.presentation-signature-alg"
+  ],
+  "identity.presenter": [
+   "identity-presentation/direct.presenter",
+   "identity-presentation/delegated.chain-cut"
+  ],
+  "identity.sd-distinct": [
+   "identity-presentation/direct.sd-distinct"
+  ],
+  "identity.status-list": [
+   "identity-presentation/direct.status-list",
+   "identity-presentation/direct.status-list-index"
+  ],
+  "identity.unreadable": [
+   "identity-presentation/direct.unreadable"
   ],
   "market.arbiter": [
    "market-timeline/s2.arbiter",
@@ -1465,6 +1600,20 @@
    "sha256": "0x9059e71850943902bf72d63252bb7ac3fe2dad6a8d788c1dbd4788f9f9c9142e"
   },
   {
+   "id": "audit-log/signed-head-any-signer.valid",
+   "artifact": "audit-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x7626105519f844355356d1c9612104ee3681137529dbf4334c2f8bcebb09309d"
+  },
+  {
+   "id": "audit-log/signed-head-any-signer.head-scheme-classical-key",
+   "artifact": "audit-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xefb6884495a21a39a817d534a16f5c4a751ceb2d891a136fec6a7197998e9f47"
+  },
+  {
    "id": "audit-inclusion/entry-2.valid",
    "artifact": "audit-inclusion",
    "verdict": "VALID",
@@ -1687,6 +1836,461 @@
    "verdict": "INVALID",
    "requires": [],
    "sha256": "0x2f99a5b5fa7e3413b2e9828dbb64c17b9d8f35fc41283e125655cc0c1e03a976"
+  },
+  {
+   "id": "identity-presentation/direct.valid",
+   "artifact": "identity-presentation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2cd843f0ac5a18485e606cc6c16278588c3a43b927d7f82c2779f454076bafd1"
+  },
+  {
+   "id": "identity-presentation/delegated.valid",
+   "artifact": "identity-presentation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x69f157152efa834126703216e74db21df431f55929ee174e1b96aa10c26479ba"
+  },
+  {
+   "id": "identity-presentation/direct.no-audience.partial",
+   "artifact": "identity-presentation",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xf6a4f806012e7241310031a47c89c5991531d68da82a4e03693adb62fcfed862"
+  },
+  {
+   "id": "identity-presentation/direct.no-nonce.partial",
+   "artifact": "identity-presentation",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x3ff031f2d016edd5a97cb41699d7bfa535c2a11a412ce4d06a6c5acee02eab80"
+  },
+  {
+   "id": "identity-presentation/direct.no-trusted-issuers.partial",
+   "artifact": "identity-presentation",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xf29f1d3c13ac9f893d72bd81b50caf55022cc4b2d7b60d95f1414365ea4626e7"
+  },
+  {
+   "id": "identity-presentation/direct.no-status-list.partial",
+   "artifact": "identity-presentation",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x4300a19338893abed2b1e9623bb795107a2ac9acfb43c58bb549d5725220833c"
+  },
+  {
+   "id": "identity-presentation/direct.status-list-other-issuer.partial",
+   "artifact": "identity-presentation",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x2627d5a91f32ab3128e158a2c19b44010c58ae1061209192befe5ad92b0fc2fa"
+  },
+  {
+   "id": "identity-presentation/direct.status-list-expired.partial",
+   "artifact": "identity-presentation",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xf2fa7a516954590bd8225783262be59fa9a7783473ad95b736dfe478672f2b4c"
+  },
+  {
+   "id": "identity-presentation/delegated.revocation-by-stranger.valid",
+   "artifact": "identity-presentation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x0cc30308af78fe2ca098a06be7fa298ab3797d15e9a45ab136ccaa3f6c9f57b6"
+  },
+  {
+   "id": "identity-presentation/delegated.revocation-in-the-future.valid",
+   "artifact": "identity-presentation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x1094885bd85aaaf57989d15a4a76946283f4c9e5e510523953ef2ab72f48a5d4"
+  },
+  {
+   "id": "identity-presentation/direct.form",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6db970fc0e701dd82e77a092f215952c1fe66ba63fcbe8a40c20718088771db3"
+  },
+  {
+   "id": "identity-presentation/direct.form-null",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2fbfdf1c7b6df911453731c32257e038d2f137d3c5c8cda0891bdf37f8b75b58"
+  },
+  {
+   "id": "identity-presentation/direct.form-credential",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xfcee75ae1f03392e53b6ca85a0001c118128c1c70539025b8dfd3ee02758b4a6"
+  },
+  {
+   "id": "identity-presentation/direct.form-binding",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdd5e4eaa39c9f3bf2572a88b95b99ab330c8a1ec41d4b5c4fb2d78f600bf5c27"
+  },
+  {
+   "id": "identity-presentation/direct.issuer-trusted",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x413806a53ff65f4ac24b5377429258fd32ddedd0b7c390bfe3280d0c13bc46a9"
+  },
+  {
+   "id": "identity-presentation/direct.credential-revoked",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb365e9a08e4bcdb1fad9c21aab3b0c9327ee1a6a8b5c86ca048e1048263ccd30"
+  },
+  {
+   "id": "identity-presentation/direct.credential-revoked-second-list",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdaf536b463d57407fd8d940cb01941ffa0dfd5a78fd6f0fe78a4174ba969dd8a"
+  },
+  {
+   "id": "identity-presentation/direct.status-list",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7d1870e20c27412ff712f28d9b06a4d8d9c4edc55711d0e0766ea6351bcfd34a"
+  },
+  {
+   "id": "identity-presentation/direct.status-list-index",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc0b9af28f8bf6bcc9927e9aeb77415b1a6cf64609452944724040febe954f432"
+  },
+  {
+   "id": "identity-presentation/direct.binding-disclosures-removed",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4c89bb4dabb9fab8abb44577f4dce13b7b44745edb3dac66a42e0467748ec37e"
+  },
+  {
+   "id": "identity-presentation/direct.binding-disclosures-added",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x16168c0fe0cde15b4db0d9c09c673867e5a30fce61c3b0076ac62875c55aec26"
+  },
+  {
+   "id": "identity-presentation/direct.presentation-signature",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x391ba6f98d09a91ac92ba2025900d534e34236acda69d8d31f29768c216e0083"
+  },
+  {
+   "id": "identity-presentation/direct.presentation-signature-ed25519",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x05500d4610b6da075b34cd54cfa4cf566c6c6ab0fbb701e3ca56d09a74615136"
+  },
+  {
+   "id": "identity-presentation/direct.presentation-signature-no-ml-dsa",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf9bb52b57c83e1477919b70f0f57a56524fdc313a7200967e41f58e2175e72ba"
+  },
+  {
+   "id": "identity-presentation/direct.presentation-signature-alg",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x49b54e807b0563aa5f8750c84a28e4eda146dd145e6efeccfeab8f989c128dae"
+  },
+  {
+   "id": "identity-presentation/direct.audience",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd460a9059f5884c75eae011538d76bb47392fa03c56aa30da5b19c3eeebd359b"
+  },
+  {
+   "id": "identity-presentation/direct.nonce",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa36492e495e920e5ddccc15b7b097d8427013896ba039e567edb2d702636bd81"
+  },
+  {
+   "id": "identity-presentation/direct.freshness",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd6f69e447ecb0c964d54660f0cd3f55709b0a0996cddd3bc9e90bb84ddecccc5"
+  },
+  {
+   "id": "identity-presentation/direct.clock-years-later",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd0a0eb8a67bcad06abd156ef182b6c3c608e1d2f3b76883efc56fd15cbda6a34"
+  },
+  {
+   "id": "identity-presentation/direct.issuer-id-impostor",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc3f4eb80e51f6383c41be9ef1982622e53ad16b1bff06b13e06c7c711b39b259"
+  },
+  {
+   "id": "identity-presentation/direct.issuer-classical-key",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf191d6941d3fd41737c7732e945d72e0523d9a45dcdcd6f43f51dcbf37429cf3"
+  },
+  {
+   "id": "identity-presentation/direct.holder-id",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdd4caad757b0bd3f0030d60fa77c6b1fb714f286b159985637cd2f3f93ce1e45"
+  },
+  {
+   "id": "identity-presentation/direct.credential-signature",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd9182e35ce04b40f47ed2ffbeda58941996b70bdf6fae1994a0012280f474afe"
+  },
+  {
+   "id": "identity-presentation/direct.credential-signature-ed25519",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdcd93cf06e46b5ecc07117c6bb436d10618bcef9ca16bbc61b41f17dbe9a6246"
+  },
+  {
+   "id": "identity-presentation/direct.credential-signature-claim-edited",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xfac17f6b19d37ed30536183fe1a44510be217d411db02a0432b198ccde48ccf5"
+  },
+  {
+   "id": "identity-presentation/direct.credential-window-expired",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xbc3b1851677841c6c20c92dba19e4a828a71ddbaef8b6473c2eca9fef3022ee2"
+  },
+  {
+   "id": "identity-presentation/direct.credential-window-not-yet",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd47462221a1fed170975c56e1d188a8dda809d554cdccdbcbdded9bf4d82b357"
+  },
+  {
+   "id": "identity-presentation/direct.sd-distinct",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf2cbffbc8b9ba8beef0344e91f43619f2faccf650f28473a01fe1fa87f956001"
+  },
+  {
+   "id": "identity-presentation/direct.disclosure-readable",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x95620de4af04dcfed3ca517171853741fc0f9612723a75aa365d6e058b29b38b"
+  },
+  {
+   "id": "identity-presentation/direct.disclosure-signed",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x32095f4750634a06d20a7f7d24052d43e3279cba65d0edfbf9fb9079931e5cab"
+  },
+  {
+   "id": "identity-presentation/direct.disclosure-once",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8b33ae2df90f7753fc7bf6f2fdab97652d55faca5e301abacd4c5b7dcc530f72"
+  },
+  {
+   "id": "identity-presentation/direct.disclosure-plain",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x59a94a95d8380db071d0fb0d1ca5dd08bfd4492055051f5952c1c4b6ddc09a8f"
+  },
+  {
+   "id": "identity-presentation/direct.claim-name",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x898ebaa48f976857b948eb8e78c5a23a860dc152e56a9b76bd2dcaab252d29e7"
+  },
+  {
+   "id": "identity-presentation/direct.binding-credential",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x388ad1d6f32d8432dc6f33ce54696ee50009f7500c8cec227ef51d9b3fccc3c4"
+  },
+  {
+   "id": "identity-presentation/direct.presenter",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8f5fbe53736fe9b41511a68d5a0c66ea8cd993be6c3545681f1432f25845d5f8"
+  },
+  {
+   "id": "identity-presentation/direct.unreadable",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xcbf5ddb07fed4b0f965eada47b98c724fa7e4351770334bbb6233d1c28ca45b6"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-revoked",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x89c52f384796c4441818b0c5a0b4ed0e0498882771a87cb43c08c55407d91b60"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-revoked-by-giver",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5bd8a19abcd7ac65395b59a689bc9da7bdfd08edeee16af02e88df32764bf4cc"
+  },
+  {
+   "id": "identity-presentation/delegated.chain-cut",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x080530f20b328172215992597feded8e108048a58397bc8a670cd25e840a773b"
+  },
+  {
+   "id": "identity-presentation/delegated.binding-delegations",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5fe866c0a5b4640b46799aed8431f8eb1c05a4c4cedc4f59b5e52e184272d74d"
+  },
+  {
+   "id": "identity-presentation/delegated.chain-length",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x16e79221ea462ddbc126d206be22a9917b0fa8407ddc23f247bbdaa070197928"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-form",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x98f161844bc16c16b03b90736aa87eaaf66018b1be88cbd8bb803cd7e6240d51"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-ids",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5f77221f87875f46310578f3322b4c5ff70bd798ce658f97bfba513782c8b090"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-from",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa4cf18b5efceb038a681c68c60ee26fe7cd1b8e6b4c9c01dda31977630b31c84"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-parent",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb89a5b8d3b4fc4c97af63a7786cca1d1e015f7e718f22f946b0ee8d8d983c643"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-signature",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7773b50cffa03823195da0467c79d28304aa65bb3960590b35286cd0b8342a5e"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-scope-field",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4c4f28d9b020136af57bce74c34286fcc7dff51155a7036739967c00ad7bea0e"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-scope-unsorted",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe9212d24c67684e22fbd2f747ebcc19c4816edf272ab54802659a14bad30508c"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-window",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xaea4497bfe401612741bd9f4d6c3b6eaa2cc5ba7b54cda1ab31344913ad09087"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-depth-zero",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4a3ddc53858f8ce134028070a2765dff1e299299c9db5db6f6fcfaaae8311b7a"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-depth-negative",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5a53e8bc5d283632e4488775c5363314663d80305885d2c5b8be28088dd81c47"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-narrows",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0152cf57b7c5f694b90ae038f03244ab91762ce60a6db96272235095b00de618"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-credential",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6cf0ddd08c7cdb6f74a53b96cf7e51ff63e44cff7da933a40f55a9deb011f657"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-claims",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6854d5ad358838087a96de9eb7cd6ba7b579a639fc95253d3f7333bc44539fae"
+  },
+  {
+   "id": "identity-presentation/delegated.delegation-audience",
+   "artifact": "identity-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9e9c83d66a52897c503531e8f742c7d24a9d6437898cbec6997861039d4a497c"
   },
   {
    "id": "dataset-record/r5.valid",
