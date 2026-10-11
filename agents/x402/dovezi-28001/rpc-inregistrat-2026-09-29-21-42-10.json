@@ -3,6 +3,7 @@
  "recordedAt": "2026-09-29T21:42:19.343Z",
  "rpc": "https://testnet-rpc.aere.network",
  "chainId": "0x6d61",
+ "code": "0x",
  "receipts": {
   "0xd00d81dbeac63874f11146b10008eb614a0c8c550176ed1e46a5989de41f2d20": {
    "blockHash": "0x2b37241d2181dadfaa03f8a07d84cc268556782a8c73b14435b82b6e0415b6bd",
