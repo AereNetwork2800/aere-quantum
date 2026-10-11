@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "aere-conformance-vector-index",
- "count": 273,
+ "count": 467,
  "artifacts": {
   "envelope": 64,
   "payment-risk": 11,
@@ -13,12 +13,13 @@
   "audit-consistency": 4,
   "agent-ledger": 18,
   "identity-presentation": 65,
+  "device-bundle": 194,
   "dataset-record": 6,
   "dataset-answer": 11,
   "dataset-consistency": 3,
   "dataset-sample": 2
  },
- "offline": 264,
+ "offline": 458,
  "online": 9,
  "rules": {
   "agents.anchor": [
@@ -248,6 +249,222 @@
   ],
   "dataset.sample": [
    "dataset-sample/four-of-sixteen.sample"
+  ],
+  "device.attestation-device": [
+   "device-bundle/sold-once.attestation-device",
+   "device-bundle/sold-once.attestation-device-claimed-id"
+  ],
+  "device.attestation-firmware": [
+   "device-bundle/sold-once.attestation-firmware",
+   "device-bundle/sold-once.attestation-firmware-sequence",
+   "device-bundle/sold-once.attestation-firmware-digest"
+  ],
+  "device.attestation-form": [
+   "device-bundle/sold-once.attestation-form"
+  ],
+  "device.attestation-key": [
+   "device-bundle/sold-once.attestation-device-claimed-id",
+   "device-bundle/attestation-only.attestation-key",
+   "device-bundle/attestation-only.attestation-key-not-canonical"
+  ],
+  "device.attestation-ownership": [
+   "device-bundle/sold-once.attestation-ownership"
+  ],
+  "device.attestation-signature": [
+   "device-bundle/sold-once.attestation-signature",
+   "device-bundle/sold-once.attestation-signature-scheme",
+   "device-bundle/sold-once.attestation-signature-clone",
+   "device-bundle/sold-once.attestation-signature-not-canonical",
+   "device-bundle/attestation-only.attestation-member-more",
+   "device-bundle/attestation-only.attestation-signature-member-more"
+  ],
+  "device.audience": [
+   "device-bundle/sold-once.audience"
+  ],
+  "device.authorization-action": [
+   "device-bundle/sold-once.authorization-action"
+  ],
+  "device.authorization-device": [
+   "device-bundle/sold-once.authorization-device"
+  ],
+  "device.authorization-form": [
+   "device-bundle/sold-once.authorization-form"
+  ],
+  "device.authorization-owner": [
+   "device-bundle/sold-once.authorization-owner",
+   "device-bundle/grant-only.authorization-owner-id"
+  ],
+  "device.authorization-ownership": [
+   "device-bundle/sold-once.authorization-ownership"
+  ],
+  "device.authorization-signature": [
+   "device-bundle/sold-once.authorization-signature",
+   "device-bundle/sold-once.authorization-signature-purpose",
+   "device-bundle/sold-once.authorization-signature-scheme",
+   "device-bundle/grant-only.authorization-member-more"
+  ],
+  "device.authorization-window": [
+   "device-bundle/sold-once.authorization-window",
+   "device-bundle/sold-once.authorization-window-not-yet",
+   "device-bundle/sold-once.authorization-window-after-attestation",
+   "device-bundle/sold-once.authorization-window-ended-between",
+   "device-bundle/sold-once.authorization-window-begins-after-tolerance",
+   "device-bundle/sold-once.authorization-window-ends-before-attestation"
+  ],
+  "device.chain-length": [
+   "device-bundle/chain-only.chain-length"
+  ],
+  "device.device-id": [
+   "device-bundle/manufacture-only.device-id"
+  ],
+  "device.device-key": [
+   "device-bundle/manufacture-only.device-key",
+   "device-bundle/manufacture-only.device-key-not-canonical"
+  ],
+  "device.firmware-form": [
+   "device-bundle/sold-once.firmware-form"
+  ],
+  "device.firmware-model": [
+   "device-bundle/sold-once.firmware-model"
+  ],
+  "device.firmware-retracted": [
+   "device-bundle/sold-once.firmware-retracted",
+   "device-bundle/sold-once.firmware-retracted-second-policy",
+   "device-bundle/sold-once.firmware-retracted-upper-case"
+  ],
+  "device.firmware-rollback": [
+   "device-bundle/sold-once.firmware-rollback",
+   "device-bundle/sold-once.firmware-rollback-second-policy",
+   "device-bundle/sold-once.firmware-rollback-old-release"
+  ],
+  "device.firmware-signature": [
+   "device-bundle/sold-once.firmware-signature",
+   "device-bundle/sold-once.firmware-signature-version",
+   "device-bundle/release-only.firmware-member-more"
+  ],
+  "device.firmware-signer": [
+   "device-bundle/sold-once.firmware-signer",
+   "device-bundle/release-only.firmware-signer-id"
+  ],
+  "device.firmware-software": [
+   "device-bundle/with-software.firmware-software",
+   "device-bundle/with-software.firmware-software-not-the-one-named",
+   "device-bundle/with-software.firmware-software-not-a-proof-of-software"
+  ],
+  "device.form": [
+   "device-bundle/sold-once.form",
+   "device-bundle/sold-once.form-null",
+   "device-bundle/sold-once.form-version",
+   "device-bundle/sold-once.form-transfers-not-a-list"
+  ],
+  "device.freshness": [
+   "device-bundle/sold-once.freshness",
+   "device-bundle/sold-once.freshness-ahead",
+   "device-bundle/sold-once.freshness-330s"
+  ],
+  "device.manufacture-form": [
+   "device-bundle/sold-once.manufacture-form",
+   "device-bundle/manufacture-only.manufacture-form-selective-disclosure"
+  ],
+  "device.manufacture-holder": [
+   "device-bundle/manufacture-only.manufacture-holder",
+   "device-bundle/manufacture-only.manufacture-holder-other-id",
+   "device-bundle/manufacture-only.manufacture-holder-other-keys"
+  ],
+  "device.manufacture-revoked": [
+   "device-bundle/sold-once.manufacture-revoked",
+   "device-bundle/sold-once.manufacture-revoked-second-list"
+  ],
+  "device.manufacture-signature": [
+   "device-bundle/sold-once.manufacture-signature-and-chain",
+   "device-bundle/manufacture-only.manufacture-signature",
+   "device-bundle/manufacture-only.manufacture-signature-ed25519",
+   "device-bundle/manufacture-only.manufacture-signature-no-ml-dsa",
+   "device-bundle/manufacture-only.manufacture-signature-model",
+   "device-bundle/manufacture-only.manufacture-signature-not-canonical",
+   "device-bundle/manufacture-only.manufacture-member-more",
+   "device-bundle/manufacture-only.manufacture-signature-member-more"
+  ],
+  "device.manufacture-status-list": [
+   "device-bundle/sold-once.manufacture-status-list"
+  ],
+  "device.manufacture-window": [
+   "device-bundle/manufacture-only.manufacture-window",
+   "device-bundle/manufacture-only.manufacture-window-not-yet",
+   "device-bundle/manufacture-only.manufacture-window-expired-30s"
+  ],
+  "device.manufacturer-id": [
+   "device-bundle/manufacture-only.manufacturer-id"
+  ],
+  "device.manufacturer-trusted": [
+   "device-bundle/sold-once.manufacturer-trusted"
+  ],
+  "device.nonce": [
+   "device-bundle/sold-once.nonce"
+  ],
+  "device.status-retired": [
+   "device-bundle/sold-once.status-retired",
+   "device-bundle/retired-then-active.status-retired",
+   "device-bundle/sold-once.status-retired-by-owner",
+   "device-bundle/sold-once.status-retired-by-owner-no-head",
+   "device-bundle/resold.status-retired-by-manufacturer",
+   "device-bundle/bought-back.status-retired-first-ownership",
+   "device-bundle/sold-once.status-retired-date-not-a-time",
+   "device-bundle/sold-once.status-retired-dated-just-ahead",
+   "device-bundle/sold-once.status-retired-device-id-upper-case"
+  ],
+  "device.status-suspended": [
+   "device-bundle/sold-once.status-suspended",
+   "device-bundle/bought-back.status-suspended-first-ownership",
+   "device-bundle/suspension-lifted.status-suspended-by-manufacturer",
+   "device-bundle/sold-once.status-suspended-record-expired",
+   "device-bundle/sold-once.status-suspended-same-number",
+   "device-bundle/sold-once.status-suspended-highest-number-listed-first",
+   "device-bundle/sold-once.status-suspended-same-number-listed-first"
+  ],
+  "device.transfer-device": [
+   "device-bundle/chain-only.transfer-device"
+  ],
+  "device.transfer-form": [
+   "device-bundle/sold-once.transfer-form"
+  ],
+  "device.transfer-from": [
+   "device-bundle/chain-only.transfer-from"
+  ],
+  "device.transfer-ids": [
+   "device-bundle/chain-only.transfer-ids",
+   "device-bundle/chain-unrooted.transfer-ids-giver"
+  ],
+  "device.transfer-prev": [
+   "device-bundle/sold-once.manufacture-signature-and-chain",
+   "device-bundle/chain-only.transfer-prev",
+   "device-bundle/chain-only.transfer-prev-position"
+  ],
+  "device.transfer-signature": [
+   "device-bundle/chain-only.transfer-signature",
+   "device-bundle/chain-only.transfer-signature-not-canonical",
+   "device-bundle/chain-only.transfer-signature-member-more",
+   "device-bundle/chain-only.transfer-member-more"
+  ],
+  "device.transfer-time": [
+   "device-bundle/chain-only.transfer-time",
+   "device-bundle/chain-only.transfer-time-future"
+  ],
+  "device.unreadable": [
+   "device-bundle/manufacture-only.unreadable",
+   "device-bundle/sold-once.unreadable-time-without-zone"
+  ],
+  "device.witness-envelope": [
+   "device-bundle/witnessed.witness-envelope",
+   "device-bundle/witnessed.witness-envelope-of-another",
+   "device-bundle/witnessed.witness-envelope-other-device",
+   "device-bundle/witnessed.witness-envelope-kind",
+   "device-bundle/witnessed.witness-envelope-statement-kind"
+  ],
+  "device.witness-time": [
+   "device-bundle/witnessed.witness-time",
+   "device-bundle/witnessed.witness-time-second-reading",
+   "device-bundle/witnessed.witness-time-earlier-reading-first"
   ],
   "envelope.finality": [
    "envelope/fresh-28001.finality"
@@ -2291,6 +2508,1364 @@
    "verdict": "INVALID",
    "requires": [],
    "sha256": "0x9e9c83d66a52897c503531e8f742c7d24a9d6437898cbec6997861039d4a497c"
+  },
+  {
+   "id": "device-bundle/sold-once.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2ea406345121595331d28b8febd54031af4caaf6acacc372e513465afe3e0d19"
+  },
+  {
+   "id": "device-bundle/with-software.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xfbbba51d066a34ea4a4fb7d9f317ed3e25cdcf0163afc3a29bae1d98c2f8e243"
+  },
+  {
+   "id": "device-bundle/witnessed.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x67d22a6171d691a1674a1631b653d542dbbae1efbff2aeaf0c99def157a01b1c"
+  },
+  {
+   "id": "device-bundle/no-nonce.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x765ff3d99cc608b3ac48391422ce2145bcf6736b1bd16826adecd505f6a156f8"
+  },
+  {
+   "id": "device-bundle/no-audience.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xa35bc18c01f30c3afca73319bf1d7921c347cc59a921b952236e39645ea4162e"
+  },
+  {
+   "id": "device-bundle/no-trusted-manufacturers.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xb012a02e0612ffb83fde41acbd48b6ff845bd2955110a05277b9c7cd57e044dd"
+  },
+  {
+   "id": "device-bundle/recall-list-not-read.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xe3b3f318489a103992a299de89115f05926260c9307e43b9ecee5cfb52191bad"
+  },
+  {
+   "id": "device-bundle/firmware-policy-not-read.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xebd26ca705185f92f04d312b9783cde1d7e659b7e7482d5032d534b29c27a34a"
+  },
+  {
+   "id": "device-bundle/status-not-read.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x00d4c2b2f443d2309864fe2321c2ab43602dbbedab7174159b53805776125d9d"
+  },
+  {
+   "id": "device-bundle/status-of-a-stranger.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xce26d5b1053b79d0bff7ea0426f5024c0d5ddb35ef608eacf00969c9c8e148cd"
+  },
+  {
+   "id": "device-bundle/no-attestation.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x1673698be3103b6059993b4b470bc579a0d0bb73933bb3d73692d036ecf14d43"
+  },
+  {
+   "id": "device-bundle/no-authorization.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x77933db9d9641ad35644d2bb546940c0893bced46861922107b79f22329b0c35"
+  },
+  {
+   "id": "device-bundle/no-firmware.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x80ac8adb36df7eb1eefee9cd0803153d7ef87f18c3c3280b82c478ea71550996"
+  },
+  {
+   "id": "device-bundle/software-not-read.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x19a53e29ef6bd760a16aef870ed620cb86578389122b14efaccc6e3d6cdb06c8"
+  },
+  {
+   "id": "device-bundle/notarization-not-read.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x1083beacd5348d9683e2658d0487a3d550ba842b949932c9427f885242a9a937"
+  },
+  {
+   "id": "device-bundle/manufacture-only.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x94fa9dbb926ffff8329ce637bcc8a54c4d09489ded30da06655548995d4d8718"
+  },
+  {
+   "id": "device-bundle/chain-only.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x2f49570158d36a53ef380b18929538880a4b0b44349458af15228123ebfb7ae5"
+  },
+  {
+   "id": "device-bundle/attestation-only.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x889593ea1afbee1a40352a0cabdc3fe552d111654849c180a61dcb75b191e5ae"
+  },
+  {
+   "id": "device-bundle/hardware-root.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x373de659a29ea9ce772cd86a41abf2479aec73f55a7274b28f105ea1a5a57727"
+  },
+  {
+   "id": "device-bundle/suspension-lifted.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xd0993360be8f2e0d7bf970029a26f1e663df5ada530a2cb23b6a38dbd638dd3c"
+  },
+  {
+   "id": "device-bundle/retired-by-a-stranger.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x94472aa9d81eb7cb6fb678b736a70bae94812097746c093def682df87f0efc15"
+  },
+  {
+   "id": "device-bundle/sold-once.form",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x17ed7f88e56793f5b3e0229dc057fd02913444bf9c1f4d1c65aa6e92586644e8"
+  },
+  {
+   "id": "device-bundle/sold-once.form-null",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xffe14e5548ec41ea7bf1a1eea19461a83a3ae2f212a5c9fcfc5a1ebc8b247fe9"
+  },
+  {
+   "id": "device-bundle/sold-once.manufacture-form",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8e8660d71e5168b34e4a34ad9a014d87b9f892b3aeee0d3ddd7d26b04b45ddd5"
+  },
+  {
+   "id": "device-bundle/sold-once.manufacturer-trusted",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xaf07d502f2334f390771945e32a043b096d14b37d02b60a3ce91d2589761bfc3"
+  },
+  {
+   "id": "device-bundle/sold-once.manufacture-signature-and-chain",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf2b163d31238cf553d3a7dcd9e4649e486f318bf7fccb075e887adb39f8738a9"
+  },
+  {
+   "id": "device-bundle/sold-once.manufacture-revoked",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9ac520a0d2f5449adf8a0b6ebc36b98532ea578334a1b7f82a3a64bb5cc7836a"
+  },
+  {
+   "id": "device-bundle/sold-once.manufacture-revoked-second-list",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6e3bd53d14bdf53d8c9cfdc975103a70f03af9d36eb686f4a67effa2f023ab9e"
+  },
+  {
+   "id": "device-bundle/sold-once.manufacture-status-list",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa48d2b2a48cb8fd144694a3cd585d7b44e56b7388b3872116e379b4b1692dfff"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-form",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x94e97215752e0ad8bb6941ed8a22b6a068e2740eef6ecc03e50e499076f63615"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-signature",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8beec49e089f606ebcda2b11d23f50fec12f15033765c06d5e603d98949d1f31"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-signature-version",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x574b7d9d9dffdb461a1f0f5f3e863cac0a3a499ae4bd681fe72737ff3b26916b"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-retracted",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x72426b961b39726268ee58bc20de81ae4db2508a6c85700372a9a317e4e5d7fc"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-retracted-second-policy",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9710e1a202566560dca862d368204480955fe63264c69b26f533ea0557f062aa"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-rollback",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4c125dddc4bcabc13bff72b8c7be067553554f18e8e413dee51103695c0e44a2"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-rollback-second-policy",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x16a22430c16a81a28b29cf8e01b97419de86cfd1542805711a1e18bee9108737"
+  },
+  {
+   "id": "device-bundle/sold-once.transfer-form",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe7ff31881cce5e384b3fcfeba2ce6a57bedf7443c48ca930db27759424fd1f72"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-form",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb8538d79947b3c09c3f082a014fb5ea27e8841642001712efc0433376507deab"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-signature",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8f0a2dd34a9c9fc499d8b2c85a2f8303c9942e3788da73b02efa593a72bc6d31"
+  },
+  {
+   "id": "device-bundle/sold-once.status-retired",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x67cb5b4026be2eec2476b26e23752853266971f0878815eea33e791d383f4018"
+  },
+  {
+   "id": "device-bundle/sold-once.status-suspended",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x408c1884ecec64ba2fe43d97d74667bd71223f3f561c6e0a7a1ffa7cfcf34d4f"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-form",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1ed20eb7b6cab0db7dc6105fc5b39b90a190a9522c86ecfa8e3c2b9170abd9f2"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-signature",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1b5ce3d6684a11bfc0cbcfdd1c7ecda5846f35a9de8ca65f3ec9b3950bea1a23"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-signature-scheme",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8584d94488b093298b7e842cafabddc597477c97910c308399039c1ad4cebbe9"
+  },
+  {
+   "id": "device-bundle/sold-once.audience",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9ed7d67d098f7b7251eedfdf11a50a5001799bf8767d412c7131e097ee2d3a91"
+  },
+  {
+   "id": "device-bundle/sold-once.nonce",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0596ea287da8cc51baedd1284bafb610ecabd4eab1f63c083e877800a8dafdcc"
+  },
+  {
+   "id": "device-bundle/sold-once.freshness",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa4fa8f7c88a0986a442af602264025ddd61cb491446c2c3f75ab21dc7dbab3b1"
+  },
+  {
+   "id": "device-bundle/retired-then-active.status-retired",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4ad7f9a8330806e59aac32528d20a593ea4e034e40f5113876756cafc82422e1"
+  },
+  {
+   "id": "device-bundle/with-software.firmware-software",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc90e1acb0daf2506e7e52cebdb4380ef41512f141a93974c12ff2551d24f6e97"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-time",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x719608d1278274f5d217b322e4ff8ed29087733f12c22e7d03e2ebc56462f619"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-envelope",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa144f17701d6bf6aa317063b1f435a6f865ebe89a6a74e8ec589f094b4c9b364"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-signature",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xafb4a53728a2934ee3b69ae11902e5e435c6e4aca6b9856d55722ab1b94a9c8b"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-signature-ed25519",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc884c557d150fce31793e9ef7958fe4f3b49d50154173c4df8ebf2594f231d4d"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-signature-no-ml-dsa",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x02baa6c303052eb9abad93ba45ee471223c3849518d63d68a1b242ceee0116c4"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-signature-model",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x89781171b34c12e4d61596c8d641dcd17570d6dcb3644f7dbe58c6626f878baf"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacturer-id",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x42a6695f38880306f2a4dbd49a55de28c1f56c8c7164a8ea899ee9f11c67e4d2"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-holder",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x45399ebbd01023b0d9f7954561adc11bbc4a576dd9defb7d94bdec195ee72e8e"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-window",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb4faad6d1f136da192c5e44fabd15ce3c314cd4a73341e57826990f8df7bd272"
+  },
+  {
+   "id": "device-bundle/manufacture-only.device-key",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd06dfbdfeccb42dacc8dd05227e2e71bc9a690e07d27c5d3af346d7a0582dffd"
+  },
+  {
+   "id": "device-bundle/manufacture-only.device-id",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf5a52675af9058bcb8009136bd9f357048860841780c5f2b1106ce930b7f2b9e"
+  },
+  {
+   "id": "device-bundle/manufacture-only.unreadable",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4d5d0f83fbc635a96aa42af26b633044b76208602de57def27b488aa639542ba"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-from",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe914f5b9c5346d0a6591d5f3e15db659ed083cba23f8f138144ad087ed0b6325"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-prev",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x09441dea4ffab663e94acd04f97e286c7e7455101c78c24509c97332a334056a"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-time",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0831dd9dc0983d46a976b9944ad1d1b1635717c9bb0802f3653b4e4560647457"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-device",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3ffc758f1219b08f467389d34b26aeef1b41435e41b75407f1087c5865724ca9"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-ids",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x494951800ae84dea03ef83c1288c0c8d008373521ce5b6bf6a67c826243718f3"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-signature",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1bc295a35597da03ac1c8b623a94d0c2c0b9c4a0e90849366465a30c3d1453ec"
+  },
+  {
+   "id": "device-bundle/chain-only.chain-length",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0568f6cf12268ad0e9ea1044cf1589d5e69af580b8b69379b3d56c0a1e3f54ea"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-signer",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9b33097f0b0934c0a61327335123913168ac259e5cfcb4382ad00d113760d3c7"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-model",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9fcb2f18880423086ef09cebacf7e2b386a7d33c1e5c896b1d1c04cb4a190fec"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-rollback-old-release",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8d7272272286877bab458b053d8c11d636a030bd9544efd4bb2f199112c1032d"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-firmware",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5ca6b14a18f7639371f52298a8251e75e45317c590d1601754e53473caec71ec"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-owner",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe983533b2cc05919e3209fd6e61a8831ac6508741b7a784a81397561d8c282e7"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-ownership",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8716157505773f249f22cfb8de6b9502c6c0bbf4adb8f136b3a7910749631c6b"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-window",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x18576b9406ef4a680e9e235ae79d4a37f6926079e37830927c1e3036ae75f49b"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-action",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xda69c893a0622e46d404752fb864690f2b7b6bf01ed90ecdd9a8d287722b083d"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-device",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xcc0fd4bff40764ef95846a8cbc3c167dea70cef9d7222327fa3489ec5c8932fb"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-signature-purpose",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe47ee4521af326cc08cf3a8253813b90b5d1e56a90e4c7109530e379a73cc76b"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-device",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdaa25b8f7791cd73ba4a69d38b1f9f4cfbe60d1a1b6022426d716e5e59436f2f"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-device-claimed-id",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc4e86d1beb829d69fed5c0ac833e3a68e406138c1c530aea8baaa7b604379d70"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-signature-clone",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x74a9ad475728209ace9563c796d3669c2e83db9f16d3eec42913eef5a471667c"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-ownership",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6a579e6bd80a3b994bcefc2e94a0abd66837678453ff9734c5b97c0eb379031e"
+  },
+  {
+   "id": "device-bundle/attestation-only.attestation-key",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8b46c267041ed48d38e607fdab88d527a4e952da6ea656849800d814f0cfa722"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-envelope-of-another",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0d6ca9090e59f7e8376b44addb5b6be0491b3dad97e9f8a0aa4209868b08e48f"
+  },
+  {
+   "id": "device-bundle/sold-once.status-retired-by-owner",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x837cee2fdb226c124d9f9b2c17dbde9bb4d27600f7ba009908c511a1c5d53a96"
+  },
+  {
+   "id": "device-bundle/sold-once.status-retired-by-owner-no-head",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa11f9354df4e255fbd64399b3b3029846a29fd075bc2b5f26e1c9fd3debbb60a"
+  },
+  {
+   "id": "device-bundle/resold.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xf90d88413e98fea7669f3d33a938554f1de8dd5c717e61a85c83e0f1a8e12251"
+  },
+  {
+   "id": "device-bundle/resold-after-retirement.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x48d7e825d7a4f6191039d36d53f5c1e9f7cc6f7ecefb5b88e09ea7919a9ef6b7"
+  },
+  {
+   "id": "device-bundle/resold-after-suspension.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x097f632591d3ad88e05b232d18c62120032d9dd1ef3f05a215371b4690adc0c4"
+  },
+  {
+   "id": "device-bundle/resold-seller-retires-after.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x32a14c9851d2ea03871f12f8ac6a3149f337050c18a6427393a93eeacac43e17"
+  },
+  {
+   "id": "device-bundle/resold.status-retired-by-manufacturer",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8b797a921162c666d58a7b8c060781d94ec3a0108c3e6cd8c3d4001c825be88a"
+  },
+  {
+   "id": "device-bundle/bought-back.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x13d59af5a3656d2f462a082a01b8eedf38e721840935c54c4613cac6dc065858"
+  },
+  {
+   "id": "device-bundle/bought-back.status-suspended-first-ownership",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5dbc725c65db7c3341fa3c5913959e14cf7adec5874deac2a6b5e85293f563ba"
+  },
+  {
+   "id": "device-bundle/bought-back.status-retired-first-ownership",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4131cd7d903b2502cc627fb2750a4abf47f8962414459626c880974a9f16e86f"
+  },
+  {
+   "id": "device-bundle/retired-under-an-id-not-derived.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x22ecb036628246f1c6a0a8f023ecafc1fb7e4b4d504140f9636cd01cce3a2f91"
+  },
+  {
+   "id": "device-bundle/retirement-of-another-device.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x74170e9d9666f907f0e3b89f249d1afcebd9567b77e82a5214c5e1c79a9b099e"
+  },
+  {
+   "id": "device-bundle/retirement-not-yet-in-effect.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x857f1843557a87ca0b9a5cddc2d30e6231cb116ec1b9fb8fedbb369bff6d46d9"
+  },
+  {
+   "id": "device-bundle/policy-of-another-model.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xfeb6d79b6383e6d0f8ba66fcb3a6412c9168ba51561ede4d6b51e561bf5e90de"
+  },
+  {
+   "id": "device-bundle/policy-expired.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xc10191d7ffa5e60a6e14b0f88190273000e514880b1c6ed3503e149c2029f7df"
+  },
+  {
+   "id": "device-bundle/policy-unreadable.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x5f7e793f25319216d475ebca52fa28a62c750379037522ca6bfcdbab9585a408"
+  },
+  {
+   "id": "device-bundle/policy-unreadable-beside-a-clean-one.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x3a5bde993bdc04095c99be9494d4bd3e2b6d705e3a48e39c2056a9a2efc6f927"
+  },
+  {
+   "id": "device-bundle/attested-just-ahead.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x5e6b0afecb6ca1f89d12f83975dd7e3fd26a4fa91c1820ef5c96013adf4ca1ca"
+  },
+  {
+   "id": "device-bundle/sold-once.freshness-ahead",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb8e12c1762fea16706133478be19245ea65cf489695871aae362c231dac651e5"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-firmware-sequence",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5a2f5b6f97f0fe60da0a341a99e5bd1a28da4385dda289eb9a24e5d856b2f24e"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-firmware-digest",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1dcb505e3fb8a170b97db2b41f51a82cd9ece02b612c25b7a9020101ce3a7e61"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-window-not-yet",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x73c9e96a857c9dcf733fc256321e4ccb1dbc3740a1bda754447533609b8012a7"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-window-after-attestation",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2d702309a4fa266f42e6504962bd0b81ee203ab1bda4352126f5901715a95f24"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-window-ended-between",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3b16295da56364393ed6db47237a03bbe58cd7a57fd880828c6e04096327587d"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-window-not-yet",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb5f4e23440c887d02a22e778bbae6d798d5ef1c12ed28bdcbabf65d314d026cf"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-holder-other-id",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8064ce82f31751d67171d909eba5b01b2530509951d96a82165f00aa27714757"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-holder-other-keys",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe1493ace44b298bbc4379ae807b19fb3d1ca376cccbb1acdd8edf9d601ab2ad3"
+  },
+  {
+   "id": "device-bundle/manufacture-only.device-key-not-canonical",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x643ac457dff1779958ef5ac97c79e027feb2ac2e903a043f85e9ccf954a70686"
+  },
+  {
+   "id": "device-bundle/attestation-only.attestation-key-not-canonical",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3caaebbc0b79d8399c1965d9f55c5f1460d98809ff15a61ea69175ac80cef16b"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-prev-position",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc4c780ed7c8ffc82d3884b48c7aa140ab9f451cfc3491599ca922df747763d48"
+  },
+  {
+   "id": "device-bundle/chain-unrooted.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x25c26d4a0019afa5f570eb2176f036ddaa1ace98d0dfee3ee99e0c081e2e2239"
+  },
+  {
+   "id": "device-bundle/chain-unrooted.transfer-ids-giver",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf557a9517562961ce04462d22d643c1d698621f4951b9faf03ba2fd381fc7e37"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-signature-not-canonical",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3acdb57453e007a2a16dd7ef6acc005c75195ead944535858e244c7d5ba98423"
+  },
+  {
+   "id": "device-bundle/sold-once.attestation-signature-not-canonical",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x78b99e89b0998b4d26bbb231578c0ae1dc4a270f79207f83dfdd276ff5cbcb61"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-signature-not-canonical",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd32f77837d422dfb1606e6c24a244f0a808a0cb8a620dc6be1027d50c0210045"
+  },
+  {
+   "id": "device-bundle/bought-back-active-of-first-ownership.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x2ddc397fb86cdfc943afb3c7b83ecd142044941bc4fd9d58dc1c0d85197fe1cc"
+  },
+  {
+   "id": "device-bundle/suspension-lifted.status-suspended-by-manufacturer",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xeda87074f52b42423f7e03085c6a0b43905bc3c5340662a70f2df8ceaa005c07"
+  },
+  {
+   "id": "device-bundle/sold-once.status-suspended-record-expired",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb3ed1d6d8a70d482bbeedcca1eaf0dc641946d4a657a38687486be1670230321"
+  },
+  {
+   "id": "device-bundle/active-record-expired.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xfeaad14f59cd13cbfc0872f4ac8d4f2951d510683f9d7a140113a686fcde0e12"
+  },
+  {
+   "id": "device-bundle/sold-once.status-suspended-same-number",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xea1a208d297f88ccd311caeb22d9ae1f33598153a6db80d8a98b8cd1a8317fdd"
+  },
+  {
+   "id": "device-bundle/sold-once.status-retired-date-not-a-time",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc60d91a8c574a61ea477ae595f27d7b662461713faf5bd49c97c49352868a8ca"
+  },
+  {
+   "id": "device-bundle/sold-once.status-retired-dated-just-ahead",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9ca94d6e79001f4cdd277b71359f0b3fa1e499baf698129c237d95a467dc20a2"
+  },
+  {
+   "id": "device-bundle/recall-list-of-another-manufacturer.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x026cb5594adc052d50e8ae94a939679121ac358a25a7f1842890814b92adc124"
+  },
+  {
+   "id": "device-bundle/recall-list-expired.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x7f6ca25d840247316cd06952f5061d3bf785ed72e04de3ba9cc82e7d9f7c15b6"
+  },
+  {
+   "id": "device-bundle/policy-not-yet.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x0803474164ebc229aa52af5c3cf646968513b251fe6e65934d855b38b04e23eb"
+  },
+  {
+   "id": "device-bundle/policy-floor-unreadable-beside-a-clean-one.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x44300b62a712f8cc88db185d5c1ad4c106f47c733deca1c550f4353c78f0d674"
+  },
+  {
+   "id": "device-bundle/policy-validity-unreadable-beside-a-clean-one.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xac4e49e1f72c09492cfef12943fa22e01b7f429482e3c18db5fab918ef1d92aa"
+  },
+  {
+   "id": "device-bundle/sold-once.firmware-retracted-upper-case",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf54d0b224754535f4f9b5d7d8595e0e79dfd29548478efb462806edad80ebe66"
+  },
+  {
+   "id": "device-bundle/with-software.firmware-software-not-the-one-named",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x533a9cb065d2f169d9caced648edac2d26795df7d6708f62aa4129f989d1b5ba"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-time-future",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa842ac0c68c5aeefff40e4abeca9d4b178edcbf1c061f043a339e7b2b1e399c8"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-window-begins-after-tolerance",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe067f15a99fa92f3f6485bfb486c4fe1635153174a1fb3f9db628f380582a6aa"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-window-ends-before-attestation",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x970b5bf39c505be8864faa0e80a241701943cfd1368d400235ffb37246d01de4"
+  },
+  {
+   "id": "device-bundle/release-only.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x0edea8ccd40cf71b67c2bc28b5fa398fd52ff3789c5e81e00cc7ebecea5bd7eb"
+  },
+  {
+   "id": "device-bundle/release-only.firmware-signer-id",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd9c22bc2be380147112c7321fd740d6af02c72a5fe0c38c51991929129994b48"
+  },
+  {
+   "id": "device-bundle/grant-only.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x365b1074346d42ffae7cb8cd8c6b220434f6fd6e2c9f48de9fcc91e5a0cf03eb"
+  },
+  {
+   "id": "device-bundle/grant-only.authorization-owner-id",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2ea29bb847559fc992fe007b018197fe7e5131d4d53bc29b4bc577cdf035d7b3"
+  },
+  {
+   "id": "device-bundle/manufacture-hardware-root.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x5f99b845a13981167380bed949a27f05b4be673d155eb846c64b631996185883"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-envelope-other-device",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x854e2eaa7d2823dbb0ba767f0dc4a0495a04c7bf052827c1b49723323999d86b"
+  },
+  {
+   "id": "device-bundle/reading-of-another-envelope.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x88245603ef5760ca68cc0127f549a8991421530b03bf130950745d6921fc2eff"
+  },
+  {
+   "id": "device-bundle/recall-list-unreadable-beside-a-clean-one.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x45cabed9fa421a1c80e7994484f57db21699f90977e9c87a208370027ea0ba69"
+  },
+  {
+   "id": "device-bundle/policy-of-another-version-beside-a-clean-one.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x80c2388b11bf53933df783672aba624318f77fc35bf80907789f246557891d1c"
+  },
+  {
+   "id": "device-bundle/status-record-of-another-version.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xbd0391e95f1ade5fa50f42e645d13f1a6526c59407e946394a3e13a554103ac0"
+  },
+  {
+   "id": "device-bundle/reading-in-milliseconds.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x98d7bcaab100dc6570c436706586111c9d878d403deea19941b7c1361f479313"
+  },
+  {
+   "id": "device-bundle/sold-once.form-version",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xacc5e5fd82e139345db790c63838d04e65e6ff3a10be7bb7ce3d54cc537d0fc8"
+  },
+  {
+   "id": "device-bundle/sold-once.form-transfers-not-a-list",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa435c2c6e1deb265a773c360b39a9e8f9e28a2da9b2016c5c09a1d76c22af1c9"
+  },
+  {
+   "id": "device-bundle/sold-once.status-suspended-highest-number-listed-first",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xee94d6129315981c6e76397dc0acf0ff8ae075590827020897c382c03252a218"
+  },
+  {
+   "id": "device-bundle/sold-once.status-suspended-same-number-listed-first",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc065a7c85d7d352ca058580206963ba9828564fc0c5101657478530e1818ba4d"
+  },
+  {
+   "id": "device-bundle/suspension-lifted-listed-first.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xf6a7fd17e0deeb607b3611bbf8cf89e506cf4b93530a03ad74673286e3d5b6b2"
+  },
+  {
+   "id": "device-bundle/active-record-number-not-whole.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xc1cd42bb0b090373e4d75fda099e4e617b1f022fd1ace9c7d841d8c62269fb1a"
+  },
+  {
+   "id": "device-bundle/suspended-record-number-as-text.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x0b0fe79a69e8420c9f9f793437e2d2076d7d7ca7d29ba3d57b4da0e8375c9d98"
+  },
+  {
+   "id": "device-bundle/active-record-expired-30s.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x62c5a605063a3a43e311fb5af2dfac2c25adbb92771ab565e29ab900a5dc1f32"
+  },
+  {
+   "id": "device-bundle/active-record-validity-with-offset.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x077b07d711bea9f7fd8af48aad99da640f6621b944fe0b86f51a3b4db5cb1a88"
+  },
+  {
+   "id": "device-bundle/recall-list-of-another-id.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xc1c877938d6e4e90a0c1f0ff59768b5fd91bfc97e026dec8850b90566a738163"
+  },
+  {
+   "id": "device-bundle/recall-list-of-another-id-beside.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x55fd12fb5a4c001c93b57b2d1ae3abbd4a46bbcf01ce4daa2e843fc73c69bd7e"
+  },
+  {
+   "id": "device-bundle/recall-list-expired-30s.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xa1c6276bda436877aaae0e7b6f9048665d24e3c96ab59c744b79adc66d34ceb4"
+  },
+  {
+   "id": "device-bundle/policy-expired-30s.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x8147bf6648da00bc662038ed41757fca5edfe81d308790d4dc2c945e04cafd7b"
+  },
+  {
+   "id": "device-bundle/policy-floor-negative.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x4e0af27f55dcf81f0b2a5cebccf424e0ad5671c266885708f9de5009beedd2da"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-window-expired-30s",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4d56a416d81f9c0f200633cba32483991f72173c696e22e05f7f8dddb7adf6a8"
+  },
+  {
+   "id": "device-bundle/manufacture-begins-in-tolerance.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x9f9fb39e5518ef1d3639b2254bbd2bef3d5ccef3bfd12c86170643ce7bdbff3d"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-form-selective-disclosure",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6f65df9cbbb0ac6869904f508e86484460b213b48afff22320540e419675ced9"
+  },
+  {
+   "id": "device-bundle/with-software.firmware-software-not-a-proof-of-software",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2f5e6bc13da73ef3896fadbcfb98caeb17f6937f930a6bb6138fba2bfc0af10d"
+  },
+  {
+   "id": "device-bundle/sold-once.authorization-signature-scheme",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6ff85bdac01d5d4c921e88df408f9aead15f303a87592079e50ea2a3bf29bf18"
+  },
+  {
+   "id": "device-bundle/sold-once.unreadable-time-without-zone",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xbfc4e670d390c735c8f352ebc38fa2a44cb687690b24eebcea7656bac3d04b85"
+  },
+  {
+   "id": "device-bundle/sold-once.freshness-330s",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa301fb944ba53059595eefc13a6a4e21ab66f18ab3f74b39b0b1794a80ed77bc"
+  },
+  {
+   "id": "device-bundle/attested-300s-before.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x45a418b4fcb32a94e55d1a56a5f40dd12dfc27d808f875f9e1d8da627679b85d"
+  },
+  {
+   "id": "device-bundle/chain-of-64.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x466a92eb6211b5d7fd36172f60a774466d6bd2c61f77f98feaf4e0018d681ab0"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-time-second-reading",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc0ae114bb12de0b07d01e37dbd786155f0b8561a18e8234577c17da81ec3a008"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-time-earlier-reading-first",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x441a06b5440337f1369f603c2b8dde17890df53a888d15124c5f097f37801a06"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-envelope-kind",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xffcdd9e51666bfd6d07fe0f205ac369729419af9443ac2bc7912ef03eea89434"
+  },
+  {
+   "id": "device-bundle/witnessed.witness-envelope-statement-kind",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x726626bce455ad8e61a58d11c54428cce2c07dcddf1014cca444bd847ce1b8ab"
+  },
+  {
+   "id": "device-bundle/reading-time-as-text.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xc7b6f68108ecbad0ca11555ede87d04d7bf0be745669ae053e5fd2902b0b9709"
+  },
+  {
+   "id": "device-bundle/registry-with-a-list-inside.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xa8946d7e4cde15f5b44d116020b4be2ba02ca9b50e26b5f43f71860e530c26fd"
+  },
+  {
+   "id": "device-bundle/registry-with-a-registry-object-inside.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x9c85960112d60886148d8042b1604f39fb4f093d47346c813336984be0581a92"
+  },
+  {
+   "id": "device-bundle/policies-with-a-list-inside.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x6e04d037d7ec5401d7d9211abc3397767ec64d86e66ae5e5dff8e8ba0fdf558c"
+  },
+  {
+   "id": "device-bundle/recall-lists-with-a-list-inside.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xbbca37a74a661f7412d9b24001b82b2905d57b712fd082bb9c983df8c2daee03"
+  },
+  {
+   "id": "device-bundle/readings-with-a-list-inside.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xfc35db4728efe3bbd00e8ecb8db6e7b4689b7e56801c5ba41e23a2b99379f3b5"
+  },
+  {
+   "id": "device-bundle/sold-once.status-retired-device-id-upper-case",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x912acbb747a7d7bfb679958fd10a9aff2445bee9d51877596c2921356167ced1"
+  },
+  {
+   "id": "device-bundle/active-record-device-id-upper-case.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x7ef8d655ae41b547a347cbb475b1d5728cd7780e2d80163dbe0554703b6d4564"
+  },
+  {
+   "id": "device-bundle/status-record-device-id-not-an-id.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x860bdc3c1d2580fa714e4dee08b444eadaefa37d31e2214976a2d0590dff750a"
+  },
+  {
+   "id": "device-bundle/status-of-another-trusted-manufacturer.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x9784cffa0c7f930141392c7cdc0cf3d2c8806264ba7ac478f409846c785d0634"
+  },
+  {
+   "id": "device-bundle/status-of-an-untrusted-manufacturer.valid",
+   "artifact": "device-bundle",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2bbf4eedefcc332e6372162b53cb7666b84be85dabae6e180a61e197bda11509"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-signature-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa1c32fc98644e2e02f82a3982b0e66211feeafc6a287f166895e6f4578728b2b"
+  },
+  {
+   "id": "device-bundle/chain-only.transfer-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0a4d306c0c4d59ded49904a51fa4dcbd649cbd8d677b9a248b9aa5b158a8f5e7"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x983224a10dc7396b9b5928527c526f9804f846e4ea4f2dd1ec1bebfef52088e6"
+  },
+  {
+   "id": "device-bundle/manufacture-only.manufacture-signature-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4f04dd3ed210b37cad10d2dcd5ff1d8dfa954ad9e9970790f53c976d720df4c6"
+  },
+  {
+   "id": "device-bundle/release-only.firmware-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3aa603fa8b0b3e4a4e20b262e8a7129b80d617513764324a527ecbe4e5ce41ff"
+  },
+  {
+   "id": "device-bundle/grant-only.authorization-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf6e5041be5597dfca01d2995211d2d48ed6278d0f2a6c8953cd26e7a10eafa6b"
+  },
+  {
+   "id": "device-bundle/attestation-only.attestation-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc5b9a4cb5bbb3b0a2fbbae44a032ae7bff46db7cc63ea244bfa33d3e696b34c3"
+  },
+  {
+   "id": "device-bundle/attestation-only.attestation-signature-member-more",
+   "artifact": "device-bundle",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe5f655d8a35d7694bba53f5f64c6cc23a03e6833d2730b46e9efdccc6ff63ea1"
+  },
+  {
+   "id": "device-bundle/active-record-signature-member-more.partial",
+   "artifact": "device-bundle",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x9c5c730adbb0fbeacb86537d2105eedcd6c687948742a28dceb9917f2851d8dc"
   },
   {
    "id": "dataset-record/r5.valid",
