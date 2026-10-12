@@ -85,7 +85,7 @@ record of a **previous owner** (it does not bind the owner of now: a seller coul
 the manufacturer's retirement is final, an owner's lasts as long as its ownership), a status record dated in the verifier's
 future, a status record of a stranger, a credential that names no recall list. The one verdict form has no field for them: the
 adapter writes them in the reason of the integrity level, and the vectors compare verdicts, rules and level states, not reasons.
-So `device-bundle/resold-after-retirement.valid` is `VALID` here, and a verifier that drops the naming still passes it; that the
+So `vectori/device-bundle/resold-after-retirement.valid.json` is `VALID` here, and a verifier that drops the naming still passes it; that the
 naming is there is measured by the device component's own probe, not by this suite.
 
 **Not enrolled**, counted in the same file: three verifiers of the identity component that sit beside the enrolled one or on top of
