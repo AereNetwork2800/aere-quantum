@@ -1,0 +1,15 @@
+{
+  "name": "aere-quantum-exposure-report",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quantum exposure report for Bitcoin and Ethereum addresses: three declared modes, two labels, named evidence, AIP-23 compliance envelope",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0"
+  },
+  "scripts": {
+    "test": "node proba-expunere.mjs"
+  }
+}

@@ -1,0 +1,109 @@
+{
+ "cand": "2026-10-11T23:44:53.398Z",
+ "baza": {
+  "bitcoin": "https://mempool.space/api",
+  "ethereum": "https://ethereum-rpc.publicnode.com"
+ },
+ "nota": "Real, public vectors of the quantum exposure report, chosen so that a never-spent address is historical or ownerless and every other address had no remaining balance on the recording date; nothing here says anything about who holds an address. Recorded responses live in the fixtures beside this file.",
+ "adrese": {
+  "p2pk": "p2pk:0496b538e853519c726a2c91e61ec11600ae1390813a627c66fb8be7947be63c52da7589379515d4e0a604f8141781e62294721166bf621e73a82cbf2342c858ee",
+  "p2pkh_cheltuit": "19ZewH8Kk1PDbSNdJ97FP4EiCjTRaZMZQA",
+  "p2pkh_necheltuit": "1dyoBoF5vDmPCxwSsUZbbYhA5qjAfBTx9",
+  "p2wpkh_cheltuit": "bc1q0ht9tyks4vh7p5p904t340cr9nvahy7u3re7zg",
+  "p2sh_multisig_cheltuit": "3C1aVMk3dHci3rn6DjhZGK5j7cp9nAD4S9",
+  "p2wsh_multisig_cheltuit": "bc1qm38emw4p965sjhd5h7ktxggrhe034n9a2c4rcr5gkwynjuadfh2q9amddu",
+  "p2tr_cheltuit": "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0",
+  "p2tr_nefinantat": "bc1p725jqhdu6dnxf22rc8k6qxf6hhzl0m76z7g37x4lg22ufa3ln2psaq76sq"
+ },
+ "rezumat": {
+  "p2pk": {
+   "address": "p2pk:0496b538e853519c726a2c91e61ec11600ae1390813a627c66fb8be7947be63c52da7589379515d4e0a604f8141781e62294721166bf621e73a82cbf2342c858ee",
+   "txCount": 3,
+   "spentOutputs": 0,
+   "balanceSats": 5000005777,
+   "unspent": 3,
+   "unspentDerivedFromHistory": false
+  },
+  "p2pkh_cheltuit": {
+   "address": "19ZewH8Kk1PDbSNdJ97FP4EiCjTRaZMZQA",
+   "txCount": 4,
+   "spentOutputs": 2,
+   "balanceSats": 0,
+   "unspent": 0,
+   "unspentDerivedFromHistory": false
+  },
+  "p2pkh_necheltuit": {
+   "address": "1dyoBoF5vDmPCxwSsUZbbYhA5qjAfBTx9",
+   "txCount": 8,
+   "spentOutputs": 0,
+   "balanceSats": 79870,
+   "unspent": 8,
+   "unspentDerivedFromHistory": false
+  },
+  "p2wpkh_cheltuit": {
+   "address": "bc1q0ht9tyks4vh7p5p904t340cr9nvahy7u3re7zg",
+   "txCount": 2,
+   "spentOutputs": 1,
+   "balanceSats": 0,
+   "unspent": 0,
+   "unspentDerivedFromHistory": false
+  },
+  "p2sh_multisig_cheltuit": {
+   "address": "3C1aVMk3dHci3rn6DjhZGK5j7cp9nAD4S9",
+   "txCount": 2,
+   "spentOutputs": 1,
+   "balanceSats": 0,
+   "unspent": 0,
+   "unspentDerivedFromHistory": false
+  },
+  "p2wsh_multisig_cheltuit": {
+   "address": "bc1qm38emw4p965sjhd5h7ktxggrhe034n9a2c4rcr5gkwynjuadfh2q9amddu",
+   "txCount": 2,
+   "spentOutputs": 1,
+   "balanceSats": 0,
+   "unspent": 0,
+   "unspentDerivedFromHistory": false
+  },
+  "p2tr_cheltuit": {
+   "address": "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0",
+   "txCount": 18,
+   "spentOutputs": 14,
+   "balanceSats": 0,
+   "unspent": 0,
+   "unspentDerivedFromHistory": false
+  },
+  "p2tr_nefinantat": {
+   "address": "bc1p725jqhdu6dnxf22rc8k6qxf6hhzl0m76z7g37x4lg22ufa3ln2psaq76sq",
+   "txCount": 0,
+   "spentOutputs": 0,
+   "balanceSats": 0,
+   "unspent": 0,
+   "unspentDerivedFromHistory": false
+  }
+ },
+ "eth": {
+  "bloc": 26172068,
+  "expeditor": "0x853c6b56f75f2f56132511b99d1793ea85542adb",
+  "tx": "0xeb67b4eb32bc9adcb0ff2062a167d7501eb075bfe7f4198079aaba75d3d16a6c",
+  "tip": "0x2",
+  "primitor": "0x000000000000000000000000000000000000dead",
+  "contract": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "autoritate7702": "0xbc1c99a2791a0b0829e80e0a21957045efb13d54",
+  "tx7702": "0xe67fde7a9a29b3a6b835da29a455d23d961ded579bc9b85d36853bb3d0a08bc7",
+  "codAutoritate": "0xef010077.."
+ },
+ "provenienta": {
+  "p2pk": "the coinbase output of block 1 (2009-01-09): the public key is the script; historical, no balance moved",
+  "p2pkh_cheltuit": "the P2PKH address of the compressed public key of the private key 7 (public knowledge), funded and swept by strangers; ownerless, no balance",
+  "p2pkh_necheltuit": "the P2PKH form of the coinbase key of block 11 (2009-01-09): never spent from, it holds only unsolicited dust; no living owner known; historical",
+  "p2wpkh_cheltuit": "the P2WPKH address of the public key of the private key 3 (public knowledge), funded and swept; ownerless, no balance",
+  "p2sh_multisig_cheltuit": "a recently spent P2SH multisig output with no remaining balance (found by scanning recent blocks on the recording date)",
+  "p2wsh_multisig_cheltuit": "a recently spent P2WSH multisig output with no remaining balance (found by scanning recent blocks on 2026-10-11)",
+  "p2tr_cheltuit": "the P2TR example address of BIP-350, whose output key is the generator point (private key 1, public knowledge), spent from; ownerless",
+  "p2tr_nefinantat": "a P2TR address whose internal key is the BIP-341 NUMS point H and whose only script leaf is OP_RETURN: provably unspendable, derived here, with no history on the recording date (never funded), so it exercises the never-funded branch; ownerless",
+  "ethereum_expeditor": "a sender of a type-2 transaction in the recorded block whose balance was zero on the recording date",
+  "ethereum_primitor": "the conventional burn address 0x...dEaD: no code, nonce 0, no owner",
+  "ethereum_contract": "the WETH contract (code, no key of its own)",
+  "ethereum_autoritate7702": "the authority of the EIP-7702 authorization in the recorded block (its account code is the delegation designator)"
+ }
+}
