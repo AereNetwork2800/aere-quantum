@@ -16,7 +16,7 @@ const AICI = dirname(fileURLToPath(import.meta.url));
 const CALE_MODUL = process.env.CRYPTO_INVENTORY_MODULE ? resolve(process.env.CRYPTO_INVENTORY_MODULE) : join(AICI, '..', 'inventar.mjs');
 const TERMEN_MS = 20000;
 
-// unitatea se repeta pana la marime; '@' se inlocuieste cu un contor (nume distincte)
+// unitatea se repeta pana la marime; forma lista e [unitate, kb1, kb2, prefix?] (prefixul se pune o singura data, inaintea repetarii)
 export const CAZURI = {
   // pem: cautarea sfarsitului e nativa (indexOf), deci forma patratica se vede abia spre marimea maxima implicita
   'pem.txt': ['-----BEGIN CERTIFICATE-----AAAA\n', 256, 1024],
@@ -27,11 +27,21 @@ export const CAZURI = {
   'js-func.js': 'crypto.createHash(q)\nfunction (',
   'java-linie.java': 'Cipher.getInstance(x)+',
   'java-kpg.java': 'k = KeyPairGenerator.getInstance("EC")+',
+  // 0.4.0 (2026-10-18), Swift si Kotlin: zeci de mii de comentarii imbricate deschise si neinchise; o interpolare / un sablon care se
+  // deschide la nesfarsit (fiecare `"\(` deschide un sir si o interpolare: 85.000 de niveluri la 256 KB, deci scanarea trebuie sa fie
+  // iterativa); un singur sir de un megaoctet neinchis (" si """)
+  'swift-coment.swift': '/* ',
+  'swift-interp.swift': '"\\(',
+  'swift-sir-lung.swift': ['a', 256, 1024, '"'],
+  'kt-sablon.kt': '"${',
+  'kt-brut-lung.kt': ['a', 256, 1024, '"""'],
 };
 
-const marimi = (nume) => (Array.isArray(CAZURI[nume]) ? CAZURI[nume].slice(1) : [64, 256]);
+const marimi = (nume) => (Array.isArray(CAZURI[nume]) ? CAZURI[nume].slice(1, 3) : [64, 256]);
 const unitate = (nume) => (Array.isArray(CAZURI[nume]) ? CAZURI[nume][0] : CAZURI[nume]);
-const genereaza = (unit, kb) => unit.repeat(Math.max(1, Math.floor((kb * 1024) / unit.length)));
+const prefixul = (nume) => (Array.isArray(CAZURI[nume]) ? CAZURI[nume][3] || '' : '');
+// prefixul intra in marime: la 1024 KB fisierul nu are voie sa treaca de maxFileBytes (1048576), altfel e sarit ca prea mare si proba e STRICATA
+const genereaza = (unit, kb, prefix = '') => prefix + unit.repeat(Math.max(1, Math.floor((kb * 1024 - prefix.length) / unit.length)));
 
 const arg = (f) => { const i = process.argv.indexOf(f); return i >= 0 ? process.argv[i + 1] : null; };
 
@@ -41,7 +51,7 @@ if (arg('--caz')) {
   const inv = await import(pathToFileURL(CALE_MODUL).href);
   const d = mkdtempSync(join(tmpdir(), 'ci-timp-'));
   try {
-    writeFileSync(join(d, nume), genereaza(unitate(nume), kb));
+    writeFileSync(join(d, nume), genereaza(unitate(nume), kb, prefixul(nume)));
     const t0 = process.hrtime.bigint();
     const rez = inv.scan(d);
     const ms = Number(process.hrtime.bigint() - t0) / 1e6;

@@ -12,13 +12,14 @@ wrote it.
 Paths that DO resolve are written relative to a side-by-side checkout of the Aere repositories, so they begin with a
 repository name, for example `aere-contracts/contracts/pqc/AereCryptoRegistry.sol`.
 
-Unresolvable distinct paths in this repository: **11**.
+Unresolvable distinct paths in this repository: **12**.
 
 - `addresses.txt`  cited in: aere-quantum/exposure-report/README.md
 - `antete.mjs`  cited in: aere-quantum/exposure-report/README.md
 - `btc/antete.mjs`  cited in: aere-quantum/exposure-report/README.md
 - `data/audit.log`  cited in: aere-quantum/pq-kms/README.md
 - `data/root-check.json`  cited in: aere-quantum/pq-kms/README.md
+- `libs.versions.toml`  cited in: aere-quantum/crypto-inventory/README.md
 - `plic-aip23.json`  cited in: aere-quantum/exposure-report/README.md
 - `proba-client-real.mjs`  cited in: aere-quantum/readiness/README.md
 - `raport.json`  cited in: aere-quantum/exposure-report/README.md

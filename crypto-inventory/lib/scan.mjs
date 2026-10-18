@@ -8,10 +8,12 @@ import { detecteazaPy } from './detect-py.mjs';
 import { detecteazaJava } from './detect-java.mjs';
 import { detecteazaGo } from './detect-go.mjs';
 import { detecteazaRust } from './detect-rust.mjs';
+import { detecteazaSwift } from './detect-swift.mjs';
+import { detecteazaKotlin } from './detect-kotlin.mjs';
 import { detecteazaPem } from './pem.mjs';
 import { citesteManifest, NUME_MANIFEST } from './manifeste.mjs';
 
-export const VERSIUNE = '0.3.0';
+export const VERSIUNE = '0.4.0';
 export const DOSARE_EXCLUSE_IMPLICIT = ['.git', '.hg', '.svn', 'node_modules', '__pycache__', '.venv', 'venv', '.tox', '.gradle', '.idea', '.mypy_cache', '.pytest_cache', '.claude'];
 
 const LIMBAJ = {
@@ -21,8 +23,11 @@ const LIMBAJ = {
   '.java': 'java',
   '.go': 'go',
   '.rs': 'rust',
+  // 0.4.0 (2026-10-18): Swift si Kotlin, dupa rularea pe libsignal (20,5% din randuri neanalizate); .kts e si manifest (build.gradle.kts)
+  '.swift': 'swift',
+  '.kt': 'kotlin', '.kts': 'kotlin',
 };
-const DETECTOR = { javascript: detecteazaJs, python: detecteazaPy, java: detecteazaJava, go: detecteazaGo, rust: detecteazaRust };
+const DETECTOR = { javascript: detecteazaJs, python: detecteazaPy, java: detecteazaJava, go: detecteazaGo, rust: detecteazaRust, swift: detecteazaSwift, kotlin: detecteazaKotlin };
 const EXEMPLE = 5;
 
 export function limbajul(cale) {

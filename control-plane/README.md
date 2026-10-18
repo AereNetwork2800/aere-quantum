@@ -74,10 +74,10 @@ problems get operational steps. The **proof**: after you apply it, a new scan ju
 required property is measured), `UNRESOLVED`, or `UNMEASURED` (the scan failed, is of another host, or is not from after the time you
 applied the change: `--applied-at`, otherwise the plan's `generatedAt`; with neither, everything is `UNMEASURED`). A domain in the
 plan that is not a host name gets no recipe, so no command to copy is built with it. What is measured by us is written on every
-recipe (`measured`): the `node` profile end to end; for nginx, Apache and HAProxy only that OpenSSL 3.5 accepts the group list (the
-directive comes from their documentation); nginx and Go measured end to end on 2026-10-18 on real servers started from exactly the recipe's
-fragments (nginx 1.31.7 with OpenSSL 3.5.8/3.5.9 in a container, Go 1.26.5): hybrid-only client accepted, TLS 1.2 refused, HSTS sent
-(`dovezi/retete-2026-10-18/`); Apache and HAProxy still from their documentation.
+recipe (`measured`): since 2026-10-18 all five profiles end to end, on real servers started from exactly the recipe's fragments
+(nginx 1.31.7 with OpenSSL 3.5.8/3.5.9, Apache 2.4.69 with OpenSSL 3.5.9 and HAProxy 3.4.7 with OpenSSL 3.5.9, each in a container;
+Go 1.26.5; Node earlier): a client offering only the hybrid group is accepted, a TLS 1.2 client is refused, HSTS is sent
+(`dovezi/retete-2026-10-18/`); not measured: a production server with its full configuration, real browsers as clients.
 
 ## 4. Compliance report: `raport-conformitate.mjs`
 

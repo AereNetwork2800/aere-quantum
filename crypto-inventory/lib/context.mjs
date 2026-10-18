@@ -172,6 +172,13 @@ function rezolvaOData(ctx, nume) {
     const m = new RegExp(`^\\s*(?:(?:const|var)\\s+)?${e}\\s*(?:string\\s*)?(?::=|=)\\s*"([^"\\n\\\\]*)"\\s*$`).exec(c.slice(ls, le));
     return !parametru && m ? { valoare: m[1], line: ctx.poz(k).line } : null;
   }
+  // 0.4.0 (2026-10-18): Kotlin `val X = "..."` / `const val X = "..."`, Swift `let X = "..."`; un parametru `X: String` in paranteze
+  // nu se rezolva; un sir cu $ (sablon) sau \( (interpolare) nu e un literal simplu
+  if (ctx.limbaj === 'kotlin' || ctx.limbaj === 'swift') {
+    parametru = new RegExp(`\\(([^()]{0,2000}(?<![\\w.])${e}\\s*:\\s*String\\b[^()]{0,2000})\\)`).test(c);
+    const m = new RegExp(`\\b(?:val|var|let)\\s+${e}\\s*(?::\\s*String\\s*)?=\\s*"([^"\\n\\\\$]*)"\\s*;?\\s*$`).exec(linie);
+    return !parametru && m ? { valoare: m[1], line: ctx.poz(k).line } : null;
+  }
   return null;
 }
 

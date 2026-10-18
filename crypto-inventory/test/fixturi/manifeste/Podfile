@@ -1,0 +1,9 @@
+platform :ios, '15'
+use_frameworks!
+
+target 'Exemplu' do
+  pod 'CryptoSwift', '~> 1.8'
+  pod 'LibSignalClient', path: '../libsignal'
+  pod 'Alamofire', '~> 5.8'
+  pod 'TrustKit'
+end
