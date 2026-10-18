@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "aere-conformance-vector-index",
- "count": 553,
+ "count": 619,
  "artifacts": {
   "envelope": 64,
   "payment-risk": 11,
@@ -16,12 +16,16 @@
   "device-bundle": 194,
   "sdjwt-presentation": 54,
   "sdjwt-vc-presentation": 32,
+  "travel-rule-binding": 19,
+  "travel-rule-message": 26,
+  "travel-rule-receipt": 9,
+  "compliance-presentation": 12,
   "dataset-record": 6,
   "dataset-answer": 11,
   "dataset-consistency": 3,
   "dataset-sample": 2
  },
- "offline": 544,
+ "offline": 610,
  "online": 9,
  "rules": {
   "agents.anchor": [
@@ -214,6 +218,31 @@
   ],
   "audittree.proof-form": [
    "audit-inclusion/entry-2.proof-form"
+  ],
+  "compliance.presentation": [
+   "compliance-presentation/kyc.presentation-issuer",
+   "compliance-presentation/kyc.presentation-revoked",
+   "compliance-presentation/kyc.presentation-audience",
+   "compliance-presentation/kyc.presentation-nonce",
+   "compliance-presentation/kyc.presentation-freshness",
+   "compliance-presentation/kyc.presentation-signature",
+   "compliance-presentation/kyc.presentation-disclosure-removed"
+  ],
+  "compliance.rule": [
+   "compliance-presentation/kyc.rule-claim-not-shown",
+   "compliance-presentation/kyc.rule-values",
+   "compliance-presentation/kyc.presentation-issuer",
+   "compliance-presentation/kyc.presentation-revoked",
+   "compliance-presentation/kyc.presentation-audience",
+   "compliance-presentation/kyc.presentation-nonce",
+   "compliance-presentation/kyc.presentation-freshness",
+   "compliance-presentation/kyc.presentation-signature",
+   "compliance-presentation/kyc.presentation-disclosure-removed"
+  ],
+  "compliance.status": [
+   "compliance-presentation/kyc.status",
+   "compliance-presentation/kyc.presentation-issuer",
+   "compliance-presentation/kyc.presentation-revoked"
   ],
   "dataset.commitment": [
    "dataset-record/r5.commitment",
@@ -864,6 +893,109 @@
   "sdjwtvc.vct-mismatch": [
    "sdjwt-vc-presentation/aere-pid.vct-mismatch",
    "sdjwt-vc-presentation/sd-jwt-vc.vct-mismatch"
+  ],
+  "travelrule.binding-form": [
+   "travel-rule-binding/beneficiary.binding-form",
+   "travel-rule-binding/beneficiary.binding-form-null",
+   "travel-rule-binding/beneficiary.binding-form-kem"
+  ],
+  "travelrule.binding-id": [
+   "travel-rule-binding/beneficiary.binding-id"
+  ],
+  "travelrule.binding-signature": [
+   "travel-rule-binding/beneficiary.binding-signature",
+   "travel-rule-binding/beneficiary.binding-signature-ml-dsa"
+  ],
+  "travelrule.binding-window": [
+   "travel-rule-binding/beneficiary.binding-window"
+  ],
+  "travelrule.ciphertext": [
+   "travel-rule-message/sealed.ciphertext",
+   "travel-rule-message/sealed.ciphertext-header"
+  ],
+  "travelrule.kem-alg": [
+   "travel-rule-message/sealed.kem-alg"
+  ],
+  "travelrule.kem-open": [
+   "travel-rule-message/sealed.kem-open"
+  ],
+  "travelrule.message-form": [
+   "travel-rule-message/sealed.message-form",
+   "travel-rule-message/sealed.message-form-null"
+  ],
+  "travelrule.message-freshness": [
+   "travel-rule-message/sealed.message-freshness-clock",
+   "travel-rule-message/sealed.message-freshness"
+  ],
+  "travelrule.message-id": [
+   "travel-rule-message/sealed.message-id"
+  ],
+  "travelrule.message-kem-keys": [
+   "travel-rule-message/sealed.message-kem-keys"
+  ],
+  "travelrule.message-recipient": [
+   "travel-rule-message/sealed.message-recipient-me",
+   "travel-rule-message/sealed.message-recipient"
+  ],
+  "travelrule.message-signature": [
+   "travel-rule-message/sealed.message-signature",
+   "travel-rule-message/sealed.message-signature-ed25519",
+   "travel-rule-message/sealed.message-signature-ciphertext"
+  ],
+  "travelrule.receipt-form": [
+   "travel-rule-receipt/acknowledged.receipt-form",
+   "travel-rule-receipt/acknowledged.receipt-form-null"
+  ],
+  "travelrule.receipt-from": [
+   "travel-rule-receipt/acknowledged.receipt-from",
+   "travel-rule-receipt/acknowledged.receipt-from-id"
+  ],
+  "travelrule.receipt-message": [
+   "travel-rule-receipt/acknowledged.receipt-message",
+   "travel-rule-receipt/acknowledged.receipt-message-hash"
+  ],
+  "travelrule.receipt-signature": [
+   "travel-rule-receipt/acknowledged.receipt-signature",
+   "travel-rule-receipt/acknowledged.receipt-signature-ed25519"
+  ],
+  "travelrule.replay": [
+   "travel-rule-message/sealed.replay"
+  ],
+  "travelrule.replay-store": [
+   "travel-rule-message/sealed.replay-store"
+  ],
+  "travelrule.vasp-claim": [
+   "travel-rule-binding/beneficiary.vasp-claim",
+   "travel-rule-message/sealed.vasp-claim"
+  ],
+  "travelrule.vasp-identity": [
+   "travel-rule-binding/beneficiary.vasp-identity",
+   "travel-rule-message/sealed.vasp-identity"
+  ],
+  "travelrule.vasp-presentation": [
+   "travel-rule-binding/beneficiary.vasp-presentation-audience",
+   "travel-rule-binding/beneficiary.vasp-presentation-nonce",
+   "travel-rule-binding/beneficiary.vasp-presentation-registry",
+   "travel-rule-binding/beneficiary.vasp-presentation-untrusted-registry",
+   "travel-rule-binding/beneficiary.vasp-presentation-revoked",
+   "travel-rule-binding/beneficiary.originator",
+   "travel-rule-binding/beneficiary.vasp-presentation-no-originator",
+   "travel-rule-binding/beneficiary.vasp-presentation-no-nonce",
+   "travel-rule-message/sealed.message-recipient-me",
+   "travel-rule-message/sealed.message-freshness-clock",
+   "travel-rule-message/sealed.vasp-presentation-audience",
+   "travel-rule-message/sealed.vasp-presentation-nonce",
+   "travel-rule-message/sealed.vasp-presentation-registry",
+   "travel-rule-message/sealed.vasp-presentation-untrusted-registry",
+   "travel-rule-message/sealed.vasp-presentation-revoked"
+  ],
+  "travelrule.vasp-status": [
+   "travel-rule-binding/beneficiary.vasp-presentation-untrusted-registry",
+   "travel-rule-binding/beneficiary.vasp-presentation-revoked",
+   "travel-rule-binding/beneficiary.vasp-status",
+   "travel-rule-message/sealed.vasp-presentation-untrusted-registry",
+   "travel-rule-message/sealed.vasp-presentation-revoked",
+   "travel-rule-message/sealed.vasp-status"
   ]
  },
  "vectors": [
@@ -4601,6 +4733,468 @@
    "verdict": "INVALID",
    "requires": [],
    "sha256": "0x10fed0db565c3f655e2ba85c08651d31fa42b0f7628b30e3295039aa8f9ac6b1"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.valid",
+   "artifact": "travel-rule-binding",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x11739c5f1d59f64163893813b8567b48966d112f12a0b51adf211e6cc983ffa8"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.binding-form",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xaa4a3ef29100426eca726d0ddc917a84a7e14c85fac42d69cce4bb6c9cf411b4"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.binding-form-null",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x110aae70d9b56f56f44b19a396c295f0c792762b2aece4d74f580657122f27d6"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.binding-signature",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x405ad1d3c6a9f58d5cb024ea4e4a6511c3d81e7a2fd9cec2973d84b1256b0978"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.binding-signature-ml-dsa",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc509f50773d485abe86917902dc3fdc6244c6c809a2330017095ed5d7d9689fd"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-presentation-audience",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2ffb4c0da7a1b816d056403c280d1251725a5d564986ff03e14898ae5697c647"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-presentation-nonce",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4cede651902e35526a16a7dc7186b2a17d680605a10ad99365a641e53f421dec"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-presentation-registry",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x46592257ece47c8129f6037926d778ac1f42f307a41021c7a19af28f29574fb2"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-presentation-untrusted-registry",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdc237db121186713f0b8edee8de5b38fcb7d7315ceb07cf8263abac8c7f03390"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-presentation-revoked",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa34962a73cb789c84bbd851ff5265389263dacd3c38c5906b9a3d78d3bca38d9"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-status",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xce1d92fdcf33c557ff5633271a7000c63447f05553855429b00d86563ebc9c0b"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-identity",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0f29c926b7eacfe99a5e313fffa97ad787977a3ab6548c9bd480d6f24bb61a34"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-claim",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x57662067de39b54b655cf572c3d28319a6080ac6b0ef6f7db3f4487531b8a302"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.originator",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x65cbc3ca19478211d66170a35b120a73911a3597c8dd77a8eeec40919e107a4e"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-presentation-no-originator",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0634139ceff6f0d74e1e79c5e7302fee1fb87c621158ca591c695878e726bab8"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.vasp-presentation-no-nonce",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4a2ba0b871f65923ccff486cc3f2dbbc60c131152f8afa855bfda0fe9910d755"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.binding-id",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x29a6cbb3c22d3dc8641f057745d7373204bd4d75c83a653052fb3619291cef7f"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.binding-window",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xecd5ae73b5557ad82776b26ed832934be15fd69133b6bae23da54768bf081272"
+  },
+  {
+   "id": "travel-rule-binding/beneficiary.binding-form-kem",
+   "artifact": "travel-rule-binding",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdce5ffc15790ccef6ba81dc5e738924b43e9457924dbbbe2d68a90d3c8f19683"
+  },
+  {
+   "id": "travel-rule-message/sealed.valid",
+   "artifact": "travel-rule-message",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xa5cbf40584247d27d9b99ae98a44ef71ec61fd72afdb4b032fc10baa12a1c583"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-form",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe49a2abe31d3d6d925405a26dfd63ad5e664c4ce751ea1ea23cf9ac7d1d261bc"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-form-null",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1c5e54b758a38b4bbf1af336f1725bfe81b3f875c0406290cf4a579204ba2828"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-signature",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x806eba2d21cfe7b1336839b3371d3249fb812c2c085139be974ed281fc0c9ed7"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-signature-ed25519",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9d40f72aa49dbbaaccedc58e7a731f9c5fe13d361f35a23d3c81619777102b83"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-signature-ciphertext",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x86bc8bb73ff19d900667f3d717da4307181970e8efcd81264ca35b98bd6c23ce"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-recipient-me",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1299d98bf2e7ca82de0b94eeeb64a21dc8ee228a833ead5e4ffdd6c5778f1235"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-kem-keys",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf4fd2b4a23f0dacade9e6ee3c0a19c5b0379948750542cde3dd890fed99a8d1c"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-freshness-clock",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdf888f82cc057a463ef0fb22fa18099d733ad1c452206d69c38b05921b31bead"
+  },
+  {
+   "id": "travel-rule-message/sealed.replay-store",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd70650b350744e4d9ac9e3005dd1019fff89e845eaa74d4dd2edc132092e49ad"
+  },
+  {
+   "id": "travel-rule-message/sealed.replay",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf030de60af0cecfd2670f4c3051e7717ab60e84a81868e755481dacff37425b4"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-presentation-audience",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xcf0b1d872c05738cdcef44bcf04b47050b06e94578314e226c786e6418f95978"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-presentation-nonce",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdb868d2476a50f1aa649bf2733de32ecbab8048bf819202dd1b4fb4959e356de"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-presentation-registry",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3be242b34857aae98ce8d9db27a955fed75501458e3bb8b7cf196ea07e7e7855"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-presentation-untrusted-registry",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x57e817b2739f8d8867ca4e4b715afe76a9e5dd9e36ddd5850c8cd4451fc26812"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-presentation-revoked",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb3c36fadbbb6a5224176051ab884b01c6d91d0c6d37fa9f59ea283add1a6dde6"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-status",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6ab51eaaae1fbdb169d0f94023a4724962511ca123f4b036720e817e868f6900"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-identity",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x135e5cae1bc2909d8c14dc42391712bfabf2d8deb033df0887bd8b8a2eda4287"
+  },
+  {
+   "id": "travel-rule-message/sealed.vasp-claim",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x36b8c03aa26fb8c665b491225be4b037343bf212a29b86721dee9d1d3fd1d7b9"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-id",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa5808ef1aa38bec61bbb3741f58972423fca1555392ba82f11e36d46c88a6a92"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-recipient",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe53fcc2e80c594bf51fe66fdde90fcd61f12ba62b90d1dbeef9367bcc606b441"
+  },
+  {
+   "id": "travel-rule-message/sealed.message-freshness",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x18a7a46c9ced6775dac5dc1dc749cc8c851e31e486394f10063cbac3c90feeec"
+  },
+  {
+   "id": "travel-rule-message/sealed.kem-alg",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0ac8badf01b348f6e291330415a04cbb5277cd285d9b3f6dfe60cd90b68aef1e"
+  },
+  {
+   "id": "travel-rule-message/sealed.kem-open",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3ef26a6fb55fc5c2e0e1b6c1f3d8ee921b7ae0e9218266aaf8a5f80473ed215f"
+  },
+  {
+   "id": "travel-rule-message/sealed.ciphertext",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x19be955496c597e4555e0b4a7af2402ead9320ea19b7048f4bedb3d11a76e27f"
+  },
+  {
+   "id": "travel-rule-message/sealed.ciphertext-header",
+   "artifact": "travel-rule-message",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x63989b86857e9dbc8d737bb28325db34e70f09b6bc4beb86e62c7dcd7d3bcbfa"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.valid",
+   "artifact": "travel-rule-receipt",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xeda368851b3c1d8540f6b76f9cc96a5244a107b3fbebaf7d19baf3a154e67be3"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-form",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe2bcaaab3da755b54ccee0fa7ee902a389d9edc8ad494daa9de9e7d50b39bcdf"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-form-null",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6a30956dc03f75530ee2b2c7cbcc19cf8412d28846c383e1491f911a431fdf05"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-from",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb2426498bffe5e94f8fa31aff0dd517f56f1aafe3d32458129946eaaeb531881"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-from-id",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x330b83ef0bb4342dcefffeeaa6e8f84a193a9843a690c454f157bd392de743f2"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-signature",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0c1cbe9e95f055d5e9cb2d5ffdd9e544be27eca85e40f9c3d4622d07590eee94"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-signature-ed25519",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xab74b7666592cb97542f1e515d90111f6ece2728dc6d145e9063634b1ead3e0d"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-message",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x86c723057226f2aaca6f896a05c7f7195693d80a62f4bb5c461cf2c625b9562e"
+  },
+  {
+   "id": "travel-rule-receipt/acknowledged.receipt-message-hash",
+   "artifact": "travel-rule-receipt",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x65839649a6e56bdf2a22c4651ab3cf30773dbc7373da5d273180c6e9b42ce15d"
+  },
+  {
+   "id": "compliance-presentation/kyc.valid",
+   "artifact": "compliance-presentation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x1e532b383d9405fbbff2bdfcff185ee7748756058744b5a8562f9a79ac35c096"
+  },
+  {
+   "id": "compliance-presentation/kyc-status-waived.partial",
+   "artifact": "compliance-presentation",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x88540b2b7cfe4f9014712ecb7af1811e7da6dd6c85918b388039b8758eb6ecc6"
+  },
+  {
+   "id": "compliance-presentation/kyc.rule-claim-not-shown",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe1df27a705970767854fd4898d670212117b732f3ce9e0dfd39bfb7401fce6be"
+  },
+  {
+   "id": "compliance-presentation/kyc.rule-values",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xba9b700e099c49e27f8bf522e283200acff791faca8af1e2ac0a229b092f202d"
+  },
+  {
+   "id": "compliance-presentation/kyc.status",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5e31b347022403ee4a37c9da77b8fe9d206e48cc0630182fdc262069ec501dc1"
+  },
+  {
+   "id": "compliance-presentation/kyc.presentation-issuer",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7f9547aaa8cc0be3e885ec9c8d601cc197595a2d5c9e2e5f54c1f0c826543b8b"
+  },
+  {
+   "id": "compliance-presentation/kyc.presentation-revoked",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x39dcd925142f4a7471a264b7bc34275fe35a8f0f25c2f1d409d2291a00eb2a20"
+  },
+  {
+   "id": "compliance-presentation/kyc.presentation-audience",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0da617dff1502d0bc8b75c371fdd3251c97c9b20fbec6c34c93b5af575c896fc"
+  },
+  {
+   "id": "compliance-presentation/kyc.presentation-nonce",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd993c15f3c52598afb1696c61980e4ae8ee7181749445c1a9f9a8768aec3116d"
+  },
+  {
+   "id": "compliance-presentation/kyc.presentation-freshness",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7868bc8d8ae46cb44b0b6316c4b3cefc32233b6b23c290cb979ab23a87f4f52f"
+  },
+  {
+   "id": "compliance-presentation/kyc.presentation-signature",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xb2a8c4c337ddbe843f19b0fa5911242d7656e2866ad380482e1004ea01479471"
+  },
+  {
+   "id": "compliance-presentation/kyc.presentation-disclosure-removed",
+   "artifact": "compliance-presentation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x542b15f4e1b7d25d31e32f21237312bb44f81b1f804b41b1382828fe474dc2b2"
   },
   {
    "id": "dataset-record/r5.valid",

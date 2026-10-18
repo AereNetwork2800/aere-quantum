@@ -67,6 +67,14 @@ test('ATAC: un VASP revocat de registru nu mai primeste date; fara lista de star
   const r2 = TR.acceptBeneficiary({ binding: bindB, presentation: pres(credB, B, A.id, 'n'), registries: [reg.id], originatorId: A.id, nonce: 'n', now: NOW, statusLists: [] });
   cere(are(r2, /status is not judged/), r2.motive.join(' | '));
 });
+// 2026-10-18, gasit de randul intrarilor malformate al suitei de conformitate (tools/aere-conformance): fara originatorId sau fara nonce (lipsa, nu
+// gresite) verificatorul de identitate lasa publicul si nonce-ul NEJUDECATE, si acceptBeneficiary iesea ok:true cu o prezentare reluabila
+test('ATAC: acceptBeneficiary fara originatorId sau fara nonce (publicul si nonce-ul prezentarii nejudecate) -> refuzat, nu acceptat pe incredere', () => {
+  const r1 = TR.acceptBeneficiary({ binding: bindB, presentation: pres(credB, B, A.id, 'n-acc'), registries: [reg.id], originatorId: undefined, nonce: 'n-acc', now: NOW, statusLists: [LISTA] });
+  cere(are(r1, /audience .*not judged|not judged: without the verifier/), 'fara originatorId a trecut: ' + r1.motive.join(' | '));
+  const r2 = TR.acceptBeneficiary({ binding: bindB, presentation: pres(credB, B, A.id, 'n-acc'), registries: [reg.id], originatorId: A.id, nonce: undefined, now: NOW, statusLists: [LISTA] });
+  cere(are(r2, /nonce .*not judged|not judged: without the verifier/), 'fara nonce a trecut: ' + r2.motive.join(' | '));
+});
 test('ATAC: prezentarea beneficiarului facuta pentru alt initiator (reluata) -> refuzata; legarea expirata -> refuzata', () => {
   const r = TR.acceptBeneficiary({ binding: bindB, presentation: pres(credB, B, C.id, 'n'), registries: [reg.id], originatorId: A.id, nonce: 'n', now: NOW, statusLists: [LISTA] });
   cere(are(r, /made for/), r.motive.join(' | '));
@@ -80,7 +88,8 @@ const M = sigileaza();
 test('drumul intreg: beneficiarul deschide mesajul; datele IVMS101 si transferul sunt cele trimise; nimic din ele nu e in clar in mesaj', () => {
   const o = deschide(M);
   cere(o.ok && I.canonical(o.ivms101) === I.canonical(IVMS) && o.transfer.amount === TRANSFER.amount && o.from.id === A.id, o.motive.join(' | '));
-  const s = JSON.stringify(M); cere(!s.includes('Ionescu') && !s.includes('Pop') && !s.includes('0xAAAA000000000000000000000000000000000001'), 'date personale in clar in mesaj');
+  // 2026-10-18: valorile se cauta ca text JSON ("Pop", cu ghilimele): trei litere goale apar din intamplare intr-un base64 de semnatura ML-DSA (masurat: 18/19 o data din trei rulari)
+  const s = JSON.stringify(M); cere(!s.includes('"Ionescu"') && !s.includes('"Pop"') && !s.includes('0xAAAA000000000000000000000000000000000001'), 'date personale in clar in mesaj');
 });
 test('ATAC: un octet al cifrului schimbat -> refuzat (semnatura; si fara ea, GCM)', () => {
   const m = clon(M); const b = Buffer.from(m.ciphertext, 'base64'); b[5] ^= 1; m.ciphertext = b.toString('base64');

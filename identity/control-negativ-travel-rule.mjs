@@ -10,26 +10,30 @@ const AICI = path.dirname(fileURLToPath(import.meta.url));
 const DEV_VERIFY = path.resolve(AICI, '..', 'aere-proof-protocol', 'verify.mjs');
 const VERIFY = process.env.AERE_VERIFY_PROOF || (fs.existsSync(DEV_VERIFY) ? DEV_VERIFY : '');
 const T = 'travel-rule.mjs';
+// 2026-10-18: tiparele sunt pe forma cu reguli numite (fiecare verificare e `C.ok('<regula>', <conditia buna> /*PAZA:<regula>*/, ...)`;
+// un paznic se scoate facand conditia buna `true`, cu marcajul pastrat)
 const PLANTARI = [
   // [nume, [[tipar, inlocuire], ...], proba (inceputul numelui ei)]
-  ['legarea KEM nesemnata de VASP-ul ei primita', [["if (!verifyText('kem-binding', canonical(S), binding.signature, S.vasp.keys)) motive.push(", 'if (false) motive.push(']], 'ATAC: legarea KEM semnata de alt VASP'],
-  ['credentialul altei identitati primit', [['if (!holder || holder.id !== id) motive.push(', 'if (false) motive.push(']], 'ATAC: legarea KEM a lui C cu prezentarea'],
-  ['un credential fara vasp:true primit', [['if (v.valid && (!v.claims || v.claims.vasp !== true)) motive.push(', 'if (false) motive.push(']], 'ATAC: credential de VASP de la un registru'],
+  ['legarea KEM nesemnata de VASP-ul ei primita', [["C.ok('binding-signature', verifyText('kem-binding', canonical(S), binding.signature, S.vasp.keys) /*PAZA:binding-signature*/,", "C.ok('binding-signature', true /*PAZA:binding-signature*/,"]], 'ATAC: legarea KEM semnata de alt VASP'],
+  ['credentialul altei identitati primit', [["ok('vasp-identity', !!(holder && holder.id === id) /*PAZA:vasp-identity*/,", "ok('vasp-identity', true /*PAZA:vasp-identity*/,"]], 'ATAC: legarea KEM a lui C cu prezentarea'],
+  ['un credential fara vasp:true primit', [["ok('vasp-claim', (!v.valid || !!(v.claims && v.claims.vasp === true)) /*PAZA:vasp-claim*/,", "ok('vasp-claim', true /*PAZA:vasp-claim*/,"]], 'ATAC: credential de VASP de la un registru'],
   ['registrele de incredere nu mai ajung la verificare', [['trustedIssuers: registries,', 'trustedIssuers: null,']], 'ATAC: credential de VASP de la un registru'],
-  ['starea nejudecata a VASP-ului primita', [['if (!(stare && stare.pass === true)) motive.push(', 'if (false) motive.push(']], 'ATAC: un VASP revocat'],
-  ['legarea expirata primita', [["if (!(timp(S.validFrom, 'validFrom') <= acum && acum <= timp(S.validUntil, 'validUntil'))) motive.push(", 'if (false) motive.push(']], 'ATAC: prezentarea beneficiarului facuta pentru alt initiator'],
-  ['semnatura mesajului nu se mai verifica', [["if (!verifyText('travel-rule', canonical(semnat), m.signature, m.from.keys)) motive.push(", 'if (false) motive.push(']], 'ATAC: mesaj semnat de un strain'],
-  ['destinatarul nu se mai compara', [['if (m.to.id !== me) motive.push(', 'if (false) motive.push(']], 'ATAC: alt VASP (C)'],
-  ['cheile KEM ale destinatarului nu se mai compara', [['if (canonical(m.to.kem) !== canonical(kem.public)) motive.push(', 'if (false) motive.push(']], 'ATAC: alt VASP (C)'],
-  ['prospetimea nu se mai cere', [["if (Math.abs(acum - timp(m.createdAt, 'createdAt')) > maxAgeS * 1000) motive.push(", 'if (false) motive.push(']], 'ATAC: acelasi mesaj primit a doua oara'],
-  ['reluarea nu se mai opreste', [['    else if (seen.has(m.id)) motive.push(', '    else if (false) motive.push(']], 'ATAC: acelasi mesaj primit a doua oara'],
+  // 2026-10-18: forma de dinainte, in care publicul si nonce-ul lasate nejudecate de verificatorul de identitate nu refuzau prezentarea
+  ['publicul si nonce-ul nejudecate iar acceptate', [["const nejudecate = v.rows.filter((r) => r.pass === null && (r.unjudged === 'audience' || r.unjudged === 'nonce'));", 'const nejudecate = [];']], 'ATAC: acceptBeneficiary fara originatorId'],
+  ['starea nejudecata a VASP-ului primita', [["ok('vasp-status', !!(stare && stare.pass === true) /*PAZA:vasp-status*/,", "ok('vasp-status', true /*PAZA:vasp-status*/,"]], 'ATAC: un VASP revocat'],
+  ['legarea expirata primita', [["C.ok('binding-window', (timp(S.validFrom, 'validFrom') <= acum && acum <= timp(S.validUntil, 'validUntil')) /*PAZA:binding-window*/,", "C.ok('binding-window', true /*PAZA:binding-window*/,"]], 'ATAC: prezentarea beneficiarului facuta pentru alt initiator'],
+  ['semnatura mesajului nu se mai verifica', [["C.ok('message-signature', verifyText('travel-rule', canonical(semnat), m.signature, m.from.keys) /*PAZA:message-signature*/,", "C.ok('message-signature', true /*PAZA:message-signature*/,"]], 'ATAC: mesaj semnat de un strain'],
+  ['destinatarul nu se mai compara', [["C.ok('message-recipient', m.to.id === me /*PAZA:message-recipient*/,", "C.ok('message-recipient', true /*PAZA:message-recipient*/,"]], 'ATAC: alt VASP (C)'],
+  ['cheile KEM ale destinatarului nu se mai compara', [["C.ok('message-kem-keys', canonical(m.to.kem) === canonical(kem.public) /*PAZA:message-kem-keys*/,", "C.ok('message-kem-keys', true /*PAZA:message-kem-keys*/,"]], 'ATAC: alt VASP (C)'],
+  ['prospetimea nu se mai cere', [["C.ok('message-freshness', (Number.isFinite(acum) && Math.abs(acum - timp(m.createdAt, 'createdAt')) <= maxAgeS * 1000) /*PAZA:message-freshness*/,", "C.ok('message-freshness', true /*PAZA:message-freshness*/,"]], 'ATAC: acelasi mesaj primit a doua oara'],
+  ['reluarea nu se mai opreste', [["C.ok('replay', !seen.has(m.id) /*PAZA:replay*/,", "C.ok('replay', true /*PAZA:replay*/,"]], 'ATAC: acelasi mesaj primit a doua oara'],
   // B-26: forma publicata in f75c334 (seen optional: fara el, orice reluare trecea)
-  ['magazia de reluare iar optionala (B-26)', [["    if (!seen || typeof seen.has !== 'function' || typeof seen.add !== 'function') motive.push(", "    if (false) motive.push("], ["    else if (seen.has(m.id)) motive.push(", "    else if (seen && seen.has && seen.has(m.id)) motive.push("], ['    seen.add(m.id);', '    if (seen && seen.add) seen.add(m.id);']], 'B-26'],
-  ['initiatorul nu mai trebuie dovedit VASP', [["motive.push(...v.motive.map((x) => 'originator VASP: ' + x));", '']], 'ATAC: initiatorul nedovedit ca VASP'],
+  ['magazia de reluare iar optionala (B-26)', [["C.ok('replay-store', (!!seen && typeof seen.has === 'function' && typeof seen.add === 'function') /*PAZA:replay-store*/,", "C.ok('replay-store', true /*PAZA:replay-store*/,"], ["C.ok('replay', !seen.has(m.id) /*PAZA:replay*/,", "C.ok('replay', !(seen && seen.has && seen.has(m.id)) /*PAZA:replay*/,"], ['    seen.add(m.id);', '    if (seen && seen.add) seen.add(m.id);']], 'B-26'],
+  ['initiatorul nu mai trebuie dovedit VASP', [["const v = eVasp(m.fromPresentation, { registries, audience: me, nonce: m.id, id: m.from.id, now, statusLists, maxAgeS }, C.ok, 'originator VASP: ');", 'const v = { claims: null };']], 'ATAC: initiatorul nedovedit ca VASP'],
   ['antetul nu mai e legat de cifru (nici AAD, nici derivarea)', [["const c = crypto.createCipheriv('aes-256-gcm', d.key, d.iv); c.setAAD(aad);", "const c = crypto.createCipheriv('aes-256-gcm', d.key, d.iv);"], ['dc.setAAD(aad); dc.setAuthTag', 'dc.setAuthTag'], ["crypto.createHash('sha256').update(transcript).digest()", 'Buffer.alloc(32)']], 'ATAC: suma din antet schimbata'],
   ['numai secretul X25519 intra in cheie', [['const ikm = Buffer.concat([ssK, ssX]);', 'const ikm = Buffer.concat([ssX]);']], 'KEM hibrid'],
-  ['confirmarea altui VASP primita', [['if (S.from.id !== beneficiaryId || idOf(S.from.keys) !== S.from.id) motive.push(', 'if (false) motive.push(']], 'ATAC: confirmare semnata de C'],
-  ['confirmarea altui mesaj primita', [["if (S.messageId !== message.id || S.messageHash !== sha(Buffer.from(canonical(semnat), 'utf8'))) motive.push(", 'if (false) motive.push(']], 'ATAC: confirmare semnata de C'],
+  ['confirmarea altui VASP primita', [["C.ok('receipt-from', (S.from.id === beneficiaryId && idOf(S.from.keys) === S.from.id) /*PAZA:receipt-from*/,", "C.ok('receipt-from', true /*PAZA:receipt-from*/,"]], 'ATAC: confirmare semnata de C'],
+  ['confirmarea altui mesaj primita', [["C.ok('receipt-message', (S.messageId === message.id && S.messageHash === sha(Buffer.from(canonical(semnat), 'utf8'))) /*PAZA:receipt-message*/,", "C.ok('receipt-message', true /*PAZA:receipt-message*/,"]], 'ATAC: confirmare semnata de C'],
   ['id-ul initiatorului scris in inregistrare', [["const subject = 'transfer:' + sha(", 'const subject = message.from.id + sha(']], 'inregistrarea (plic AIP-23 compliance)'],
   ['un fisier de chei KEM cu partea publica a altcuiva primit', [['if (canonical(pub) !== canonical(j.public)) throw', 'if (false) throw']], 'cheile KEM'],
 ];

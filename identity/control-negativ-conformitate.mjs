@@ -17,8 +17,9 @@ const PLANTARI = [
   ['notIn nu mai compara', "if (Object.hasOwn(r, 'notIn')) return !r.notIn.some((x) => canonical(x) === canonical(v));", "if (Object.hasOwn(r, 'notIn')) return true;", 'neconform: jurisdictie interzisa'],
   ['atLeast nu mai compara', "if (Object.hasOwn(r, 'atLeast')) return typeof v === 'number' && Number.isFinite(v) && v >= r.atLeast;", "if (Object.hasOwn(r, 'atLeast')) return true;", 'neconform: jurisdictie interzisa'],
   ['o afirmatie ceruta si nearatata trece', 'if (!are) return false;', 'if (!are) return true;', 'neconform: o afirmatie ceruta nearatata'],
-  ['starea nejudecata trece drept nerevocata', 'if (policy.requireStatus && !(status && status.pass === true))', 'if (false)', 'neconform: starea ceruta'],
-  ['o prezentare invalida judecata conforma', 'if (!v.valid) motive.push(', 'if (false) motive.push(', 'neconform: emitent in afara'],
+  // 2026-10-18: forma cu reguli numite (`ok('<regula>', <conditia buna> /*PAZA:<regula>*/, ...)`); paznicul se scoate facand conditia `true`
+  ['starea nejudecata trece drept nerevocata', "ok('status', !policy.requireStatus || !!(status && status.pass === true) /*PAZA:status*/,", "ok('status', true /*PAZA:status*/,", 'neconform: starea ceruta'],
+  ['o prezentare invalida judecata conforma', "ok('presentation', v.valid /*PAZA:presentation*/,", "ok('presentation', true /*PAZA:presentation*/,", 'neconform: emitent in afara'],
   ['emitentii politicii nu mai ajung la verificare', 'trustedIssuers: policy.trustedIssuers,', 'trustedIssuers: null,', 'neconform: emitent in afara'],
   ['judecata fara publicul si nonce-ul verificatorului', "if (typeof audience !== 'string' || !audience || typeof nonce !== 'string' || !nonce) throw new Error('compliance: the verifier", "if (false) throw new Error('compliance: the verifier", 'neconform: prezentare facuta pentru alt verificator'],
   ['regulile nu mai sunt in forma normala', '}).sort((a, b) => (canonical(a) < canonical(b) ? -1 : 1));', '});', 'politica: forma normala'],

@@ -1637,18 +1637,207 @@
     }
    ],
    "marked": "by a marker on every check"
+  },
+  "travel-rule": {
+   "artifacts": [
+    "travel-rule-binding",
+    "travel-rule-message",
+    "travel-rule-receipt"
+   ],
+   "rules": [
+    {
+     "id": "travelrule.binding-form",
+     "source": "binding-form",
+     "level": "integrity",
+     "sites": 2,
+     "says": "the binding is an aere-travel-rule-kem-binding that can be read: its KEM public keys are canonical x25519 and ml-kem-768 SPKI keys under the hybrid algorithm name, its times are RFC 3339 UTC times, its VASP keys can be read"
+    },
+    {
+     "id": "travelrule.binding-id",
+     "source": "binding-id",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the VASP id the binding names is the id derived from the VASP keys in it"
+    },
+    {
+     "id": "travelrule.binding-signature",
+     "source": "binding-signature",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the binding is signed by the VASP it names, Ed25519 and ML-DSA-65, both (purpose kem-binding)"
+    },
+    {
+     "id": "travelrule.binding-window",
+     "source": "binding-window",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the binding is valid on the verifier's clock (validFrom .. validUntil)"
+    },
+    {
+     "id": "travelrule.vasp-presentation",
+     "source": "vasp-presentation",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the VASP credential presentation is valid for this verifier, judged by the identity verifier: issued by a registry the verifier trusts, made for the verifier (audience) with its nonce, fresh, signed by its holder, with its status read"
+    },
+    {
+     "id": "travelrule.vasp-status",
+     "source": "vasp-status",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the status of the VASP credential was judged from a current status list of the registry handed to the verifier (not judged is a refusal, not \"not revoked\")"
+    },
+    {
+     "id": "travelrule.vasp-identity",
+     "source": "vasp-identity",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the VASP credential belongs to the identity that signed the binding or the message"
+    },
+    {
+     "id": "travelrule.vasp-claim",
+     "source": "vasp-claim",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the credential says vasp: true"
+    },
+    {
+     "id": "travelrule.message-form",
+     "source": "message-form",
+     "level": "integrity",
+     "sites": 2,
+     "says": "the message is an aere-travel-rule-message (v 1) whose fields can be read (keys, times, base64 of the encapsulation and the ciphertext)"
+    },
+    {
+     "id": "travelrule.message-id",
+     "source": "message-id",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the originator id the message names is the id derived from the originator keys in it"
+    },
+    {
+     "id": "travelrule.message-signature",
+     "source": "message-signature",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the message (its header and its ciphertext) is signed by the originator it names, Ed25519 and ML-DSA-65, both (purpose travel-rule)"
+    },
+    {
+     "id": "travelrule.message-recipient",
+     "source": "message-recipient",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the message is addressed to this VASP (to.id)"
+    },
+    {
+     "id": "travelrule.message-kem-keys",
+     "source": "message-kem-keys",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the message is sealed to this VASP's KEM public keys (to.kem)"
+    },
+    {
+     "id": "travelrule.message-freshness",
+     "source": "message-freshness",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the message was made within the allowed age of the verifier's clock, in both directions (a clock that cannot be read refuses)"
+    },
+    {
+     "id": "travelrule.replay-store",
+     "source": "replay-store",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the verifier brought a replay store (an object with has and add that keeps the message ids at least the allowed age); without one nothing is opened"
+    },
+    {
+     "id": "travelrule.replay",
+     "source": "replay",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the message id was not received before"
+    },
+    {
+     "id": "travelrule.kem-alg",
+     "source": "kem-alg",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the encapsulation is x25519+ml-kem-768 with a 32-byte ephemeral X25519 key"
+    },
+    {
+     "id": "travelrule.kem-open",
+     "source": "kem-open",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the ephemeral X25519 key and the ML-KEM-768 ciphertext open with the verifier's private KEM keys"
+    },
+    {
+     "id": "travelrule.ciphertext",
+     "source": "ciphertext",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the AES-256-GCM ciphertext authenticates under the key derived from both shared secrets and the header (the header is the additional authenticated data and is in the key derivation)"
+    },
+    {
+     "id": "travelrule.receipt-form",
+     "source": "receipt-form",
+     "level": "integrity",
+     "sites": 2,
+     "says": "the receipt is an aere-travel-rule-receipt that can be read"
+    },
+    {
+     "id": "travelrule.receipt-from",
+     "source": "receipt-from",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the receipt is from the beneficiary the originator accepted, whose id is the id of its keys"
+    },
+    {
+     "id": "travelrule.receipt-signature",
+     "source": "receipt-signature",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the receipt is signed by that beneficiary, Ed25519 and ML-DSA-65, both (purpose travel-rule-receipt)"
+    },
+    {
+     "id": "travelrule.receipt-message",
+     "source": "receipt-message",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the receipt names this message: its id and the hash of its signed header and ciphertext"
+    }
+   ],
+   "marked": "by a marker on every check"
+  },
+  "compliance": {
+   "artifacts": [
+    "compliance-presentation"
+   ],
+   "rules": [
+    {
+     "id": "compliance.presentation",
+     "source": "presentation",
+     "level": "authenticity",
+     "sites": 1,
+     "says": "the presentation is valid for this verifier, judged by the identity verifier with the policy's trusted issuers, this audience and nonce, the policy's allowed age, the status lists and revocations handed"
+    },
+    {
+     "id": "compliance.status",
+     "source": "status",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the credential status was judged from a current status list of the issuer handed to the verifier, when the policy requires it (requireStatus, true by default)"
+    },
+    {
+     "id": "compliance.rule",
+     "source": "rule",
+     "level": "integrity",
+     "sites": 1,
+     "says": "every rule of the policy (equals, in, notIn, atLeast, present) holds on the claims the presentation establishes (the plain claims and the disclosed ones)"
+    }
+   ],
+   "marked": "by a marker on every check"
   }
  },
- "notEnrolled": [
-  {
-   "verifier": "identity: Travel Rule",
-   "refusalSites": 20,
-   "why": "its refusals are reasons in a list, not rule ids (counted: the places that add one); it takes the presentation verdict from the enrolled verifier"
-  },
-  {
-   "verifier": "identity: compliance",
-   "refusalSites": 3,
-   "why": "its refusals are reasons in a list, not rule ids (counted: the places that add one); it takes the presentation verdict from the enrolled verifier"
-  }
- ]
+ "notEnrolled": []
 }

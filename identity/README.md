@@ -304,7 +304,25 @@ SD-JWT verifier and the SD-JWT VC profile are enrolled there too: `verifySdJwt` 
 first refusal. The suite holds 54 vectors of the kind `sdjwt-presentation` (the RFC 9901 example, the tokens of `@sd-jwt/core` from the
 interop fixtures, and tokens issued with AERE keys) and 32 of `sdjwt-vc-presentation` (ours with their status lists, and the credentials
 and lists of `@sd-jwt/sd-jwt-vc` and `@owf/token-status-list`); a VC whose status was waived and not judged is `PARTIAL` there, never
-`VALID`. Travel Rule and compliance are not enrolled.
+`VALID`.
+
+Since the same day the Travel Rule and the compliance verifiers are enrolled too, the last two of this folder. `acceptBeneficiary`,
+`openMessage` and `verifyReceipt` return, beside `ok` and `motive` (unchanged), `rules` (the ids that refused, sorted) and `rows`
+(every check, `{ rule, pass, detail }`); the 23 rules are in `REGULI` of `travel-rule.mjs` (`binding-form`, `binding-id`,
+`binding-signature`, `binding-window`, `vasp-presentation`, `vasp-status`, `vasp-identity`, `vasp-claim`, `message-form`,
+`message-id`, `message-signature`, `message-recipient`, `message-kem-keys`, `message-freshness`, `replay-store`, `replay`, `kem-alg`,
+`kem-open`, `ciphertext`, `receipt-form`, `receipt-from`, `receipt-signature`, `receipt-message`), and `OPRIRI` names the three after
+which the verifier stopped reading. The VASP presentation inside is judged by `verifyPresentation`; its refusals are reported under
+`vasp-presentation`. The header checks of a message are all made; at any refusal the message is not opened. Two behaviours changed:
+a verifier clock that cannot be read refuses the message's freshness (before, it compared with NaN and passed that check; the
+presentation inside still refused); and `acceptBeneficiary` called without `originatorId` or without `nonce` refuses the VASP
+presentation (before, the identity verifier left its audience or nonce unjudged and the beneficiary came out accepted, with a
+presentation that could be replayed to any originator; found by the malformed-input row of the conformance suite on 2026-10-18, now a
+test of `proba-travel-rule.mjs`, a planting of its negative control and two vectors of the suite). `checkCompliance` returns, beside `compliant` and `reasons` (unchanged), `rules` (`presentation`,
+`status`, `rule`; `REGULI` of `conformitate.mjs`), `rows` and `unjudged` (the causes `verifyPresentation` left unjudged). The suite
+holds 19 vectors of the kind `travel-rule-binding`, 26 of `travel-rule-message` (judged with the beneficiary's KEM key pair, test
+material made for those vectors and declared so at the scene), 9 of `travel-rule-receipt` and 12 of `compliance-presentation`; a
+compliance judgement under a policy that waives the status, with no list read, is `PARTIAL` there.
 
 Two things changed in behaviour that day, both measured by `proba-identity.mjs`, each with its planting in the negative control:
 
