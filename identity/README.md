@@ -360,8 +360,8 @@ node proba-identity.mjs              # 52: the paths above, each attack of the a
 node control-negativ-identity.mjs    # on a copy, each of 57 guards removed -> its own named test turns red
 node proba-conformitate.mjs          # 18: compliance policies judged on real presentations, the record without personal data, the command line
 node control-negativ-conformitate.mjs   # on a copy, each of 17 guards removed -> its own named test turns red
-node proba-travel-rule.mjs           # 19: two VASPs with registry credentials, the whole exchange, and each attack of the review
-node control-negativ-travel-rule.mjs    # on a copy, each of 19 guards removed -> its own named test turns red
+node proba-travel-rule.mjs           # 20: two VASPs with registry credentials, the whole exchange, and each attack of the review
+node control-negativ-travel-rule.mjs    # on a copy, each of 20 guards removed -> its own named test turns red
 node proba-sdjwt.mjs                 # 25: the RFC 9901 vectors, SD-JWTs issued with AERE keys (EdDSA and ML-DSA-65), each attack, the fixtures of @sd-jwt/core
 node control-negativ-sdjwt.mjs       # on a copy, each of 31 guards removed -> its own named test turns red
 node proba-sdjwt-vc.mjs              # 10: the SD-JWT VC profile, the status list, the fixtures of @sd-jwt/sd-jwt-vc and @owf/token-status-list, the command line
