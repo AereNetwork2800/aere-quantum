@@ -27,8 +27,8 @@ const MUTATII = [
   {
     nume: 'SigningKey clasificat dupa nume, nu dupa crate-ul din use (Rust)',
     fisier: 'lib/detect-rust.mjs',
-    ancora: "if (u) return CRATE[u.crate] ? { crate: u.crate, cale: u.cale } : null;",
-    cu: "if (u) return { crate: 'ed25519_dalek', cale: ['ed25519_dalek', tip] };",
+    ancora: "if (u) return CRATE[u.crate] ? [{ crate: u.crate, cale: u.cale }] : [];",
+    cu: "if (u) return [{ crate: 'ed25519_dalek', cale: ['ed25519_dalek', tip] }];",
     tinta: 'rust: acelasi nume de tip e clasificat dupa crate-ul din use (SigningKey)',
     martor: B,
   },

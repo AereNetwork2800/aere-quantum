@@ -41,6 +41,9 @@ function laPlanificator(g) {
     curve: g.curve, parameterSetIdentifier: g.parameterSetIdentifier,
     certificate: g.certificate,
     material: g.material,
+    // 2026-10-18: contextul apelului merge la planificator; fara el regula "in cod" (X25519 din aplicatie nu se repara cu un gateway TLS)
+    // era verde in proba functiei si moarta pe drumul real (planul Avano avea tot 65 de actiuni "auto prin gateway")
+    api: g.api, language: g.language, protocolType: g.protocolType,
     location: g.file ? `${g.file}:${g.line || '?'}` : undefined,
   };
 }

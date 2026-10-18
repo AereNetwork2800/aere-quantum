@@ -15,6 +15,15 @@ documentation are in English (the data format was translated on 2026-09-29, vers
 Runs the inventory on a code directory and, optionally, takes a scan of a hostname (the JSON of the readiness scanner), and writes a
 prioritized plan. Every quantum-vulnerable asset becomes an action:
 
+Since 2026-10-18 (first run on a code base that is not ours, a Rust messenger): a key agreement that the
+application calls itself (X25519 in a ratchet, a PQXDH handshake, a Tor `ntor` handshake, `createECDH` in
+Node) is **not** routed to the PQ Gateway, because a TLS edge cannot see it; its action is `manual`, in
+code, with the hybrid target written out (X25519 + ML-KEM-768 in the same handshake and key schedule). A
+signature or public-key encryption that the application performs itself keeps its PKI/KMS action (the
+product issues the hybrid key, for real), and `how` says that the call site must then be changed to use it.
+Only a finding with no call context (no `api`, no language) keeps the old routing: its context is not
+known, so it is not guessed. The inventory's TLS configuration findings still go to the gateway.
+
     { ref, asset, problem, current, target, method: "auto-aere" | "manual" | "blocked", product: "gateway" | "kms" | "pki" | null,
       how, cn?, primitive?, urgency: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW", blocker, location, source }
 

@@ -38,8 +38,9 @@ try {
   cer('dosar vulnerabil: 2 actiuni in plan', pv.summary.total === 2);
   const ecdh = pv.actions.find((a) => /ECDH/i.test(a.name || a.asset));
   const rsa = pv.actions.find((a) => /RSA/i.test(a.name || a.asset));
-  cer('ECDH -> gateway (schimb de cheie, auto)', ecdh && ecdh.product === 'gateway' && ecdh.method === 'auto-aere');
-  cer('RSA -> pki (semnatura, auto)', rsa && rsa.product === 'pki');
+  // 2026-10-18: createECDH e schimb de cheie facut de APLICATIE (api-ul si limbajul trec prin adaptor): manual, in cod, tinta hibrida, fara gateway
+  cer('ECDH din cod (createECDH) -> manual, in cod, tinta X25519 + ML-KEM-768, fara gateway', ecdh && ecdh.method === 'manual' && !ecdh.product && /ML-KEM-768/.test(ecdh.target) && /createECDH/.test(ecdh.how));
+  cer('RSA -> pki (semnatura, auto), cu nota ca aplicatia adopta cheia (schimbare de cod)', rsa && rsa.product === 'pki' && /code change/.test(rsa.how));
   cer('HNDL: ECDH mai urgent decat RSA', ecdh && rsa && ({ CRITICAL: 0, HIGH: 1, MEDIUM: 2 }[ecdh.urgency] < { CRITICAL: 0, HIGH: 1, MEDIUM: 2 }[rsa.urgency]));
   cer('fiecare actiune are locatia (fisier:linie)', pv.actions.every((a) => a.location && /\.js:\d/.test(a.location)));
 
