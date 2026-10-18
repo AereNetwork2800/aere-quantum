@@ -23,12 +23,22 @@ An API name that appears only inside a comment or inside a string literal is not
 | Python | `cryptography.hazmat` (`rsa`, `ec`, `dsa`, `dh`, `ed25519`, `x25519`, `padding`, `hashes`, `algorithms`/`modes`, AEAD classes); PyCryptodome (`Crypto`/`Cryptodome`: `RSA`, `DSA`, `ECC`, ciphers and modes, `PKCS1_OAEP`, `pss`, `DSS`, hash `.new`); `hashlib` (including `hashlib.new` and `pbkdf2_hmac`); `hmac` with `digestmod`; `ecdsa`; PyJWT / python-jose algorithms; `oqs` (liboqs-python); `ssl` protocol constants and `TLSVersion` |
 | Java | `KeyPairGenerator`, `Signature`, `Cipher`, `KeyAgreement`, `MessageDigest`, `Mac`, `KeyGenerator`, `KeyFactory`, `SecretKeyFactory`, `KEM`, `SSLContext` `getInstance("...")`; `ECGenParameterSpec`, `NamedParameterSpec`; `setEnabledProtocols`; JSSE system properties (`jdk.tls.namedGroups`, protocol lists); Bouncy Castle imports and post-quantum parameter sets (`org.bouncycastle.pqc`, `MLKEMParameters`, `MLDSAParameters`, `SLHDSAParameters`, `FalconParameters`, ...) |
 | Go | imports of `crypto/rsa`, `crypto/ecdsa`, `crypto/elliptic`, `crypto/ecdh`, `crypto/ed25519`, `crypto/md5`, `crypto/sha1`, `crypto/des`, `crypto/rc4`, `crypto/mlkem`, `crypto/tls`, `golang.org/x/crypto/...`, go-ethereum `crypto`, CIRCL ML-KEM/ML-DSA; calls with parameters (`rsa.GenerateKey` size, `ecdsa.GenerateKey` curve, `hmac.New` hash, `mlkem.GenerateKey768`); `tls.Config` `MinVersion`, `MaxVersion`, `CurvePreferences` (including `tls.X25519MLKEM768`) |
+| Rust | `use`/`extern crate` resolution of names to crates; static calls `Type::method` (`Sha256::new`, `SigningKey::generate`, `Aes256Gcm::new_from_slice`, `RsaPrivateKey::new(rng, 2048)`, `MlDsa65::key_gen`, `MlKem768::generate`); generic parameters (`Hmac::<Sha256>`, `Hkdf::<Sha512>`, `type HmacSha256 = Hmac<Sha256>`, `SigningKey::<Sha2_128s>`); path functions (`blake3::hash`, `pbkdf2::pbkdf2_hmac::<Sha256>`, `pqcrypto_kyber::kyber1024::keypair`, `rustls::crypto::ring::default_provider`); `ring` constants (`aead::AES_256_GCM`, `signature::ED25519`, `agreement::X25519`); `jsonwebtoken::Algorithm::*`, `oqs::Algorithm::*`, libsignal `kem::KeyType::Kyber1024`; RustCrypto modes (`ecb::Encryptor<Aes128>`, `cbc::Decryptor<Aes256>`); `snow` Noise patterns (`Noise_XX_25519_ChaChaPoly_SHA256`); `openssl` (`MessageDigest::*`, `Cipher::*`, `Rsa::generate`, `EcKey::generate` + `Nid`, `PKey::generate_ed25519`, `set_min_proto_version`); `secp256k1` `.sign_ecdsa`/`.sign_schnorr` |
 | Any text file | complete PEM blocks: certificates (parsed for subject, validity and key algorithm), public keys, private keys |
-| Manifests | `package.json`, `requirements*.txt`, `pyproject.toml`, `pom.xml`, `build.gradle(.kts)`, `go.mod`: cryptographic libraries that are declared |
+| Manifests | `package.json`, `requirements*.txt`, `pyproject.toml`, `pom.xml`, `build.gradle(.kts)`, `go.mod`, `Cargo.toml`: cryptographic libraries that are declared |
 
 In Go an unused import does not compile, so an import of a crypto package is evidence of use; the
 import-level finding is dropped when the same file has a call-level finding that covers it. A blank
 import (`_ "crypto/sha512"`) is reported with a note that it only registers an implementation.
+
+In Rust (added in 0.3.0, 2026-10-18, after the first run on a tree of 1,320 Rust files returned zero Rust
+findings) the `use` declarations decide what a name means: `SigningKey` is Ed25519 when it comes from
+`ed25519-dalek`, ML-DSA from `ml-dsa`, SLH-DSA from `slh-dsa`, ECDSA from `p256`/`k256`, RSA from `rsa`.
+A name like that with no `use` naming its crate is reported as `unknown` with the candidates listed, not
+guessed. An unused import is only a warning in Rust, so an imported crypto crate is reported as an
+`import` finding only when the file has no recognized call from it. Not recognized: methods on values
+(`.sign()`, `.encrypt()`) without their constructor in the same file, macros, and a project's own wrapper
+types (the file that calls the crate directly is the one reported).
 
 When the algorithm is given by a variable, the tool resolves it only when the file assigns that name
 exactly once, to a plain string literal, and the name is not a function parameter or loop variable
@@ -176,8 +186,8 @@ console.log(renderSummary(result));
   configuration files at run time. Those appear as `unknown` at best, or not at all.
 - It does not prove that a use is exploitable, reachable or security-relevant. MD5 used as a cache key
   is reported like MD5 used for signatures; the reason text tells you what to check.
-- It is static pattern analysis. Supported languages: JavaScript/TypeScript, Python, Java and Go.
-  Kotlin, Scala, C#, Rust, C and C++ files are only checked for PEM blocks. Files that are not UTF-8
+- It is static pattern analysis. Supported languages: JavaScript/TypeScript, Python, Java, Go and Rust.
+  Kotlin, Scala, C#, C and C++ files are only checked for PEM blocks. Files that are not UTF-8
   text (including UTF-16) are treated as binary and counted as not read.
 - It does not execute anything from the scanned tree, and it makes no network requests.
 

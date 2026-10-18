@@ -1,0 +1,21 @@
+[package]
+name = "fixtura"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sha2 = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+tokio = { version = "1", features = ["full"] }
+aes-gcm = { workspace = true }
+pq = { package = "pqcrypto-mlkem", version = "0.1" }
+serde = "1"
+
+[dependencies.ml-dsa]
+version = "0.1.1"
+default-features = false
+
+[dev-dependencies]
+hex-literal = "0.4"
+argon2 = "0.5"

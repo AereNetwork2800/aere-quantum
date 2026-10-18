@@ -7,11 +7,12 @@ import { detecteazaJs } from './detect-js.mjs';
 import { detecteazaPy } from './detect-py.mjs';
 import { detecteazaJava } from './detect-java.mjs';
 import { detecteazaGo } from './detect-go.mjs';
+import { detecteazaRust } from './detect-rust.mjs';
 import { detecteazaPem } from './pem.mjs';
 import { citesteManifest, NUME_MANIFEST } from './manifeste.mjs';
 
-export const VERSIUNE = '0.2.0';
-export const DOSARE_EXCLUSE_IMPLICIT = ['.git', '.hg', '.svn', 'node_modules', '__pycache__', '.venv', 'venv', '.tox', '.gradle', '.idea', '.mypy_cache', '.pytest_cache'];
+export const VERSIUNE = '0.3.0';
+export const DOSARE_EXCLUSE_IMPLICIT = ['.git', '.hg', '.svn', 'node_modules', '__pycache__', '.venv', 'venv', '.tox', '.gradle', '.idea', '.mypy_cache', '.pytest_cache', '.claude'];
 
 const LIMBAJ = {
   '.js': 'javascript', '.mjs': 'javascript', '.cjs': 'javascript', '.jsx': 'javascript',
@@ -19,8 +20,9 @@ const LIMBAJ = {
   '.py': 'python', '.pyw': 'python',
   '.java': 'java',
   '.go': 'go',
+  '.rs': 'rust',
 };
-const DETECTOR = { javascript: detecteazaJs, python: detecteazaPy, java: detecteazaJava, go: detecteazaGo };
+const DETECTOR = { javascript: detecteazaJs, python: detecteazaPy, java: detecteazaJava, go: detecteazaGo, rust: detecteazaRust };
 const EXEMPLE = 5;
 
 export function limbajul(cale) {

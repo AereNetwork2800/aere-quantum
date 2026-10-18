@@ -79,6 +79,7 @@ const HASH = {
   SHAKE256: { n: 'SHAKE256', c: CLS.S, xof: true },
   BLAKE2B: { n: 'BLAKE2b', c: CLS.S }, BLAKE2S: { n: 'BLAKE2s', c: CLS.S },
   BLAKE2B512: { n: 'BLAKE2b-512', c: CLS.S }, BLAKE2S256: { n: 'BLAKE2s-256', c: CLS.S },
+  BLAKE3: { n: 'BLAKE3', c: CLS.S, q: 2, cl: 128 },
   SM3: { n: 'SM3', c: CLS.S },
   KECCAK256: { n: 'Keccak-256', c: CLS.S },
 };
@@ -97,6 +98,7 @@ export function hashCanonic(s) {
   if (/^BLAKE2B-?512$/.test(t)) return 'BLAKE2B512';
   if (/^BLAKE2S-?256$/.test(t)) return 'BLAKE2S256';
   if (/^BLAKE2[BS]$/.test(t)) return t;
+  if (/^BLAKE3$/.test(t)) return 'BLAKE3';
   if (/^SM3$/.test(t)) return 'SM3';
   if (/^KECCAK-?256$/.test(t)) return 'KECCAK256';
   return null;

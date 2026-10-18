@@ -17,6 +17,30 @@ const SUITA = join(AICI, 'proba.mjs');
 const B = 'negativ: fisierul binar e sarit si numarat';
 const MUTATII = [
   {
+    nume: 'comentariile bloc Rust nu se mai imbrica (lexerul)',
+    fisier: 'lib/lexer.mjs',
+    ancora: "if (text[j] === '/' && text[j + 1] === '*') { ad++; j += 2; continue; }",
+    cu: "if (false) { ad++; j += 2; continue; }",
+    tinta: 'negativ: comentariile, sirurile brute, literalele char si lifetime-urile Rust nu produc gasiri',
+    martor: B,
+  },
+  {
+    nume: 'SigningKey clasificat dupa nume, nu dupa crate-ul din use (Rust)',
+    fisier: 'lib/detect-rust.mjs',
+    ancora: "if (u) return CRATE[u.crate] ? { crate: u.crate, cale: u.cale } : null;",
+    cu: "if (u) return { crate: 'ed25519_dalek', cale: ['ed25519_dalek', tip] };",
+    tinta: 'rust: acelasi nume de tip e clasificat dupa crate-ul din use (SigningKey)',
+    martor: B,
+  },
+  {
+    nume: 'Cargo.toml scos din manifeste',
+    fisier: 'lib/manifeste.mjs',
+    ancora: '|go\\.mod|Cargo\\.toml)$/;',
+    cu: '|go\\.mod)$/;',
+    tinta: 'pozitiv: manifestele dau biblioteci declarate, nu gasiri',
+    martor: B,
+  },
+  {
     nume: 'secp256k1 clasificat quantum-safe',
     fisier: 'lib/catalog.mjs',
     ancora: "return f({ ...baza, ...rez({ c: CLS.V, qv: true, motiv, rec, q: 0, cl, oid: '1.2.840.10045.2.1' }) });",

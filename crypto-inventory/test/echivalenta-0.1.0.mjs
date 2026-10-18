@@ -27,6 +27,7 @@ const fis = ls.status === 0 ? ls.stdout.toString().split('\n').filter(Boolean) :
 if (!fis.length) { console.log(`SARIT: revizia ${REV} nu e in istoricul acestui depozit; NEMASURAT aici`); process.exit(2); }
 const vechi = mkdtempSync(join(tmpdir(), 'ci-v010-'));
 let dif = 0, comparate = 0;
+let versiuneNoua = '?';
 try {
   for (const f of fis) {
     const b = git('show', `${REV}:${f}`);
@@ -37,12 +38,19 @@ try {
   }
   const imp = (r, m) => import(pathToFileURL(join(r, 'lib', m)).href);
   const [SV, SN, LV, LN, PN] = await Promise.all([imp(vechi, 'scan.mjs'), imp(RAD, 'scan.mjs'), imp(vechi, 'lexer.mjs'), imp(RAD, 'lexer.mjs'), imp(RAD, 'pem.mjs')]);
+  versiuneNoua = SN.VERSIUNE;
   if (SV.VERSIUNE !== '0.1.0') { console.log(`NEMASURAT: revizia ${REV} are versiunea ${SV.VERSIUNE}, nu 0.1.0`); process.exit(2); }
 
   // 1. arbori reali
   const norm = (g) => JSON.stringify({ ...g, reason: String(g.reason).replace(/, which (cannot be resolved statically|this tool does not resolve statically).*$/, ', which [motiv]') });
   for (const d of DOSARE) {
     const a = SV.scaneaza(d), b = SN.scaneaza(d);
+    // 0.3.0 (2026-10-18): Rust si Cargo.toml nu existau in 0.1.0, deci gasirile lor nu intra in echivalenta; se numara si se spun
+    const rustN = b.findings.filter((g) => g.language === 'rust').length;
+    const cargoN = b.libraries.filter((x) => x.ecosystem === 'cargo').length;
+    b.findings = b.findings.filter((g) => g.language !== 'rust');
+    b.libraries = b.libraries.filter((x) => x.ecosystem !== 'cargo');
+    if (rustN || cargoN) console.log(`   (in afara echivalentei: ${rustN} gasiri Rust, ${cargoN} biblioteci Cargo; 0.1.0 nu le stia)`);
     const ka = a.findings.map(norm), kb = b.findings.map(norm);
     const sa = new Set(ka), sb = new Set(kb);
     const doarV = ka.filter((x) => !sb.has(x)), doarN = kb.filter((x) => !sa.has(x));
@@ -50,7 +58,7 @@ try {
     comparate += ka.length;
     if (!ok) dif++;
     console.log(`${ok ? 'IDENTIC ' : 'DIFERIT '} ${d}: ${a.stats.filesSeen} fisiere, gasiri ${ka.length}/${kb.length}, biblioteci ${a.libraries.length}/${b.libraries.length}`);
-    for (const x of [...doarV.slice(0, 3).map((x) => 'numai 0.1.0: ' + x), ...doarN.slice(0, 3).map((x) => 'numai 0.2.0: ' + x)]) console.log('   ' + x.slice(0, 260));
+    for (const x of [...doarV.slice(0, 3).map((x) => 'numai 0.1.0: ' + x), ...doarN.slice(0, 3).map((x) => `numai ${SN.VERSIUNE}: ` + x)]) console.log('   ' + x.slice(0, 260));
   }
 
   // 2. texte generate: lexerul pe patru limbaje si cautarea PEM (fata de regexul din 0.1.0)
@@ -83,5 +91,5 @@ try {
   }
   console.log(`texte generate: ${ITER} runde (lexer x4 + PEM), diferente ${JSON.stringify(cat)}`);
 } finally { rmSync(vechi, { recursive: true, force: true }); }
-console.log(`\n${dif ? 'DIFERIT' : 'IDENTIC'}: ${dif} diferente in ${comparate} comparatii (0.1.0 din ${REV} fata de 0.2.0)`);
+console.log(`\n${dif ? 'DIFERIT' : 'IDENTIC'}: ${dif} diferente in ${comparate} comparatii (0.1.0 din ${REV} fata de ${versiuneNoua})`);
 process.exitCode = dif ? 1 : comparate ? 0 : 2;
