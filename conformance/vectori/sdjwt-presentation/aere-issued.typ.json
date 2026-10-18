@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/aere-issued.typ",
+ "artifact": "sdjwt-presentation",
+ "title": "the issuer-signed JWT is typed JWT, not an explicit SD-JWT type",
+ "source": "derived from sdjwt-presentation/aere-issued.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": "sdjwt-presentation/aere-issued.valid",
+ "mutation": {
+  "producer": "the issuer signed the header with typ JWT",
+  "changed": [
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJuYXRpb25hbGl0aWVzIjpbeyIuLi4iOiJvR1ZLcV9iYUlSbkdjX0x6S2c3Rjd4R0M2OTdOLXJSWjdNbGJMdk9jMzlvIn0seyIuLi4iOiJYU1BvSVhtdkRMMHY4a3BTZ1NGZ3ZuTWZtcy0zTllLdmtYM0cxd2RCNmg4In1dLCJhZGRyZXNzIjp7ImxvY2FsaXR5IjoiQ2x1aiIsImNvdW50cnkiOiJSTyJ9LCJfc2QiOlsiMGl3bk5fZjRkSGhfcUI0SlhyX201OGdoWFNYRmk3LTk0SDR4QnpOdXBMSSIsIjM1QnNjekpxVEdFNEdWY0ZZa0tEMEY3R0wweUlUdlp5MVpSU0x2Y2tpdTAiLCIzWm5SQk9fMGFZbUZCQUl6Tl9QZmdNYVlacUVYdWNibkg1Y2E5RFNNTFdBIiwiYVptbDlYNUU5cDhxaVJvcExVeGtTeUpsXzgtemEzQVRnRWFEanhBQ2o0OCIsImpLSlJ6WS00NmR5cWFHMnliQkk4OUxuT0ZuQ0xRSl9Ddk5rWnlnOFVxQzAiXSwiX3NkX2FsZyI6InNoYS0yNTYiLCJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiaWF0IjoxNzkyMzAyNTUyLCJleHAiOjE4MjM4Mzg1NTIsImNuZiI6eyJqd2siOnsiY3J2IjoiRWQyNTUxOSIsIngiOiJwZGd3WVJzOEtTdl9ESUJvaEFhaWx4MEoxS01xVGkyd2cwVGY3TmJaOFY0Iiwia3R5IjoiT0tQIn19fQ.H_Y6xkCmnk9mMnwgyEz06o6bn7fzLPgltQ8rLvkF70EpIdi8SzqeWldP5FLxdrY2C0kjaYSOFEYgM958K--GDA~",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "hca9rLOG6cMHfk2weCWFz7wily7iDR_Qvhhs6tTQGjA",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "now": "2026-10-18T05:50:12.000Z",
+  "requireKeyBinding": false
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwt.typ"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

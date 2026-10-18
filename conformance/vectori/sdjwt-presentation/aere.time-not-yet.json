@@ -1,0 +1,68 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/aere.time-not-yet",
+ "artifact": "sdjwt-presentation",
+ "title": "the credential is not valid for another hour (nbf ahead of the clock by more than the skew)",
+ "source": "derived from sdjwt-presentation/aere.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": "sdjwt-presentation/aere.valid",
+ "mutation": {
+  "producer": "the issuer issued the same claims with nbf an hour ahead, the holder presented them",
+  "changed": [
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFlcmUrc2Qtand0In0.eyJuYXRpb25hbGl0aWVzIjpbeyIuLi4iOiJnREJuVktpRVp2X2wwTWdPUFhveU5XcGxyM0tPSlgwLVQ4S2ZmMDhMMlowIn0seyIuLi4iOiJVOUFxdVNWeE1mTjJpZUtLTnhxNkNDcXVwaEg3M0FMQ3pEMnY3V1F0QjdRIn1dLCJhZGRyZXNzIjp7ImxvY2FsaXR5IjoiQ2x1aiIsImNvdW50cnkiOiJSTyJ9LCJfc2QiOlsiMjlXbEZHeWFEWWJXVzNrZWlMaGYwTFlaQmQ2VGRXY25lWFhkRjk2RkdZOCIsIjYtOThWZy13N2N3aG5kX0lwa3A0YWNxZE5VazF0U3UtbGNrTTlEMVlteTQiLCJGckVnTllsYlc0S25FSzFmdzFhSmJNekJwZmZjTjVCbmlMTUl3SnB5Nlc0IiwiSlZmQVJLdGc5dnZmSGVzVEpDSXJXRW1MMkN4Vkg4QS1HbGJoZnU2aENHRSIsImU1ZE13bkdobnQwTmVFcWw0QlBCTXVCU09qLVl5SFdiSlc2TDhvdVF1VXMiXSwiX3NkX2FsZyI6InNoYS0yNTYiLCJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiaWF0IjoxNzkyMzAyNTUyLCJleHAiOjE4MjM4Mzg1NTIsIm5iZiI6MTc5MjMwNjE1MiwiY25mIjp7Imp3ayI6eyJjcnYiOiJFZDI1NTE5IiwieCI6InBkZ3dZUnM4S1N2X0RJQm9oQWFpbHgwSjFLTXFUaTJ3ZzBUZjdOYlo4VjQiLCJrdHkiOiJPS1AifX19.sy5GRqEhkvQAdNM_C9IMKBpsSF1Nbna1Pq6bR7gxmsBYkwR9_5VWgBW17OwKkhTKxGiS25nGMAIPXmyyqJ9qCQ~WyJiZ21OM0N5Rm1jclF6MzNMcjFBWU53IiwiYWdlX292ZXJfMTgiLHRydWVd~eyJhbGciOiJFZERTQSIsInR5cCI6ImtiK2p3dCJ9.eyJpYXQiOjE3OTIzMDI1NTIsImF1ZCI6Imh0dHBzOi8vdmVyaWZpZXIuZXhhbXBsZSIsIm5vbmNlIjoibi04NzlmYzQxN2UzMzFiYzgwIiwic2RfaGFzaCI6Im9KSDdQeVhnTzJFNVdQMmRGMy13SkNaVXY3UTVpVm9FUFY5MExqeF9fNncifQ.3Q1m2Pjpv2H5mES1aEZRu-Ckh_nrPwP2Bu6U6CVgFL5lMTDDbRoxN18nFcMf0bjAMBODvOAMlnfaXf9rsgMpAA",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "hca9rLOG6cMHfk2weCWFz7wily7iDR_Qvhhs6tTQGjA",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "audience": "https://verifier.example",
+  "nonce": "n-879fc417e331bc80",
+  "now": "2026-10-18T05:50:12.000Z",
+  "expectedIssuer": "https://issuer.example"
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwt.time"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

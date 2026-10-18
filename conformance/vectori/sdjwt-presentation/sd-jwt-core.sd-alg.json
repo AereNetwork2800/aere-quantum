@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/sd-jwt-core.sd-alg",
+ "artifact": "sdjwt-presentation",
+ "title": "a token @sd-jwt/core issued with _sd_alg sha-384, which this verifier does not understand",
+ "source": "derived from sdjwt-presentation/sd-jwt-core.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": "sdjwt-presentation/sd-jwt-core.valid",
+ "mutation": {
+  "producer": "@sd-jwt/core issued and presented the same claims with hashAlg sha-384 (another issuer key of its own)",
+  "changed": [
+   [
+    "issuerKey"
+   ],
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5sb3IuZXhhbXBsZSIsImlhdCI6MTc5MjI4MTYwMCwiZXhwIjoxODIzODE3NjAwLCJuYXRpb25hbGl0aWVzIjpbeyIuLi4iOiJUcURkRFVvX0pNa3NGT3J3Q3ZPS3JjajZaZXRWeC1qTkVHa0xhTVlGS0lZM3lmVDNkSzBWanlPRTBubWNESUZXIn0seyIuLi4iOiJWQ1RERXVkcUQxRHdlUTRfV1JFSHh5SWZFQzl1Z2hzODZKMGtYUEcwem5JUE1Sbm9vcnJYaVNhUTVVZXY5eFpSIn1dLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJ4IjoiaWhmNi1BVlhLdlpTTlo5bjZaU1ByWUtzTzZfNVdaQ3g2bHo4THRfM3FuYyIsImt0eSI6Ik9LUCJ9fSwiX3NkIjpbIjZOT0luMkU4NEpUbkJlZWpmZ1FfN3otakZqWWM0aWZWVGI1Y1FxYjhZajh6ZFFiQlB2QnNpZnNuNXBvS3N1cGwiLCJCbXlmRDZ0cHRrZDMtSXo4RTVtdjhQWmN3UWJYLURsSHljVVFyLVliU0VRNlZlTzRCVGdYdkE2aFlIekY5YVNqIiwiQnZjelJTOFl0cU93bkVLNEk5UTgyelpLUUw1clh0SU9tOEdEZE5tYThoVE5wb0d5TnBmTW9RZW9CdWJEZHBtUyIsIkNscmFHR3BlYVJHR0JpLTlPcThpN2RrSEhpbjhzbGxaWkc3VWE5bVc2a2I5NmNFM0dqR21RRFdDX3lqY0hESksiLCJfUTF2VkQ3bW1sQ1IySXhpUDR0WGJKM3pqQ3VGWGNOUjJ2X2hYVldWak1DMHRweFlfRzc5dm15UGNCRk1CV1FLIiwiZ1g4TU55MWIxd3dBajQwSk5oVzl0Qk1ickMxbjdjcXJyWVVWTFJnOXZ1c2szaGdrM0RYSnF2T1FnZW1haUJYaCJdLCJfc2RfYWxnIjoic2hhLTM4NCJ9.AZsWqI-NY3-ce3xfH3Fjt1z7nsF2F6eQMaNVfZb7zhEk3OclAfWlZ2kA9XyeBvaFWSLuy695ktSU0MxaCGwnBQ~WyJiZDdmODdlMjljNjRmZmFjIiwiYWdlX292ZXJfMTgiLHRydWVd~WyJiYjBjZDkxMzg2ZWZkNGI1IiwiYWRkcmVzcyIseyJjb3VudHJ5IjoiUk8iLCJfc2QiOlsiaFQwV0VOdUFJZE5PaUpfYUNMYnZQeG1YZmxHcEZqbTR2eTRvVTBCcUdOYkg0VnA3TW9rQ0VQb0JLWFBnSFM5QiIsInB0SzZTOUE1WlJzbnB0UWZ4QjBBZEdHbXc1YnFTalhkTjRvWkNJU0JLZjRUR0daVFJUUnlRWVdYYjlzeXROai0iXX1d~WyIwNzQ5Yjc5ZTVjMjVmY2RhIiwibG9jYWxpdHkiLCJDbHVqIl0~WyI4MTgwZTVjNDQyMzQyZjVlIiwiUk8iXQ~eyJ0eXAiOiJrYitqd3QiLCJhbGciOiJFZERTQSJ9.eyJhdWQiOiJodHRwczovL3ZlcmlmaWVyLmV4YW1wbGUiLCJub25jZSI6ImludGVyb3AtYzM4MmM5OWJjMjgwIiwiaWF0IjoxNzkyMjgxNjAwLCJzZF9oYXNoIjoiTlFRdGRHdVc3QmRadWpQUjBRYWRaQ21PMERaSTY3ZDBBMFd4TEZrOTRSaE5KYkd4ZXJhcXM2WDBDalQ3NVEwaSJ9.7yJQbLknl6-Miy4ITnhBhHCWXpslFPhMZewEQyC3bl20cB6QEG6C1SQtl9X7RKe5u3CVCGyFmrydYQ-bSfA7Cg",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "AxyFfp5Ynr1Ag33qsjnaN0R_mILDj8J10x-1vPCEgl8",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "audience": "https://verifier.example",
+  "nonce": "interop-c382c99bc280",
+  "now": "2026-10-18T00:01:00.000Z",
+  "expectedTyp": null
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwt.sd-alg"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

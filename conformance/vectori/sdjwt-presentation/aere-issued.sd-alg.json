@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/aere-issued.sd-alg",
+ "artifact": "sdjwt-presentation",
+ "title": "the issuer signed _sd_alg sha-384, which this verifier does not understand",
+ "source": "derived from sdjwt-presentation/aere-issued.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": "sdjwt-presentation/aere-issued.valid",
+ "mutation": {
+  "producer": "the issuer signed a payload with _sd_alg sha-384",
+  "changed": [
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFlcmUrc2Qtand0In0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiaWF0IjoxNzkyMzAyNTUyLCJleHAiOjE4MjM4Mzg1NTIsIl9zZF9hbGciOiJzaGEtMzg0IiwiY25mIjp7Imp3ayI6eyJjcnYiOiJFZDI1NTE5IiwieCI6InBkZ3dZUnM4S1N2X0RJQm9oQWFpbHgwSjFLTXFUaTJ3ZzBUZjdOYlo4VjQiLCJrdHkiOiJPS1AifX19.Hu8fus-Adj5-Ri-PhCwX248ABzbWhrVZOZTBj4uU-mZLaOPFWUAV5f6l_oqHtP-g5mZ628xHXi-lMPRLGMTWAg~",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "hca9rLOG6cMHfk2weCWFz7wily7iDR_Qvhhs6tTQGjA",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "now": "2026-10-18T05:50:12.000Z",
+  "requireKeyBinding": false
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwt.sd-alg"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

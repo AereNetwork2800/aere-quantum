@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/aere-issued.disclosure-name-proto",
+ "artifact": "sdjwt-presentation",
+ "title": "a plain claim named __proto__, signed by the issuer",
+ "source": "derived from sdjwt-presentation/aere-issued.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": "sdjwt-presentation/aere-issued.valid",
+ "mutation": {
+  "producer": "the issuer signed a payload with a claim named __proto__",
+  "changed": [
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFlcmUrc2Qtand0In0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiaWF0IjoxNzkyMzAyNTUyLCJleHAiOjE3OTIzMDM1NTIsIl9zZF9hbGciOiJzaGEtMjU2IiwiX19wcm90b19fIjp7ImFkbWluIjp0cnVlfX0.Pzf8iZOKj7lR6Zdoyp4kZrd9EKCEc0TaSoBiw8ZoMvpovMuWZEfE6KBbpgbdg17mFq_2Z4FNzVLLn87ZQYfPAg~",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "hca9rLOG6cMHfk2weCWFz7wily7iDR_Qvhhs6tTQGjA",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "now": "2026-10-18T05:50:12.000Z",
+  "requireKeyBinding": false
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwt.disclosure-name"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

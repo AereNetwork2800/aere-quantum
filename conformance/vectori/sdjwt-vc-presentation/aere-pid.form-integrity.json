@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-vc-presentation/aere-pid.form-integrity",
+ "artifact": "sdjwt-vc-presentation",
+ "title": "a vct#integrity that is a number",
+ "source": "derived from sdjwt-vc-presentation/aere-pid.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced",
+  "sdjwtvc.disclosed-protected",
+  "sdjwtvc.form",
+  "sdjwtvc.status-index",
+  "sdjwtvc.status-list",
+  "sdjwtvc.status-revoked",
+  "sdjwtvc.status-unjudged",
+  "sdjwtvc.vct",
+  "sdjwtvc.vct-expected",
+  "sdjwtvc.vct-mismatch"
+ ],
+ "base": "sdjwt-vc-presentation/aere-pid.valid",
+ "mutation": {
+  "producer": "the issuer signed vct#integrity 7 (no key binding in this token)",
+  "changed": [
+   [
+    "requireKeyBinding"
+   ],
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6ImRjK3NkLWp3dCJ9.eyJ2Y3QiOiJ1cm46ZXVkaTpwaWQ6MSIsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJpYXQiOjE3OTIzMDI1NTIsImV4cCI6MTgyMzgzODU1MiwiX3NkX2FsZyI6InNoYS0yNTYiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJ4Ijoid3NfOVdBVGxJdDNXOTZKVS02Y1ByLWNhbGt6SGZNSTZhdWVrM0s1OVZEUSIsImt0eSI6Ik9LUCJ9fSwidmN0I2ludGVncml0eSI6N30.KpUk6XDQMp6dudRtH0jboaIqncCm-JwWKCPWtT8E9W2r-i8Oxc93tvxfevtYRkfswsdO0q1joNzd2g-HkpyGDQ~",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "xWqc4dXP9LHY_Ia09ijwYuMFxHUjbo2HZOvcquHT0eE",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "audience": "https://verifier.example",
+  "nonce": "n-a9dd74a03970acdb",
+  "now": "2026-10-18T05:50:12.000Z",
+  "expectedIssuer": "https://issuer.example",
+  "expectedVct": "urn:eudi:pid:1",
+  "statusListJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6InN0YXR1c2xpc3Qrand0In0.eyJzdWIiOiJodHRwczovL2lzc3Vlci5leGFtcGxlL3N0YXR1cy9waWQvMSIsImlhdCI6MTc5MjMwMjU1MiwiZXhwIjoxNzkyMzA2MTUyLCJzdGF0dXNfbGlzdCI6eyJiaXRzIjoxLCJsc3QiOiJlTnBqWUFBQUFBSUFBUSJ9fQ.-LALHjNMKDkk0wbZvjXQjh-yuGRi-Jz0ZV3kYmT1K5KVRjPnKXZBB7H6SDd4Mrt15-mYduZgcM3LH8zq5w3CBQ",
+  "requireKeyBinding": false
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwtvc.form"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

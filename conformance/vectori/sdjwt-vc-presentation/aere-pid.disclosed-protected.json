@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-vc-presentation/aere-pid.disclosed-protected",
+ "artifact": "sdjwt-vc-presentation",
+ "title": "the status claim made selectively disclosable, and disclosed",
+ "source": "derived from sdjwt-vc-presentation/aere-pid.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced",
+  "sdjwtvc.disclosed-protected",
+  "sdjwtvc.form",
+  "sdjwtvc.status-index",
+  "sdjwtvc.status-list",
+  "sdjwtvc.status-revoked",
+  "sdjwtvc.status-unjudged",
+  "sdjwtvc.vct",
+  "sdjwtvc.vct-expected",
+  "sdjwtvc.vct-mismatch"
+ ],
+ "base": "sdjwt-vc-presentation/aere-pid.valid",
+ "mutation": {
+  "producer": "the issuer put status behind a disclosure (no key binding in this token)",
+  "changed": [
+   [
+    "requireKeyBinding"
+   ],
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6ImRjK3NkLWp3dCJ9.eyJ2Y3QiOiJ1cm46ZXVkaTpwaWQ6MSIsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJpYXQiOjE3OTIzMDI1NTIsImV4cCI6MTgyMzgzODU1MiwiX3NkX2FsZyI6InNoYS0yNTYiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJ4Ijoid3NfOVdBVGxJdDNXOTZKVS02Y1ByLWNhbGt6SGZNSTZhdWVrM0s1OVZEUSIsImt0eSI6Ik9LUCJ9fSwiX3NkIjpbIkRwa05uSmVBamRVMHFSdEJqdV9DdGNBdmNDN2lmaXFEbkpFZk5Kck81U1EiXX0.ZshknlcwIGLJQmqM167plJQIoD73pIcZU4_MPSvCOsFI6k7IiQzFf7raCHTWWyhK1IjwrWMJ4cP5zAw0UWc_BQ~WyJzYWx0LXMiLCJzdGF0dXMiLHsic3RhdHVzX2xpc3QiOnsiaWR4IjoxLCJ1cmkiOiJodHRwczovL2lzc3Vlci5leGFtcGxlL3N0YXR1cy9waWQvMSJ9fV0~",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "xWqc4dXP9LHY_Ia09ijwYuMFxHUjbo2HZOvcquHT0eE",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "audience": "https://verifier.example",
+  "nonce": "n-a9dd74a03970acdb",
+  "now": "2026-10-18T05:50:12.000Z",
+  "expectedIssuer": "https://issuer.example",
+  "expectedVct": "urn:eudi:pid:1",
+  "statusListJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6InN0YXR1c2xpc3Qrand0In0.eyJzdWIiOiJodHRwczovL2lzc3Vlci5leGFtcGxlL3N0YXR1cy9waWQvMSIsImlhdCI6MTc5MjMwMjU1MiwiZXhwIjoxNzkyMzA2MTUyLCJzdGF0dXNfbGlzdCI6eyJiaXRzIjoxLCJsc3QiOiJlTnBqWUFBQUFBSUFBUSJ9fQ.-LALHjNMKDkk0wbZvjXQjh-yuGRi-Jz0ZV3kYmT1K5KVRjPnKXZBB7H6SDd4Mrt15-mYduZgcM3LH8zq5w3CBQ",
+  "requireKeyBinding": false
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwtvc.disclosed-protected"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

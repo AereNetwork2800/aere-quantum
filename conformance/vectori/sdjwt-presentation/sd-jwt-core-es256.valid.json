@@ -1,0 +1,60 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/sd-jwt-core-es256.valid",
+ "artifact": "sdjwt-presentation",
+ "title": "the same from @sd-jwt/core with ES256 (P-256) keys",
+ "source": "@sd-jwt/core 0.23.0 with jose 6.2.12 (interop/fixturi-interop-sdjwt.json of the identity component, generated 2026-10-18; its test keys made and discarded at generation)",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": null,
+ "mutation": null,
+ "input": {
+  "sdJwt": "eyJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5sb3IuZXhhbXBsZSIsImlhdCI6MTc5MjI4MTYwMCwiZXhwIjoxODIzODE3NjAwLCJuYXRpb25hbGl0aWVzIjpbeyIuLi4iOiJ5Snp4elppdXBULVlER2szcUM3ejNoVmt1NmZtcUdHQnIxZkEyUHl4b2ZBIn0seyIuLi4iOiJaRXIyakxZdGhoWDhYTHdmTy1ISWtfMnRTNm1mRmwxeW9fRDU5NmFRaWVNIn1dLCJjbmYiOnsiandrIjp7Imt0eSI6IkVDIiwieCI6Ijh3cjJKX1RTdHVLZHo1LUlYQ3dIUGhSaGYwLVU5d3pWLXphd1J4R3FsQVEiLCJ5IjoieVRDeXhlYmtaQUNhM2dLR21MMjVzWjVQWmtuM2g0T0Jkb2FxLWdtc3owcyIsImNydiI6IlAtMjU2In19LCJfc2QiOlsiLW1ORUJ1MkVfUm90aUxEWW9aNWpRN05hUDhUMGZxOUhtOENUUG1GTmRzcyIsIjJqRDRrTWw5cDdwdkdJNW1ONGlnRzZpOGM3RmoxWVNlQ3pWSWpxMEYtY2siLCIzTmE1NUtBNzFPNUlHVW9mRHpSZXozY3B2bUVCUFh1X1pqZm5vdG9xbFd3IiwiRVA4a0p0NEVwUTZNTzhMZ2RJRDhFM0dvS1QzUUQzZ01RVjI3LXF1dEFVUSIsIkhxLTFtdmhJbi1EQjh1aTBaSEpNdlNYOTVpMjRCbDlZRWRjLURuXy00eDgiLCJSQkJMRnUxYVVGck9xMnpoRnJDOW9DNF9oN21BVnBKZ0NmcHZQYUFJV2NvIl0sIl9zZF9hbGciOiJzaGEtMjU2In0.pVRO7rycFsVU67grJdAQy2sGCFG_8TeTDPWCN8BXoQ8S14D3CllLSMbHzzRKtV0ShLS3AIJ1y3H6IQbbKC5rcQ~WyI1NmUwZjk3MzlmYjhjN2NhIiwiYWdlX292ZXJfMTgiLHRydWVd~WyI1ZTg5ZGM2YzE4YTRhY2U3IiwiYWRkcmVzcyIseyJjb3VudHJ5IjoiUk8iLCJfc2QiOlsiV0JFYmlSUXJmdzd5Z0o3dHMtWi1DOF93LUQ2N1hmTEVob2d6dDJFSDl3YyIsIm83SV9VRWpYaVlwaXhDUVRpaklINldaVldlZ3RzcF9GM3JWQU1CdXVEcFkiXX1d~WyIyZTQwZjQwNGY3MjRiNWFlIiwibG9jYWxpdHkiLCJDbHVqIl0~WyJlN2VjYmU0MjBjMWUyMzkwIiwiUk8iXQ~eyJ0eXAiOiJrYitqd3QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3ZlcmlmaWVyLmV4YW1wbGUiLCJub25jZSI6ImludGVyb3AtYzM4MmM5OWJjMjgwIiwiaWF0IjoxNzkyMjgxNjAwLCJzZF9oYXNoIjoiRms5NUlyM3d2cUV2ZzF0TnFZUHA5ZGNzOW5XY2tZc3ZkQkRTbnY1UE1EZyJ9.9q3SQVmhEiiaoFq36fHnuH-DBr7myT9ACMu1eY-3754X0KO-kT0E5VxKUUViVji5vVVV5Pb3cjTeUf0Ppu9X7w",
+  "issuerKey": {
+   "kty": "EC",
+   "x": "MwvcAG7Qwg-mknZRXu-JS7VHkZzVLlYjvXzYj4TeLPY",
+   "y": "fLuSX-6-_njH4b6GGbwwmkgPzD7nBZu04TzG0v0A1j8",
+   "crv": "P-256"
+  },
+  "issuerAlg": "ES256",
+  "audience": "https://verifier.example",
+  "nonce": "interop-c382c99bc280",
+  "now": "2026-10-18T00:01:00.000Z",
+  "expectedTyp": null
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "PASSED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

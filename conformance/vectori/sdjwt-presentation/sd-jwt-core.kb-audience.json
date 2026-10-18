@@ -1,0 +1,68 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/sd-jwt-core.kb-audience",
+ "artifact": "sdjwt-presentation",
+ "title": "presented by @sd-jwt/core for another audience",
+ "source": "derived from sdjwt-presentation/sd-jwt-core.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": "sdjwt-presentation/sd-jwt-core.valid",
+ "mutation": {
+  "producer": "@sd-jwt/core presented the token with a key binding JWT for https://other.example",
+  "changed": [
+   [
+    "sdJwt"
+   ]
+  ]
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5sb3IuZXhhbXBsZSIsImlhdCI6MTc5MjI4MTYwMCwiZXhwIjoxODIzODE3NjAwLCJuYXRpb25hbGl0aWVzIjpbeyIuLi4iOiJjVWJRWHNNaU9jTGxoTlNmaVo1MW5UaWdUaVRwY2xhQ1lsYy1Uc3JHWVhBIn0seyIuLi4iOiJSNjRmdGNLMW50Mnl1TktiVmJBRjg1M1dUelYyaWg3clRUS0NwNU00QmxnIn1dLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJ4IjoiSEZ5MHZ6dDNhWHhEZU1EbjY0Y2JYN3owdXVDbDh2MlZBb0VPTzNkd25kTSIsImt0eSI6Ik9LUCJ9fSwiX3NkIjpbIkNLdE5BaGFvTlMyY0h1U1hCeUJzclJHcTE2dmZBUTF6Tk1TUGs4ZktkTkkiLCJGQnlGeXlZWkUwMjdWU1NZeUVLTS03dUZMNTFSY09fdk9jUFdZWHVpU09vIiwiUGNEY2l0S0dJbm0wQmpBR0x5Q3ptaU52YU5aSGZZVl9GNmRWeUM1LWd1NCIsIlNyS3JyYk1wNWM2OG5FVnFmNmJ0VWFTYWwxV3dCc0J0OENJcUJHTGFTYmciLCJXajlCTkc4ZVhnWU1zd0tJVEhOd3kzQXdyV1hXVC1XMGRGbjFpSWdGdXRNIiwiblo0aUZuSlB2OTkyb2lGLVFJaFMwT1g5WDllM2FqODVKb0o0bnVzVU1jTSJdLCJfc2RfYWxnIjoic2hhLTI1NiJ9.Pqsg-0U-7cVdQqkjJ7qDg6e9fQpCa-EbhRwR9PpWszZkAxterCEgzsYk0dtC-REgTCuSRew50ZuAQQmiwE18Aw~WyIzNjQxOGIzNjIzZDM2Zjc2IiwiYWdlX292ZXJfMTgiLHRydWVd~WyJjNTU0ODYyODA2MzVmZTRlIiwiYWRkcmVzcyIseyJjb3VudHJ5IjoiUk8iLCJfc2QiOlsiTGw0SnlHS2hCNFpZZGdkZy05LU5iTGZlaDVBQkdnYmRNVUpsZHNGVUJlOCIsIlpKc1NmZTVMWEFmVTQyYVBEMU9SdU1IblNqVWZ3NHVqeWZPdXhuaExDQ28iXX1d~WyJiNDhkMDc1YzExZGE2ZDAwIiwibG9jYWxpdHkiLCJDbHVqIl0~WyIwYTQwZTZjZDg0ZmJjNGU2IiwiUk8iXQ~eyJ0eXAiOiJrYitqd3QiLCJhbGciOiJFZERTQSJ9.eyJhdWQiOiJodHRwczovL290aGVyLmV4YW1wbGUiLCJub25jZSI6ImludGVyb3AtYzM4MmM5OWJjMjgwIiwiaWF0IjoxNzkyMjgxNjAwLCJzZF9oYXNoIjoiM243Q1hEQmk2T2FRYmg0YUQ2R3lxaHZWWGF5YXhfZFJNdjNZeHNZME5mTSJ9.NmNA2UuLcu2CkbufwjC4GcipNF9EwR5Di43bsRk-RXjPE-cWVS2eljbadOkZU1yQDkQH-yiYDh6e1fDsQXRYAg",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "-aHX28vHzHZU6u5ottr9OKLK2dDhU3l50i21w_Ry7Zw",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "audience": "https://verifier.example",
+  "nonce": "interop-c382c99bc280",
+  "now": "2026-10-18T00:01:00.000Z",
+  "expectedTyp": null
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwt.kb-audience"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

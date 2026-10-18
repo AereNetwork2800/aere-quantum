@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-vc-presentation/aere-pid.status-index",
+ "artifact": "sdjwt-vc-presentation",
+ "title": "the list handed is shorter than the index the credential names",
+ "source": "derived from sdjwt-vc-presentation/aere-pid.valid",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced",
+  "sdjwtvc.disclosed-protected",
+  "sdjwtvc.form",
+  "sdjwtvc.status-index",
+  "sdjwtvc.status-list",
+  "sdjwtvc.status-revoked",
+  "sdjwtvc.status-unjudged",
+  "sdjwtvc.vct",
+  "sdjwtvc.vct-expected",
+  "sdjwtvc.vct-mismatch"
+ ],
+ "base": "sdjwt-vc-presentation/aere-pid.valid",
+ "mutation": {
+  "op": "set",
+  "path": [
+   "statusListJwt"
+  ],
+  "value": "eyJhbGciOiJFZERTQSIsInR5cCI6InN0YXR1c2xpc3Qrand0In0.eyJzdWIiOiJodHRwczovL2lzc3Vlci5leGFtcGxlL3N0YXR1cy9waWQvMSIsImlhdCI6MTc5MjMwMjU1Miwic3RhdHVzX2xpc3QiOnsiYml0cyI6OCwibHN0IjoiZU5wallHQmdBQUFBQkFBQiJ9fQ.K7O0Lgxk_ze_VvWSUnv92kKNVeaytqlH5qc-dGTXH8HGBVOUZgD7CG19SGytHkjphiZD4Ym-TqeYqSOjH_SzCw"
+ },
+ "input": {
+  "sdJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6ImRjK3NkLWp3dCJ9.eyJ2Y3QiOiJ1cm46ZXVkaTpwaWQ6MSIsInN0YXR1cyI6eyJzdGF0dXNfbGlzdCI6eyJpZHgiOjUsInVyaSI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUvc3RhdHVzL3BpZC8xIn19LCJuYXRpb25hbGl0aWVzIjpbeyIuLi4iOiJtZlVYbmZPYWlKNXlSbVNuMjZMYmVrV1F5TGFJZnRlVFQ0ckJBZ1FEZU9BIn0seyIuLi4iOiJqaG1kQVhKZ213dVhNbHZIVXI5NXRXUFFISVJlNmRiRkI2c2FmN09qUXdFIn1dLCJpc3N1aW5nX2F1dGhvcml0eSI6IkV4YW1wbGUgQXV0aG9yaXR5IiwiaXNzdWluZ19jb3VudHJ5IjoiUk8iLCJfc2QiOlsiMFluYktwU0hQeDgySDlfcFlFd2pIR2trRDZsYTZzT0lXMDI2VUR3bm5KSSIsIjBld2puX2x5UTExZHFlbDZZYWpDYXA4MzMyU0JKRzAtdWgySmx1UUFrZTQiLCJBNWlQMVFHREVUOHR6VnJvQ2oza1h1c0w5VFJDVzh0Wjdzdy1Fek1ob3l3IiwiQkswSzM3V3ZYVVotcy1CTE5ZQ0tYdmdtUkV3TFFvQi0wSGwyQkxkMDVudyIsImJ5R3d1ZGlONXdoUWpRSGZQQmZHLWhubGFnWkd2S1hXS2VqcXEtMmpsU00iLCJoTTZ2U3Q0NkEtVFVlbDFqT3B2OGplTV96WnRDZklnS1BRdFpQcHRHMzVZIiwidjloYXQ5YUw1elNUejVSem81RGloZ1NEUEpSeWVZaXV2Ykd0R3Vmb2dDRSJdLCJfc2RfYWxnIjoic2hhLTI1NiIsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJpYXQiOjE3OTIzMDI1NTIsImV4cCI6MTgyMzgzODU1MiwibmJmIjoxNzkyMzAyNTUyLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJ4Ijoid3NfOVdBVGxJdDNXOTZKVS02Y1ByLWNhbGt6SGZNSTZhdWVrM0s1OVZEUSIsImt0eSI6Ik9LUCJ9fX0.xQWADsMnzqfN1Vdk-GFoBy5EuJ1uKCH58pg_8bg6cA2cZyFO0OQlmiEaoj-996ZpRWriNA-obPdhtsg3Ov3iCQ~WyJRSVY1ZUJweEtiTVhEMkQyaTZYRVFRIiwiYmlydGhkYXRlIiwiMTk5MC0wMS0wMSJd~WyJ1Q3Rhbnd3eFh1ajN0ZHc0LWo0U01BIiwiYWdlX292ZXJfMTgiLHRydWVd~WyJQZGNUVFNUU3FDRXZwZnh5UXdUZ1d3IiwiUk8iXQ~eyJhbGciOiJFZERTQSIsInR5cCI6ImtiK2p3dCJ9.eyJpYXQiOjE3OTIzMDI1NTIsImF1ZCI6Imh0dHBzOi8vdmVyaWZpZXIuZXhhbXBsZSIsIm5vbmNlIjoibi1hOWRkNzRhMDM5NzBhY2RiIiwic2RfaGFzaCI6IkN0VWxlVmYzS1lHdGNkOU8xS0pzNzZCcTdHaUJqTm56eldhSVk0SmJvMW8ifQ.rF1INd7UF2UUIgw3DWkzI524ASp80-I_VTlMwbvbNVmVmGz9z4zL47aTIfl0AE9tUWrp4EUzk94XbqbTEyr4Cw",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "xWqc4dXP9LHY_Ia09ijwYuMFxHUjbo2HZOvcquHT0eE",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "audience": "https://verifier.example",
+  "nonce": "n-a9dd74a03970acdb",
+  "now": "2026-10-18T05:50:12.000Z",
+  "expectedIssuer": "https://issuer.example",
+  "expectedVct": "urn:eudi:pid:1",
+  "statusListJwt": "eyJhbGciOiJFZERTQSIsInR5cCI6InN0YXR1c2xpc3Qrand0In0.eyJzdWIiOiJodHRwczovL2lzc3Vlci5leGFtcGxlL3N0YXR1cy9waWQvMSIsImlhdCI6MTc5MjMwMjU1Miwic3RhdHVzX2xpc3QiOnsiYml0cyI6OCwibHN0IjoiZU5wallHQmdBQUFBQkFBQiJ9fQ.K7O0Lgxk_ze_VvWSUnv92kKNVeaytqlH5qc-dGTXH8HGBVOUZgD7CG19SGytHkjphiZD4Ym-TqeYqSOjH_SzCw"
+ },
+ "expected": {
+  "verdict": "INVALID",
+  "failed": [
+   "sdjwtvc.status-index"
+  ],
+  "levels": {
+   "integrity": "FAILED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

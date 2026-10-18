@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "sdjwt-presentation/sd-jwt-core-typed.valid",
+ "artifact": "sdjwt-presentation",
+ "title": "an SD-JWT from @sd-jwt/core issued with typ example+sd-jwt, taken by the default type of the verifier",
+ "source": "@sd-jwt/core 0.23.0 with jose 6.2.12 (interop/fixturi-interop-sdjwt.json of the identity component, generated 2026-10-18; its test keys made and discarded at generation)",
+ "requires": [],
+ "exercises": [
+  "sdjwt.alg",
+  "sdjwt.claim-conflict",
+  "sdjwt.crit",
+  "sdjwt.digest-twice",
+  "sdjwt.disclosure-form",
+  "sdjwt.disclosure-name",
+  "sdjwt.disclosure-twice",
+  "sdjwt.form",
+  "sdjwt.issuer",
+  "sdjwt.kb-audience",
+  "sdjwt.kb-claims",
+  "sdjwt.kb-cnf",
+  "sdjwt.kb-context",
+  "sdjwt.kb-freshness",
+  "sdjwt.kb-nonce",
+  "sdjwt.kb-required",
+  "sdjwt.kb-sd-hash",
+  "sdjwt.key",
+  "sdjwt.sd-alg",
+  "sdjwt.signature",
+  "sdjwt.time",
+  "sdjwt.typ",
+  "sdjwt.unreferenced"
+ ],
+ "base": null,
+ "mutation": null,
+ "input": {
+  "sdJwt": "eyJ0eXAiOiJleGFtcGxlK3NkLWp3dCIsImFsZyI6IkVkRFNBIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5sb3IuZXhhbXBsZSIsImlhdCI6MTc5MjI4MTYwMCwiZXhwIjoxODIzODE3NjAwLCJuYXRpb25hbGl0aWVzIjpbeyIuLi4iOiJlM2dSeEkzMmRtQ0duMjR3SkxPY3lPMmpDcU40U3NQZFFYbkROSHU0Nkp3In0seyIuLi4iOiJrLUdyZVZWcWtIUFNWZGotdWxqMDQ5UFlYOHk5T0JsOV9DOFBjbmJFb0pBIn1dLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJ4IjoiZDBrY3VxS3FoQmp1MGM5cXRhOVhCNzdwY2x2Z085b01yQW9lVFhxaVJZMCIsImt0eSI6Ik9LUCJ9fSwiX3NkIjpbIjhBYzFQZTItVUxYMElvR255dzJJT0g4Wk1WbVFEWHhyVEw5WTVLcUFwZDQiLCJBSW9VMDh0Z0hrYTBrYU1uT0RqS1ZKeXlQX3k1V1NyRGxQc3ZxZzVRZ0NFIiwiYjZTR09mSVZhQzJEaFhsUkFNZjVYT2pwZlJPYm5Bb3J6d1FqcjhRQ3ZCSSIsImx0T1Y0R0NIUzQwc2pHZ2tpZW5aVGJ2UGNsc0draGtlcUJxSS1jRi0xa2ciLCJtLVVzSlNuQjlnc3VSMjFNaXl6SGdSN3JvWUEtVG83YmNTSlFmUFhGUWhRIiwibzg2UnRhQTd4eXZrOWNCQ3NycE5nd3p4Mmg2RE1wdjc3aVJLUmFPUGxiOCJdLCJfc2RfYWxnIjoic2hhLTI1NiJ9.7hhpGxaCJG0GpqDOfHXECP22qYC10FBzZE-CVSWwueA16naH0RtCwQlHMhIXnvIdPNrDuPji_L4YGxG96zm4AA~WyIzYTE1ZmNhNGQ2MzE2OTNjIiwiYWdlX292ZXJfMTgiLHRydWVd~WyJiMzVlNzFjNTI1ODhkMTdiIiwiYWRkcmVzcyIseyJjb3VudHJ5IjoiUk8iLCJfc2QiOlsiOVJwNktjR3F0Tk1MdVF3QTFmTmEzSFZhM2ZLM2ZOTXBoQk44dnFKbVNRSSIsInlDendIVEFVSWVqZ0NKN0FqQlRvZkhWTGJ4VG9FcGNUelNucVB4d2diTGMiXX1d~WyIzMTZjOTQzMjM0ZTdhZGEwIiwibG9jYWxpdHkiLCJDbHVqIl0~WyI0OGZlNDgwNmNkZTY2MDZkIiwiUk8iXQ~eyJ0eXAiOiJrYitqd3QiLCJhbGciOiJFZERTQSJ9.eyJhdWQiOiJodHRwczovL3ZlcmlmaWVyLmV4YW1wbGUiLCJub25jZSI6ImludGVyb3AtYzM4MmM5OWJjMjgwIiwiaWF0IjoxNzkyMjgxNjAwLCJzZF9oYXNoIjoiMjl1UTR4Ul9RQVJXbUNId1JtbVRENDcwcGdmZGhnMTgwX08zc09mWDBOWSJ9.iCOcidDsT_n-KZteZtnt1-3oJ4v7FlZpk3g03wnCc-shcjIzBv9xh2X1ZLGJaHtxbF8oeJ3q5rUCV0TEr7o3Bw",
+  "issuerKey": {
+   "crv": "Ed25519",
+   "x": "nE6yYyZSwKuaQaf0UWpjTfPKu4bRh65eOWSm1teOO0w",
+   "kty": "OKP"
+  },
+  "issuerAlg": "EdDSA",
+  "audience": "https://verifier.example",
+  "nonce": "interop-c382c99bc280",
+  "now": "2026-10-18T00:01:00.000Z"
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "PASSED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}
