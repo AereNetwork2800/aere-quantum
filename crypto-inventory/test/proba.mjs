@@ -18,8 +18,8 @@ const lx = await import(pathToFileURL(join(dirname(CALE_MODUL), 'lib', 'lexer.mj
 const CA_JSON = process.argv.includes('--json');
 
 // numarul total de marcaje EXPECT scrise de mana in fixturi; o schimbare aici se face constient
-const MARCAJE_ASTEPTATE = 128;
-const FISIERE_CU_MARCAJE = ['js/node-crypto.mjs', 'js/webcrypto.js', 'js/biblioteci.ts', 'js/tls.cjs', 'python/crypto_py.py', 'java/Crypto.java', 'go/crypto.go', 'rust/cripto.rs', 'rust/ambiguu.rs', 'rust/glob.rs', 'negative/variabile.js'];
+const MARCAJE_ASTEPTATE = 158;
+const FISIERE_CU_MARCAJE = ['js/node-crypto.mjs', 'js/webcrypto.js', 'js/biblioteci.ts', 'js/tls.cjs', 'js/libsignal-client.ts', 'js/libsignal-client-import.ts', 'python/crypto_py.py', 'java/Crypto.java', 'java/Libsignal.java', 'java/LibsignalImport.java', 'go/crypto.go', 'rust/cripto.rs', 'rust/ambiguu.rs', 'rust/glob.rs', 'rust/libsignal.rs', 'negative/variabile.js'];
 
 const probe = [];
 const proba = (nume, fn) => probe.push({ nume, fn });
@@ -254,9 +254,24 @@ proba('rust: Cargo.toml: forma tabel, workspace = true fara versiune, redenumire
 
 proba('negativ: fisier fara criptografie da zero gasiri, si a fost citit', () => {
   const rez = scan(join(FIX, 'negative'));
-  asigura(rez.stats.filesSeen === 8 && rez.stats.codeFilesTotal === 8, `vazute ${rez.stats.filesSeen}, analizate ${rez.stats.codeFilesTotal}`);
+  asigura(rez.stats.filesSeen === 10 && rez.stats.codeFilesTotal === 10, `vazute ${rez.stats.filesSeen}, analizate ${rez.stats.codeFilesTotal}`);
   const g = gasiriDin(rez, 'fara-cripto.js');
   asigura(g.length === 0, `fara-cripto.js a produs ${g.length}`);
+});
+
+// 2026-10-18 (libsignal): API-ul libsignal se recunoaste numai cu ancora lui (importul org.signal.libsignal / @signalapp/libsignal-client)
+proba('negativ: numele API-ului libsignal fara importul lui nu produc gasiri (Java si TypeScript), iar cu import se recunosc', () => {
+  const rez = scan(FIX);
+  asigura(gasiriDin(rez, 'java/Libsignal.java').some((x) => x.name === 'Kyber-1024') && gasiriDin(rez, 'js/libsignal-client.ts').some((x) => x.name === 'Kyber-1024'), 'controlul pozitiv: Kyber-1024 din fixturile libsignal lipseste');
+  const g = [...gasiriDin(rez, 'negative/FaraLibsignal.java'), ...gasiriDin(rez, 'negative/fara-libsignal.ts')];
+  asigura(g.length === 0, `fara ancora au produs: ${g.map((x) => `${x.file}:${x.line} ${x.name}`).join(', ')}`);
+  // ancora de pachet: un fisier din chiar arborele libsignal (package org.signal.libsignal...) nu are import, dar e libsignal
+  const d = mkdtempSync(join(tmpdir(), 'ci-libsignal-'));
+  try {
+    writeFileSync(join(d, 'ECKeyPairTest.java'), 'package org.signal.libsignal.protocol.ecc;\n\npublic class ECKeyPairTest {\n  void t() { ECKeyPair kp = ECKeyPair.generate(); }\n}\n');
+    const r = inv.scan(d);
+    asigura(r.findings.length === 1 && r.findings[0].name === 'X25519' && r.findings[0].line === 4, `ancora de pachet: ${JSON.stringify(r.findings.map((x) => [x.line, x.name]))}`);
+  } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
 proba('negativ: algoritm din variabila reasignata sau din parametru iese unknown, nu ghicit', () => {

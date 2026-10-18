@@ -116,7 +116,10 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
       target: a.target, blocker: a.blocker || null, regimes: reg, nearestDeadline: termene[0] || null,
       // HNDL: schimbul de cheie e expus AZI (datele se recolteaza acum); semnatura nu (falsificarea vine odata cu calculatorul cuantic)
       // null = nu se stie: o cheie folosita la cifrare/transport e expusa azi, una folosita la semnatura nu
-      exposedToday: nat === 'key-exchange' ? true : nat === 'key-use-unknown' ? null : false,
+      // 2026-10-18 (libsignal): un schimb de cheie din COD DE TEST nu protejeaza nicio data, deci nu e expus azi; se numara separat
+      // (pe libsignal 150 din 194 de "expuse azi" erau chei de test, si verdictul le punea in fata clientului ca recoltabile)
+      exposedToday: nat === 'key-exchange' ? a.scope !== 'test' : nat === 'key-use-unknown' ? null : false,
+      scope: a.scope === 'test' ? 'test' : 'production',
     });
   }
   const cuTermen = constatari.filter((c) => c.nearestDeadline);
@@ -128,6 +131,7 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     configuration: constatari.filter((c) => c.nature === 'configuration').length,
     unclassified: constatari.filter((c) => c.nature === 'unclassified').length,
     exposedToday: constatari.filter((c) => c.exposedToday === true).length,
+    inTestCode: constatari.filter((c) => c.scope === 'test').length,
     blockedByEcosystem: constatari.filter((c) => c.method === 'blocked').length,
     nearestDeadline: cuTermen.map((c) => c.nearestDeadline).sort()[0] || null,
     euInventory2026: date <= U.deadlines.inventory ? 'this report is a dated inventory (the EU requirement for 31.12.2026)' : 'the EU inventory deadline (31.12.2026) has passed',
@@ -138,7 +142,7 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     ? `no action classified as vulnerable, but ${rezumat.unclassified} UNCLASSIFIED actions (not judged); the report cannot say that there is no vulnerable algorithm`
     : vulnerabile === 0
     ? 'no quantum-vulnerable public-key algorithm in what was measured'
-    : `${vulnerabile} quantum-vulnerable assets; nearest deadline ${rezumat.nearestDeadline}${rezumat.exposedToday ? `; ${rezumat.exposedToday} exposed TODAY (harvest now, decrypt later)` : ''}${rezumat.unknownUse ? `; ${rezumat.unknownUse} of unknown use (exposure today not known)` : ''}`;
+    : `${vulnerabile} quantum-vulnerable assets; nearest deadline ${rezumat.nearestDeadline}${rezumat.exposedToday ? `; ${rezumat.exposedToday} exposed TODAY (harvest now, decrypt later)` : ''}${rezumat.unknownUse ? `; ${rezumat.unknownUse} of unknown use (exposure today not known)` : ''}${rezumat.inTestCode ? `; ${rezumat.inTestCode} in test code (not exposed today)` : ''}`;
   const raport = {
     v: 2, version: VERSIUNE, organization, date, risk: risk || null, cnsa: !!cnsa,
     regimes: Object.fromEntries(Object.entries(REGIMURI).filter(([k]) => cnsa || k !== 'cnsa-2.0')),
