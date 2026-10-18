@@ -26,6 +26,11 @@ const PLANTARI = [
   ['alta codare base64url a aceleiasi dezvaluiri primita', L, "if (b.toString('base64url') !== enc) throw", 'if (false) throw', 'ATAC: o dezvaluire in alta codare base64url'],
   ['publicul verificatorului nu se mai compara', L, 'B.audience === audience /*PAZA:audience*/,', 'true,', 'ATAC: reluata la alt verificator'],
   ['nonce-ul verificatorului nu se mai compara', L, 'B.nonce === nonce /*PAZA:nonce*/,', 'true,', 'ATAC: reluata la alt verificator'],
+  // 2026-10-18 (B8): cererea
+  ['cererea nu se mai compara (o prezentare pentru get depusa pentru revoke)', L, 'B.request === request /*PAZA:request*/,', 'true,', 'ATAC: o prezentare semnata pentru alta cerere'],
+  ['cererea lipsa din legatura acceptata de un verificator care o cere', L, 'B.request === request /*PAZA:request*/,', '(B.request === undefined || B.request === request),', 'ATAC: o prezentare FARA cerere'],
+  ['present nu mai pune cererea in legatura', L, "...(request != null ? { request } : {}) };", '};', 'cererea: present({ request })'],
+  ['o cerere semnata si nejudecata nu mai e spusa', L, "else if (Object.hasOwn(B, 'request')) nejudecat(", 'else if (false) nejudecat(', 'cererea nejudecata'],
   ['prospetimea prezentarii nu se mai cere', L, 'Math.abs(acum - t) <= maxAgeS * 1000 /*PAZA:freshness*/,', 'true,', 'ATAC: prezentare veche'],
   ['oricine poate prezenta credentialul detinatorului', L, 'asteptat && B.presenter.id === asteptat.id && canonical(B.presenter.keys) === canonical(asteptat.keys) /*PAZA:presenter*/,', 'true,', 'ATAC: un strain prezinta'],
   ['prezentatorul nu mai trebuie sa fie ultimul delegat', L, 'asteptat && B.presenter.id === asteptat.id && canonical(B.presenter.keys) === canonical(asteptat.keys) /*PAZA:presenter*/,', 'true,', 'ATAC: detinatorul prezinta singur'],

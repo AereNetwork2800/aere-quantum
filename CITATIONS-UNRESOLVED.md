@@ -12,7 +12,7 @@ wrote it.
 Paths that DO resolve are written relative to a side-by-side checkout of the Aere repositories, so they begin with a
 repository name, for example `aere-contracts/contracts/pqc/AereCryptoRegistry.sol`.
 
-Unresolvable distinct paths in this repository: **16**.
+Unresolvable distinct paths in this repository: **19**.
 
 - `ContainerApps_ListBySubscription.json`  cited in: aere-quantum/verify-layer/fixturi-cloud/README.md
 - `VirtualMachine_List_MaximumSet_Gen.json`  cited in: aere-quantum/verify-layer/fixturi-cloud/README.md
@@ -21,12 +21,15 @@ Unresolvable distinct paths in this repository: **16**.
 - `btc/antete.mjs`  cited in: aere-quantum/exposure-report/README.md
 - `data/audit.log`  cited in: aere-quantum/pq-kms/README.md
 - `data/root-check.json`  cited in: aere-quantum/pq-kms/README.md
+- `data/service.json`  cited in: aere-quantum/pq-secrets/README.md
+- `data/service.lock`  cited in: aere-quantum/pq-secrets/README.md
 - `fixturi-cloud/deriva.mjs`  cited in: aere-quantum/README.md
 - `libs.versions.toml`  cited in: aere-quantum/crypto-inventory/README.md
 - `plic-aip23.json`  cited in: aere-quantum/exposure-report/README.md
 - `proba-client-real.mjs`  cited in: aere-quantum/readiness/README.md
 - `raport.json`  cited in: aere-quantum/exposure-report/README.md
 - `raport.md`  cited in: aere-quantum/exposure-report/README.md
+- `service.json`  cited in: aere-quantum/pq-secrets/README.md
 - `src/azure-cli/azure/cli/command_modules/vm/custom.py`  cited in: aere-quantum/verify-layer/fixturi-cloud/README.md
 - `verify.mjs`  cited in: aere-quantum/exposure-report/README.md
 - `wallet.json`  cited in: aere-quantum/agents/x402/README.md

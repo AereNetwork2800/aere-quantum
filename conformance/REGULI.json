@@ -1057,6 +1057,13 @@
      "level": "integrity",
      "sites": 1,
      "says": "every field a check reads can be read (a time is an RFC 3339 UTC time, a hash input is JSON)"
+    },
+    {
+     "id": "identity.request",
+     "source": "request",
+     "level": "integrity",
+     "sites": 1,
+     "says": "the presentation commits to the request the verifier received: when the verifier gives the digest of its request, the signed binding carries exactly that digest (a binding without one is refused)"
     }
    ],
    "marked": "by a marker on every check"

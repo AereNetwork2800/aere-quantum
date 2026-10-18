@@ -105,6 +105,33 @@ test('plicul verifica la verificatorul AIP-23 de referinta; unul cu rezultatul r
   } finally { fs.rmSync(T, { recursive: true, force: true }); }
 });
 
+// ---------------------------------------------------------------- 2026-10-18 (B8): cererea si verificarea o data pentru mai multe politici
+const CER = '0x' + crypto.createHash('sha256').update('cererea').digest('hex');
+const prezC = () => I.present({ credential, disclosures, reveal: ['age_over_18', 'jurisdiction', 'kyc_level'], presenter: hol, audience: AUD, nonce: NONCE, now: NOW, request: CER });
+test('cererea: checkCompliance da cererea verificatorului de identitate: aceeasi cerere conform; alta cerere neconform (presentation)', () => {
+  const p = prezC();
+  const a = judeca(p, POL, { request: CER }), b = judeca(p, POL, { request: '0x' + '0'.repeat(64) });
+  cere(a.compliant && !b.compliant && b.rules.includes('presentation') && /commits to the request/.test(b.reasons.join(' ')), JSON.stringify([a.reasons, b.reasons]));
+});
+test('cache: aceeasi prezentare dupa patru politici (doua perechi de emitenti si varsta) da EXACT aceleasi rezultate cu cache si fara, cu trei verificari in loc de patru (doua politici au aceeasi pereche)', () => {
+  const p = prezC(); const liste = [LISTA]; const o = { audience: AUD, nonce: NONCE, now: NOW, statusLists: liste, request: CER };
+  const pol = [POL, { ...POL, id: 'p2', require: [{ claim: 'kyc_level', atLeast: 3 }] }, { ...POL, id: 'p3', maxAgeS: 60 }, { ...POL, id: 'p4', trustedIssuers: [alt.id] }];
+  // numaratoarea verificarilor: fiecare verifyPresentation citeste o data semnatura prezentarii
+  let citiri = 0; const numarat = new Proxy(p, { get: (t, k) => { if (k === 'signature') citiri++; return t[k]; } });
+  const fara = pol.map((x) => checkCompliance(numarat, x, o)); const nFara = citiri; citiri = 0;
+  const cache = new Map(); const cu = pol.map((x) => checkCompliance(numarat, x, { ...o, cache })); const nCu = citiri;
+  cere(JSON.stringify(fara) === JSON.stringify(cu), 'rezultatele difera cu cache');
+  cere(nFara === 4 && nCu === 3, `verificari: fara cache ${nFara}, cu cache ${nCu} (asteptat 4 si 3: POL si p2 au aceeasi pereche)`);
+  cere(fara[0].compliant && !fara[1].compliant && fara[2].compliant && !fara[3].compliant, JSON.stringify(fara.map((x) => x.compliant)));
+});
+test('CONTROL: un cache folosit pentru alta prezentare sau alt context arunca (o greseala a apelantului, nu un verdict de imprumut)', () => {
+  const cache = new Map(); const o = { audience: AUD, nonce: NONCE, now: NOW, statusLists: [LISTA] };
+  checkCompliance(prezC(), POL, { ...o, cache });
+  cere(/a cache serves one presentation/.test(arunca(() => checkCompliance(prezC(), POL, { ...o, cache })) || ''), 'alta prezentare a primit verdictul din cache');
+  const p = prezC(); const c2 = new Map(); checkCompliance(p, POL, { ...o, cache: c2 });
+  cere(/a cache serves one presentation/.test(arunca(() => checkCompliance(p, POL, { ...o, cache: c2, nonce: 'alt' })) || ''), 'alt nonce a primit verdictul din cache');
+  cere(/a cache serves one presentation/.test(arunca(() => checkCompliance(p, POL, { ...o, cache: c2, request: CER })) || ''), 'alta cerere a primit verdictul din cache');
+});
 test('linia de comanda: comply -> COMPLIANT (0) si inregistrarea scrisa fara date personale; o prezentare care nu arata destul -> NOT COMPLIANT (1)', () => {
   const T = fs.mkdtempSync(path.join(os.tmpdir(), 'aere-conf-cli-')); const CLI = path.join(AICI, 'identity-cli.mjs');
   const run = (...a) => { const r = spawnSync(process.execPath, [CLI, ...a], { cwd: T, encoding: 'utf8' }); return { cod: r.status, out: (r.stdout || '') + (r.stderr || '') }; };

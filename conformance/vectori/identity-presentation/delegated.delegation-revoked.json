@@ -41,6 +41,7 @@
   "identity.nonce",
   "identity.presentation-signature",
   "identity.presenter",
+  "identity.request",
   "identity.sd-distinct",
   "identity.status-list",
   "identity.unreadable"

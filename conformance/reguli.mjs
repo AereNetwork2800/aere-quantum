@@ -196,7 +196,9 @@ export const VERIFICATOARE = {
     'delegation-claims': ['identity.delegation-claims', I, 'the scope of every link covers the claims disclosed'],
     'delegation-audience': ['identity.delegation-audience', I, 'the scope of every link covers the audience'],
     'delegation-revoked': ['identity.delegation-revoked', I, 'no revocation handed to the verifier, signed by the giver of a link or by the holder, has taken effect'],
-    unreadable: ['identity.unreadable', I, 'every field a check reads can be read (a time is an RFC 3339 UTC time, a hash input is JSON)'] } },
+    unreadable: ['identity.unreadable', I, 'every field a check reads can be read (a time is an RFC 3339 UTC time, a hash input is JSON)'],
+    // 2026-10-18 (B8): the presentation commits to the request (OpenID4VP transaction_data, SD-JWT transaction_data_hashes)
+    request: ['identity.request', I, 'the presentation commits to the request the verifier received: when the verifier gives the digest of its request, the signed binding carries exactly that digest (a binding without one is refused)'] } },
   // a device bundle (the manufacturer's credential for a device key, a firmware release, the ownership chain, the owner's
   // authorization, the device's fresh attestation and its AIP-23 envelope), judged with what the verifier brings: its clock, its nonce
   // and audience, the manufacturers it trusts, the recall lists, the firmware policies and the status records it read, its own
@@ -348,7 +350,10 @@ export const FINALITY_SITES = [
  * revocation handed (a verifier applies the revocations it is given; VALID does not say that none exists).
  */
 export const NEJUDECATE_IDENTITY = { 'issuer-trust': ['authenticity', 'not-supplied'], audience: ['integrity', 'not-supplied'], nonce: ['integrity', 'not-supplied'], 'status-unread': ['integrity', 'claim-not-checked'],
-  'status-none': null, 'revocation-ignored': null, 'revocations-none': null };
+  'status-none': null, 'revocation-ignored': null, 'revocations-none': null,
+  // 2026-10-18: the binding commits to a request and the verifier gave none: what it was signed for is not judged (PARTIAL), like the
+  // audience and the nonce. A binding with no request, judged by a verifier that gives none, has no request row at all.
+  request: ['integrity', 'not-supplied'] };
 /**
  * What the device verifier leaves UNJUDGED, by the cause it names -> [level, cause of the suite], or null when nothing the artifact
  * claims is left unmeasured. A link that is not in the bundle, something of the verifier that was not brought (its nonce, its
@@ -372,7 +377,7 @@ export const NEJUDECATE_DEVICE = { 'manufacture-missing': ['integrity', 'not-sup
  * always supplied, so only the status and revocation causes can occur), mapped like NEJUDECATE_IDENTITY. A status list the credential
  * names and nobody read is a claim not checked (PARTIAL) only when the policy waived the status; when it requires it, the verifier refuses.
  */
-export const NEJUDECATE_COMPLIANCE = { 'status-unread': ['integrity', 'claim-not-checked'], 'status-none': null, 'revocation-ignored': null, 'revocations-none': null };
+export const NEJUDECATE_COMPLIANCE = { 'status-unread': ['integrity', 'claim-not-checked'], 'status-none': null, 'revocation-ignored': null, 'revocations-none': null, request: ['integrity', 'not-supplied'] };
 /** Verifiers published beside these that the suite does NOT enrol yet, with the pattern that counts their refusal sites. Empty since
  * 2026-10-18: the Travel Rule and the compliance verifiers, the last two of the identity component, are enrolled above. */
 export const NEINROLATE = [];

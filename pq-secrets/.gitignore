@@ -1,0 +1,4 @@
+# dosarul implicit de date (service.json, secretele sigilate, jurnalul sidecar-ului, KMS-ul in proces) si dosarul de incredere al
+# instalarii (listele de stare si revocarile aduse de operator); nu intra niciodata in depozit
+data/
+trust/

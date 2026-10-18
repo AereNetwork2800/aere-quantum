@@ -25,7 +25,11 @@ const PLANTARI = [
   ['regulile nu mai sunt in forma normala', '}).sort((a, b) => (canonical(a) < canonical(b) ? -1 : 1));', '});', 'politica: forma normala'],
   ['campuri necunoscute primite in politica', 'if (necunoscute.length) throw', 'if (false) throw', 'CONTROL: politica refuza'],
   ['id-ul detinatorului scris in inregistrare', 'subject: pseudonim,', 'subject: rez.holder,', 'inregistrarea (plic AIP-23 compliance) NU poarta date personale'],
-  ['afirmatiile intoarse si pentru o judecata neconforma', '...(keepClaims && !motive.length ? { claims } : {})', '...(keepClaims ? { claims } : {})', 'rezultatul nu poarta afirmatiile'],
+  ['afirmatiile intoarse si pentru o judecata neconforma', '...(keepClaims && !motive.length ? { claims: { ...claims } } : {})', '...(keepClaims ? { claims: { ...claims } } : {})', 'rezultatul nu poarta afirmatiile'],
+  // 2026-10-18 (B8): cererea si cache-ul verificarii
+  ['cererea nu mai ajunge la verificatorul de identitate', 'maxAgeS: policy.maxAgeS, request }, cache);', 'maxAgeS: policy.maxAgeS }, cache);', 'cererea: checkCompliance da cererea'],
+  ['cache-ul nu mai cere acelasi context (verdictul altei prezentari imprumutat)', "else if (!(ctx.p === p && ctx.audience === o.audience", "else if (false && !(ctx.p === p && ctx.audience === o.audience", 'CONTROL: un cache folosit pentru alta prezentare'],
+  ['cache-ul nu mai deosebeste emitentii si varsta politicii', 'const k = canonical([o.trustedIssuers, o.maxAgeS]);', "const k = 'una';", 'cache: aceeasi prezentare dupa patru politici'],
   ['cheia verificatorului ignorata la pseudonim', '(pseudonymKey ? crypto.createHmac(', '(false ? crypto.createHmac(', 'pseudonimul'],
 ];
 const FISIERE = ['identity.mjs', 'identity-cli.mjs', C, 'proba-conformitate.mjs'];
