@@ -347,7 +347,10 @@ if (linieBaza) {
     let detaliu = '';
     try {
       const cale = join(d, mu.fisier);
-      const text = readFileSync(cale, 'utf8');
+      // 2026-10-18: citit cu LF oricum ar fi pe disc. Intr-o clona proaspata pe Windows (core.autocrlf, fara .gitattributes) fisierele ies
+      // cu CRLF, iar o ancora care cuprinde un rand nou "aparea de 0 ori" si mutatia iesea STRICAT numai la strain (34/35 masurat pe clona
+      // publica a lui aere-quantum, 35/35 acasa); copia plantata se scrie cu LF, ceea ce nu schimba nimic pentru node.
+      const text = readFileSync(cale, 'utf8').replace(/\r\n/g, '\n');
       const n = text.split(mu.ancora).length - 1;
       if (!numeBaza.includes(mu.tinta) || !numeBaza.includes(mu.martor)) {
         verdict = 'STRICAT'; detaliu = 'tinta sau martorul nu exista in suita';
