@@ -1,9 +1,9 @@
 {
  "v": 1,
  "kind": "aere-conformance-vector-index",
- "count": 631,
+ "count": 634,
  "artifacts": {
-  "envelope": 67,
+  "envelope": 70,
   "payment-risk": 11,
   "payment-receipt": 10,
   "market-timeline": 26,
@@ -25,7 +25,7 @@
   "dataset-consistency": 3,
   "dataset-sample": 2
  },
- "offline": 622,
+ "offline": 625,
  "online": 9,
  "rules": {
   "agents.anchor": [
@@ -516,6 +516,7 @@
    "envelope/settlement.form",
    "envelope/provenance.form",
    "envelope/secret-access.form",
+   "envelope/agent-witness-checkpoint.form",
    "envelope/ai.form",
    "envelope/agent-decision.form",
    "envelope/data.form-null",
@@ -542,6 +543,7 @@
    "envelope/settlement.integrity",
    "envelope/provenance.integrity",
    "envelope/secret-access.integrity",
+   "envelope/agent-witness-checkpoint.integrity",
    "envelope/ai.integrity",
    "envelope/agent-decision.integrity",
    "market-timeline/s1.proof-other-result"
@@ -1324,6 +1326,27 @@
    "verdict": "INVALID",
    "requires": [],
    "sha256": "0x8c1f6f75345a65444348e01f9a95932cf62e0168b5e55fdb13934d306ad3556a"
+  },
+  {
+   "id": "envelope/agent-witness-checkpoint.valid",
+   "artifact": "envelope",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2362b0c00f7c393239807762d91d7a56d722c95acd3850e121cb5e7c12ff1fa3"
+  },
+  {
+   "id": "envelope/agent-witness-checkpoint.form",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1155afce20406b5105abdbeec4ccc1082ebf6f69c5d5399eede84efa5c82e1d9"
+  },
+  {
+   "id": "envelope/agent-witness-checkpoint.integrity",
+   "artifact": "envelope",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x81463e18a9109d6020b0dfdba2883252e5b4241a9ae02007a3bd8926bf4c8849"
   },
   {
    "id": "envelope/ai.valid",

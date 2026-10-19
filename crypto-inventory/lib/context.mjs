@@ -182,6 +182,27 @@ function rezolvaOData(ctx, nume) {
   return null;
 }
 
+// 0.4.1 (2026-10-19, D-540): un TERNAR intre doua literale, `const X = <conditie> ? 'A' : 'B'`, cu aceleasi conditii ca rezolva()
+// (exact o atribuire in fisier, pe randul declaratiei, numele nu e parametru). Intoarce ambele valori: cine il cheama alege ce conteaza
+// (pentru o versiune TLS, ramura cea mai slaba). Numai JavaScript/TypeScript; orice alta forma: null.
+export function rezolvaTernarJs(ctx, nume) {
+  if (ctx.limbaj !== 'javascript' || !identificator(nume)) return null;
+  const c = ctx.code;
+  const e = escapeRe(nume);
+  const atribuiri = ctx.potriviri(new RegExp(`(?<![\\w$.])${e}\\s*(?:[-+*/%|&^]|\\?\\?|\\|\\||&&)?(?::=|=)(?![=>])`, 'g'));
+  // garda proprie, cu alt text decat cea din rezolvaOData: controlul negativ le ancoreaza separat
+  if (atribuiri.length > 1 || !atribuiri.length) return null;
+  const k = atribuiri[0].index;
+  const ls0 = c.lastIndexOf('\n', k) + 1;
+  const le0 = c.indexOf('\n', k) < 0 ? c.length : c.indexOf('\n', k);
+  const linie = c.slice(ls0, le0);
+  const parametru = new RegExp(`(?:function\\b[^(]{0,200}\\(|\\()([^()]{0,2000}(?<![\\w$.])${e}(?![\\w$])[^()]{0,2000})\\)\\s*(?:=>|\\{)`).test(c)
+    || new RegExp(`\\bfor\\s*\\(\\s*(?:const|let|var)?\\s*${e}\\s+(?:of|in)\\b`).test(c)
+    || new RegExp(`(?<![\\w$.])${e}\\s*=>`).test(c);
+  const m = new RegExp(`\\b(?:const|let|var)\\s+${e}\\s*=\\s*[^?\\n;]{1,200}\\?\\s*(['"])([^'"\\n$\\\\]*)\\1\\s*:\\s*(['"])([^'"\\n$\\\\]*)\\3\\s*;?\\s*$`).exec(linie);
+  return !parametru && m ? { valori: [m[2], m[4]], line: ctx.poz(k).line } : null;
+}
+
 // valoarea unui argument: literal, variabila rezolvata sau necunoscuta
 export function valoareArgument(ctx, arg) {
   if (!arg) return { fel: 'lipsa' };

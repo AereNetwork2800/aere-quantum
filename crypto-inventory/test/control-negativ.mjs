@@ -17,6 +17,30 @@ const SUITA = join(AICI, 'proba.mjs');
 const B = 'negativ: fisierul binar e sarit si numarat';
 const MUTATII = [
   {
+    nume: 'versiunea TLS data printr-o variabila nu mai e citita (D-540: forma de dinainte de 0.4.1)',
+    fisier: 'lib/detect-js.mjs',
+    ancora: "if (!expr || /^(['\"])/.test(expr) || /^(?:tls\\s*\\.\\s*)?SecureVersion\\b|^string\\b/.test(expr)) continue;",
+    cu: "if (!expr || /^(['\"])/.test(expr) || /^(?:tls\\s*\\.\\s*)?SecureVersion\\b|^string\\b/.test(expr) || Boolean.length > 0) continue;",
+    tinta: 'pozitiv: js/tls.cjs',
+    martor: B,
+  },
+  {
+    nume: 'ternarul reasignat e rezolvat la prima lui forma (D-540: garda unei singure atribuiri scoasa din rezolvaTernarJs)',
+    fisier: 'lib/context.mjs',
+    ancora: "if (atribuiri.length > 1 || !atribuiri.length) return null;",
+    cu: "if (!atribuiri.length) return null;",
+    tinta: 'pozitiv: js/tls.cjs',
+    martor: B,
+  },
+  {
+    nume: 'ternarul versiunii TLS da ramura cea mai TARE, nu cea mai slaba (D-540)',
+    fisier: 'lib/detect-js.mjs',
+    ancora: "const slaba = ter.valori.slice().sort((a, b) => ORDINE.indexOf(TLSV[a]) - ORDINE.indexOf(TLSV[b]))[0];",
+    cu: "const slaba = ter.valori.slice().sort((a, b) => ORDINE.indexOf(TLSV[b]) - ORDINE.indexOf(TLSV[a]))[0];",
+    tinta: 'pozitiv: js/tls.cjs',
+    martor: B,
+  },
+  {
     nume: 'comentariile bloc Rust nu se mai imbrica (lexerul)',
     fisier: 'lib/lexer.mjs',
     ancora: "if (text[j] === '/' && text[j + 1] === '*') { ad++; j += 2; continue; }",

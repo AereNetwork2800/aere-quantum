@@ -13,7 +13,7 @@ import { detecteazaKotlin } from './detect-kotlin.mjs';
 import { detecteazaPem } from './pem.mjs';
 import { citesteManifest, NUME_MANIFEST } from './manifeste.mjs';
 
-export const VERSIUNE = '0.4.0';
+export const VERSIUNE = '0.4.1';
 export const DOSARE_EXCLUSE_IMPLICIT = ['.git', '.hg', '.svn', 'node_modules', '__pycache__', '.venv', 'venv', '.tox', '.gradle', '.idea', '.mypy_cache', '.pytest_cache', '.claude'];
 
 const LIMBAJ = {
