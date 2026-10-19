@@ -3,7 +3,7 @@
  "kind": "aere-conformance-vector",
  "id": "sdjwt-presentation/aere.valid",
  "artifact": "sdjwt-presentation",
- "title": "an SD-JWT issued with AERE keys (EdDSA): two of three disclosable claims and one list element shown, two decoy digests, a key binding JWT for this verifier",
+ "title": "an SD-JWT issued with AERE keys (EdDSA), judged with the Ed25519 half given as a plain JWK (classical interoperation: the verdict is not post-quantum): two of three disclosable claims and one list element shown, two decoy digests, a key binding JWT for this verifier",
  "source": "producers (sdjwt.mjs: issueSdJwt, presentSdJwt), three hybrid key pairs made and discarded at generation",
  "requires": [],
  "exercises": [
@@ -15,6 +15,7 @@
   "sdjwt.disclosure-name",
   "sdjwt.disclosure-twice",
   "sdjwt.form",
+  "sdjwt.hybrid-half",
   "sdjwt.issuer",
   "sdjwt.kb-audience",
   "sdjwt.kb-claims",

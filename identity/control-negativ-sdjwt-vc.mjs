@@ -24,10 +24,15 @@ const PLANTARI = [
   ['impachetarea bitilor citita de la bitul cel mai semnificativ (ordinea gresita)', '(octeti[Math.floor(idx * bits / 8)] >> ((idx * bits) % 8)) & ((1 << bits) - 1)', '(octeti[Math.floor(idx * bits / 8)] >> (8 - bits - ((idx * bits) % 8))) & ((1 << bits) - 1)', 'STARE: revocat'],
   ['sub-ul listei nu se mai compara cu uri-ul din jeton', 'if (!(corp.sub === uri /*PAZA:status-list*/)) return nu(', 'if (false) return nu(', 'STARE: lista pentru alt uri'],
   ['lista expirata primita', 'if (!(corp.exp === undefined || (Number.isFinite(corp.exp) && acum < corp.exp) /*PAZA:status-list*/)) return nu(', 'if (false) return nu(', 'STARE: lista pentru alt uri'],
-  ['typ-ul statuslist+jwt al listei nu se mai cere', "verifyJws(jwt, publicJwk(key, alg), { typ: TYP_STATUS_LIST })", "verifyJws(jwt, publicJwk(key, alg), { typ: null })", 'STARE: lista pentru alt uri'],
+  ['typ-ul statuslist+jwt al listei nu se mai cere', "headerAlg: headerAlgOf(jwt) }), { typ: TYP_STATUS_LIST })", "headerAlg: headerAlgOf(jwt) }), { typ: null })", 'STARE: lista pentru alt uri'],
   ['iat-ul listei nu se mai cere', "if (!(Number.isFinite(corp.iat) /*PAZA:status-list*/)) return nu('iat is required", "if (false) return nu('iat is required", 'STARE: lista pentru alt uri'],
   ['indexul dincolo de lista citit ca 0', 'if (!(v !== null /*PAZA:status-index*/)) return refuz(', 'if (false) return refuz(', 'STARE: lista pentru alt uri'],
   // fixturile straine: cu impachetarea gresita, listele @owf/token-status-list pe 1 bit cu indexul 5 = 1 ar fi citite altfel
+  // 2026-10-19 (AIP-25 C1, D-535): lista de stare a unui emitent AERE pe jumatatea ML-DSA-65; paznicii noi si forma de dinainte
+  ['AIP-25 C1: lista de stare emisa implicit cu jumatatea Ed25519 (forma de dinainte)', 'const algL = alg ?? defaultAlg(issuer);', "const algL = alg ?? 'EdDSA'; classicalHalf = true;", 'AIP-25 C1: lista de stare'],
+  ['AIP-25 C1: lista de stare judecata implicit pe jumatatea Ed25519 (forma de dinainte)', 'judgedJwk(key, alg, { classicalHalf, headerAlg: headerAlgOf(jwt) })', "judgedJwk(key, alg ?? 'EdDSA', { classicalHalf: true, headerAlg: headerAlgOf(jwt) })", 'AIP-25 C1: lista de stare'],
+  ['AIP-25 C1: verdictul VC post-cuantic si cu o lista semnata Ed25519', "pqLista = l.alg === 'ML-DSA-65';", 'pqLista = true;', 'AIP-25 C1: lista de stare'],
+  ['AIP-25 C1: classicalHalf netransmis listei de stare', 'classicalHalf: o.classicalHalf, uri: ref.uri', 'classicalHalf: false, uri: ref.uri', 'AIP-25 C1: lista de stare'],
   ['fixturile straine: lista LOR revocata citita cu ordinea gresita a bitilor', 'const statusAt = (idx) => (Number.isInteger(idx) && idx >= 0 && idx < entries ?', 'const statusAt = (idx) => (false && Number.isInteger(idx) && idx >= 0 && idx < entries ?', 'INTEROP'],
 ];
 function copie() {

@@ -34,6 +34,9 @@ const PLANTARI = [
   ['verificatorul nu mai cere sesiunea registrului in intrare', 'agent-ledger.mjs', ' && b.session === ledger.session /*PAZA:corp*/)) return', ' /*PAZA:corp*/)) return', P.reg],
   ['sesiunea registrului nu mai trebuie sa fie cea derivata', 'agent-ledger.mjs', 'if (!(ledger.session === sessionId(ledger.agentId, policyHash) /*PAZA:sesiune*/)) return', 'if (false) return', P.reg],
   ['dovada de echivocare fara semnaturile agentului', 'agent-ledger.mjs', "if (!intrareSemnata(e, pub)) return { ok: false, error: 'an entry is not signed by the agent' };", '', P.reg],
+  // 2026-10-19 (AIP-25 C2, D-536): dovada de echivocare cere cheia unei identitati de agent, ML-DSA-65, ca verifyLedger
+  ['AIP-25 C2: verifyEquivocation primeste o cheie care nu e ML-DSA-65', 'agent-ledger.mjs', "if (!cheieDeAgent(pub)) return { ok: false, rule: 'cheie',", "if (false) return { ok: false, rule: 'cheie',", P.reg],
+  ['AIP-25 C2: findEquivocation face o dovada din cheia oricui', 'agent-ledger.mjs', 'if (!cheieDeAgent(pub)) return null;', 'if (false) return null;', P.reg],
   ['un registru atins se poate relua', 'agent-ledger.mjs', 'if (!v.ok) throw new Error(`agent-ledger: the ledger to resume does not verify', 'if (false) throw new Error(`agent-ledger: the ledger to resume does not verify', P.reg],
   ['reluarea uita nonce-urile folosite', 'agent-ledger.mjs', 'for (const e of entries) for (const n of nonceuri(e.body.approvals)) folosite.add(n);', '', P.apr],
   ['reluarea uita revocarea', 'agent-ledger.mjs', 'JSON.parse(JSON.stringify(ledger.entries)), v.revocations.revokedAt);', 'JSON.parse(JSON.stringify(ledger.entries)), null);', P.apr],

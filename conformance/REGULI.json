@@ -1446,6 +1446,13 @@
      "says": "the key given is a public EC, OKP or AKP JWK that can be read, and of the algorithm the JWS declares (no algorithm confusion)"
     },
     {
+     "id": "sdjwt.hybrid-half",
+     "source": "hybrid-half",
+     "level": "authenticity",
+     "sites": 2,
+     "says": "with the keys of an AERE hybrid identity (Ed25519 and ML-DSA-65), the ML-DSA-65 half is judged by default; the Ed25519 half alone is judged only when the verifier asks for it (classicalHalf), and the verdict then says it is not post-quantum"
+    },
+    {
      "id": "sdjwt.signature",
      "source": "signature",
      "level": "authenticity",

@@ -260,6 +260,8 @@ export const VERIFICATOARE = {
     typ: ['sdjwt.typ', I, 'the issuer-signed JWT carries the explicit type the verifier expects (any ...+sd-jwt by default; RFC 9901 Section 9.11) and the key binding JWT kb+jwt'],
     crit: ['sdjwt.crit', I, 'no critical header parameter (crit) is present: none is understood'],
     key: ['sdjwt.key', AU, 'the key given is a public EC, OKP or AKP JWK that can be read, and of the algorithm the JWS declares (no algorithm confusion)'],
+    // 2026-10-19 (AIP-25 C1, D-535; the rule cryptopolicy.hybrid-no-single-half of AIP-25 section 5)
+    'hybrid-half': ['sdjwt.hybrid-half', AU, 'with the keys of an AERE hybrid identity (Ed25519 and ML-DSA-65), the ML-DSA-65 half is judged by default; the Ed25519 half alone is judged only when the verifier asks for it (classicalHalf), and the verdict then says it is not post-quantum'],
     signature: ['sdjwt.signature', AU, 'the JWS signature verifies with that key: the issuer-signed JWT with the issuer key the verifier chose, the key binding JWT with cnf.jwk'],
     issuer: ['sdjwt.issuer', AU, 'iss is the issuer the verifier expects, when it names one'],
     'sd-alg': ['sdjwt.sd-alg', I, '_sd_alg is sha-256 (or absent), and appears only at the top level of the payload (RFC 9901 Section 4.1.1)'],
