@@ -1,0 +1,267 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "device-reputation/sparse.before.valid",
+ "artifact": "device-reputation",
+ "title": "records in hours 0-3, 8-10 and 20-23 only, a rotation after the sixth, three anchors; windows of 3600 s from 2026-09-30T18:00:00.000Z to 2026-10-01T12:00:00.000Z",
+ "source": "fixturi/sursa-vectori.json, scenario sparse: the operation verifier gives VALID (11 record(s) counted), the formula gives the reputation",
+ "requires": [],
+ "exercises": [
+  "reputation.form",
+  "reputation.figures"
+ ],
+ "input": {
+  "facts": {
+   "v": 1,
+   "kind": "aere-device-operation-facts",
+   "verdict": "VALID",
+   "rules": [],
+   "unjudged": [],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [
+    "aere-device:9974b9b9577d6f45848dbd2311d1acdccd867297",
+    "aere-device:c44963322e23a1d1f7b6371ae151e2ca73fc2bde"
+   ],
+   "records": [
+    {
+     "seq": 0,
+     "hash": "0xe7fbe8e84af40ee13ec1cdb6513c96a4459f4d1b15236525a47173725d84fe4d",
+     "at": 1790813100000,
+     "lo": 1790812980000,
+     "hi": 1790824500000,
+     "state": "operating",
+     "counter": 100
+    },
+    {
+     "seq": 1,
+     "hash": "0xed297ab53bf646f3c644a7f301ea7176db9ebe537ca61c3f91ddfff18c732d40",
+     "at": 1790816700000,
+     "lo": 1790816580000,
+     "hi": 1790824500000,
+     "state": "operating",
+     "counter": 200
+    },
+    {
+     "seq": 2,
+     "hash": "0xbe3c1e2a1ca8f1bab92fe44c542b993e6b484549351e5eeb1e9c4b9bce254352",
+     "at": 1790820300000,
+     "lo": 1790820180000,
+     "hi": 1790824500000,
+     "state": "operating",
+     "counter": 300
+    },
+    {
+     "seq": 3,
+     "hash": "0x437335329e313858c7793842f73e2d16c7e5cfa7a45ec9fcc3b95c715ad4c3cb",
+     "at": 1790823900000,
+     "lo": 1790823780000,
+     "hi": 1790824500000,
+     "state": "idle",
+     "counter": 400
+    },
+    {
+     "seq": 4,
+     "hash": "0xcfddacd3200657e4af9783763316e70f582ed1de4a34213e86b433381d992b29",
+     "at": 1790841900000,
+     "lo": 1790841780000,
+     "hi": 1790849700000,
+     "state": "operating",
+     "counter": 500
+    },
+    {
+     "seq": 5,
+     "hash": "0x31535bd7677e4f44db3a3eb41d89fcf8e97d038913b1f76c479fced8ff631c7a",
+     "at": 1790845500000,
+     "lo": 1790845380000,
+     "hi": 1790849700000,
+     "state": "operating",
+     "counter": 600
+    },
+    {
+     "seq": 6,
+     "hash": "0xb09771eafbcc100910007e83662d0197ad54e5ff4415c15e0fac6635e831b99d",
+     "at": 1790849100000,
+     "lo": 1790848980000,
+     "hi": 1790849700000,
+     "state": "operating",
+     "counter": 700
+    },
+    {
+     "seq": 7,
+     "hash": "0x9be3d69f1773c74881128a75cb76e59e0db5e8195ea9ee2671b0c2b59a0b4798",
+     "at": 1790885100000,
+     "lo": 1790884980000,
+     "hi": 1790896500000,
+     "state": "operating",
+     "counter": 800
+    },
+    {
+     "seq": 8,
+     "hash": "0xea08701cb81ff2ea73d18feabf3ef42ac7a36bf87119a62f0200ba90cd10f76e",
+     "at": 1790888700000,
+     "lo": 1790888580000,
+     "hi": 1790896500000,
+     "state": "operating",
+     "counter": 900
+    },
+    {
+     "seq": 9,
+     "hash": "0x3b45a2615aec8ac805fbed4e364c501973c7fd11156c8e0382b4d5d10af296d6",
+     "at": 1790892300000,
+     "lo": 1790892180000,
+     "hi": 1790896500000,
+     "state": "fault",
+     "counter": 1000
+    },
+    {
+     "seq": 10,
+     "hash": "0x09c12211cbf08171336c54ecb9f1efe6c2762f6b287cd0442d72e429801fe240",
+     "at": 1790895900000,
+     "lo": 1790895780000,
+     "hi": 1790896500000,
+     "state": "idle",
+     "counter": 1100
+    }
+   ],
+   "uncounted": 0,
+   "equivocations": [],
+   "retirements": [],
+   "chains": {
+    "anchors": [
+     28001
+    ],
+    "beacons": [
+     28001
+    ]
+   }
+  },
+  "params": {
+   "from": 1790791200000,
+   "to": 1790856000000,
+   "windowS": 3600
+  },
+  "claimed": {
+   "v": 1,
+   "kind": "aere-device-reputation",
+   "formula": "aere-device-reputation/1",
+   "factsHash": "0xf6d8ffaaeea59e6fad1ecfc1e5137c025dc9fb16417a9868b56f29cbb62f182a",
+   "params": {
+    "from": 1790791200000,
+    "to": 1790856000000,
+    "windowS": 3600
+   },
+   "verdict": "VALID",
+   "rules": [],
+   "unjudged": [],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [
+    "aere-device:9974b9b9577d6f45848dbd2311d1acdccd867297",
+    "aere-device:c44963322e23a1d1f7b6371ae151e2ca73fc2bde"
+   ],
+   "chains": {
+    "anchors": [
+     28001
+    ],
+    "beacons": [
+     28001
+    ]
+   },
+   "records": {
+    "inRange": 7,
+    "byState": {
+     "operating": 6,
+     "idle": 1,
+     "fault": 0,
+     "maintenance": 0
+    },
+    "uncounted": 0
+   },
+   "availability": {
+    "windows": 18,
+    "claimed": 7,
+    "witnessed": 2,
+    "claimedPerMille": 388,
+    "witnessedPerMille": 111
+   },
+   "gaps": {
+    "count": 3,
+    "longestWindows": 6,
+    "list": [
+     [
+      0,
+      6
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      17,
+      1
+     ]
+    ]
+   },
+   "equivocations": {
+    "count": 0,
+    "list": []
+   },
+   "retirements": {
+    "count": 0,
+    "list": []
+   },
+   "age": {
+    "claimedS": 42900,
+    "witnessedS": 31500
+   },
+   "evidence": {
+    "windows": [
+     [
+      6,
+      0,
+      null
+     ],
+     [
+      7,
+      1,
+      null
+     ],
+     [
+      8,
+      2,
+      null
+     ],
+     [
+      9,
+      3,
+      3
+     ],
+     [
+      14,
+      4,
+      null
+     ],
+     [
+      15,
+      5,
+      null
+     ],
+     [
+      16,
+      6,
+      6
+     ]
+    ]
+   }
+  }
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

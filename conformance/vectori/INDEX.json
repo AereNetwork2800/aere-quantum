@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "aere-conformance-vector-index",
- "count": 634,
+ "count": 791,
  "artifacts": {
   "envelope": 70,
   "payment-risk": 11,
@@ -20,12 +20,14 @@
   "travel-rule-message": 26,
   "travel-rule-receipt": 9,
   "compliance-presentation": 12,
+  "device-operation-log": 54,
+  "device-reputation": 103,
   "dataset-record": 6,
   "dataset-answer": 11,
   "dataset-consistency": 3,
   "dataset-sample": 2
  },
- "offline": 625,
+ "offline": 782,
  "online": 9,
  "rules": {
   "agents.anchor": [
@@ -731,6 +733,73 @@
    "market-timeline/s2.window",
    "market-timeline/s1.window"
   ],
+  "operation.anchor-envelope": [
+   "device-operation-log/six-records.anchor-envelope",
+   "device-operation-log/six-records.anchor-envelope-other-source"
+  ],
+  "operation.beacon-hash": [
+   "device-operation-log/six-records.beacon-hash"
+  ],
+  "operation.beacon-time": [
+   "device-operation-log/six-records.beacon-time"
+  ],
+  "operation.equivocation": [
+   "device-operation-log/six-records.equivocation",
+   "device-operation-log/six-records.equivocation-first-key"
+  ],
+  "operation.form": [
+   "device-operation-log/six-records.form",
+   "device-operation-log/six-records.form-version",
+   "device-operation-log/six-records.form-member-more"
+  ],
+  "operation.identity": [
+   "device-operation-log/six-records.identity-untrusted-manufacturer",
+   "device-operation-log/six-records.identity-recalled",
+   "device-operation-log/six-records.identity-signature",
+   "device-operation-log/six-records.identity-second-key"
+  ],
+  "operation.key-retired": [
+   "device-operation-log/six-records.key-retired"
+  ],
+  "operation.key-window": [
+   "device-operation-log/six-records.key-window-before",
+   "device-operation-log/six-records.key-window-ended"
+  ],
+  "operation.record-counter": [
+   "device-operation-log/six-records.record-counter"
+  ],
+  "operation.record-form": [
+   "device-operation-log/six-records.record-form",
+   "device-operation-log/six-records.record-form-day"
+  ],
+  "operation.record-key": [
+   "device-operation-log/six-records.record-key"
+  ],
+  "operation.record-prev": [
+   "device-operation-log/six-records.record-removed",
+   "device-operation-log/six-records.record-prev"
+  ],
+  "operation.record-seq": [
+   "device-operation-log/six-records.record-removed",
+   "device-operation-log/six-records.record-seq"
+  ],
+  "operation.record-signature": [
+   "device-operation-log/six-records.record-signature",
+   "device-operation-log/six-records.record-signature-member-more"
+  ],
+  "operation.record-time": [
+   "device-operation-log/six-records.record-time-ahead",
+   "device-operation-log/clock-30s-behind.record-time-no-tolerance",
+   "device-operation-log/six-records.record-time-back"
+  ],
+  "operation.rotation": [
+   "device-operation-log/six-records.rotation-model",
+   "device-operation-log/six-records.rotation-serial",
+   "device-operation-log/six-records.rotation-other-key"
+  ],
+  "operation.witness-time": [
+   "device-operation-log/six-records.witness-time"
+  ],
   "receipt.amount": [
    "payment-receipt/company-p1.amount"
   ],
@@ -748,6 +817,57 @@
    "payment-receipt/company-p1.risk",
    "payment-receipt/company-p1.risk-other-payment",
    "payment-receipt/company-p1.risk-other-rate"
+  ],
+  "reputation.figures": [
+   "device-reputation/honest.h1.claimed-windows",
+   "device-reputation/honest.h1.witnessed-permille",
+   "device-reputation/honest.h1.gap-count",
+   "device-reputation/honest.h1.fault-count",
+   "device-reputation/honest.h1.age",
+   "device-reputation/honest.h1.witnessed-age",
+   "device-reputation/honest.h1.facts-hash",
+   "device-reputation/honest.h1.evidence",
+   "device-reputation/honest.h1.verdict",
+   "device-reputation/honest.h1.formula",
+   "device-reputation/honest.h1.no-evidence",
+   "device-reputation/honest.h1.score",
+   "device-reputation/equivocation.h1.no-equivocation",
+   "device-reputation/equivocation.h1.equivocation-list",
+   "device-reputation/retired.h1.no-retirement",
+   "device-reputation/retired.h1.uncounted",
+   "device-reputation/sparse.h1.gap-length",
+   "device-reputation/sparse.h1.longest-gap",
+   "device-reputation/unwitnessed.h1.witnessed"
+  ],
+  "reputation.form": [
+   "device-reputation/honest.h1.facts-kind",
+   "device-reputation/honest.h1.facts-version",
+   "device-reputation/honest.h1.facts-version-bool",
+   "device-reputation/honest.h1.facts-verdict",
+   "device-reputation/honest.h1.rules-unsorted",
+   "device-reputation/honest.h1.unjudged-name",
+   "device-reputation/honest.h1.manufacturer",
+   "device-reputation/honest.h1.key",
+   "device-reputation/honest.h1.record-hash",
+   "device-reputation/honest.h1.record-order",
+   "device-reputation/honest.h1.record-seq",
+   "device-reputation/honest.h1.record-state",
+   "device-reputation/honest.h1.record-lo",
+   "device-reputation/honest.h1.record-counter-bool",
+   "device-reputation/honest.h1.record-at-text",
+   "device-reputation/honest.h1.record-at-bound",
+   "device-reputation/honest.h1.record-missing-member",
+   "device-reputation/honest.h1.record-member-more",
+   "device-reputation/honest.h1.uncounted",
+   "device-reputation/honest.h1.chains",
+   "device-reputation/equivocation.h1.equivocation-same",
+   "device-reputation/retired.h1.retirement-at",
+   "device-reputation/honest.h1.params-order",
+   "device-reputation/honest.h1.params-window-zero",
+   "device-reputation/honest.h1.params-window-fraction",
+   "device-reputation/honest.h1.params-windows",
+   "device-reputation/honest.h1.params-member-more",
+   "device-reputation/honest.h1.input-member-more"
   ],
   "risk.asset": [
    "payment-risk/company-p1.asset"
@@ -5313,6 +5433,1105 @@
    "verdict": "INVALID",
    "requires": [],
    "sha256": "0x542b15f4e1b7d25d31e32f21237312bb44f81b1f804b41b1382828fe474dc2b2"
+  },
+  {
+   "id": "device-operation-log/six-records.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xc5a591597b66be2c19c8fcc5d2c7dd0fff3419d2bf6e46b149fa0d487631d84e"
+  },
+  {
+   "id": "device-operation-log/beacon-unread.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x83e8e70ab496d76c1888cab67c1858a9d940bf46cc25105e5d58e0a2048d58ef"
+  },
+  {
+   "id": "device-operation-log/clock-30s-behind.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x38beb2c0507069b98aacc268e2786b82cbb06e8992c2f9257e084a4374b84f4d"
+  },
+  {
+   "id": "device-operation-log/witness-30s-early.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xad4dafcc5fabe0509bb6270d01492df43054f40e0a4ed7252898e96a8f34764a"
+  },
+  {
+   "id": "device-operation-log/suspended.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x44525c688ee3836789ad1111c685adb0eea5de43424fd90168e6f97a2dcdf398"
+  },
+  {
+   "id": "device-operation-log/retirement-not-yet-in-effect.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x4ce0406e0a036a7079ae16dc215e013d0f8968c8ced9149b2f52d88cdbe84afe"
+  },
+  {
+   "id": "device-operation-log/retirement-of-another-device.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x23e3e10096a95c08b91bd53e98474e31b169f79858ac080090ca7a8b2a6aee00"
+  },
+  {
+   "id": "device-operation-log/retired-by-an-untrusted-manufacturer.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xbb65d224887659669baa19a415ee82b71fefe5ba54f217c1d2e80980e97ba64d"
+  },
+  {
+   "id": "device-operation-log/old-key-after-rotation.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xa512a0fa689f56f045d63d07371050cfa3468993b85975048bbd52ca6273a460"
+  },
+  {
+   "id": "device-operation-log/stranger-record.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xb8f4e9dc90a81b7adc3c449b787e2a2ae46d5b8822cc9819e07af1ec9e766ff1"
+  },
+  {
+   "id": "device-operation-log/two-trusted-manufacturers.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x561e2a5c77c187f23d1e345192cafe57dda6f9ea859cc0160684f6e28c90244c"
+  },
+  {
+   "id": "device-operation-log/credential-last-instant.valid",
+   "artifact": "device-operation-log",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x483d60ad3bc7b7aeda3ff7973d4b00f62ad721a90e5522d36535509f6ba5514b"
+  },
+  {
+   "id": "device-operation-log/status-not-read.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x8710a8c37ad172a78aed95ee49d9139d4db3dece79e474df0b2b2d04798db421"
+  },
+  {
+   "id": "device-operation-log/no-trusted-manufacturers.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xe067f86a0da496d1bd7d4c083a4dd2dcbc4f7ddf9aff8eb80acedd764a8a1a1c"
+  },
+  {
+   "id": "device-operation-log/recall-list-not-read.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x0ed50bb2d592fb3fcc6619a271a45ba902a16a4130aa21580b36716b3e7e23c8"
+  },
+  {
+   "id": "device-operation-log/anchors-not-read.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xf4ef999d386db16495eb31d1811a0816b06f2389a51a0cb7d1f2e5f15e1dd233"
+  },
+  {
+   "id": "device-operation-log/reading-not-whole-seconds.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xc4ac95b0ac12bdf412917ff3445bb53d1365ebc22229b5d3826faff786eddd74"
+  },
+  {
+   "id": "device-operation-log/retired-after-rotation.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x73e5a056d2c802c824a0b544fe62df40564dddee10f72adda6483150ea3d06ce"
+  },
+  {
+   "id": "device-operation-log/retired-key-used.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0xcf0c46f7c7c73d38648a6f1e9cbbed2adeca998ab210fdd563959bdae0a9d29d"
+  },
+  {
+   "id": "device-operation-log/records-beyond.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x099c3ca677ecc9683fb36e78b8088e0194e08090e2c122cec12d30a64d522987"
+  },
+  {
+   "id": "device-operation-log/retired-by-another-trusted-manufacturer.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x131bfa807a3550a2d6ba7c95e441b3e9b64eb484c7fb86710b1160f3b04f0b3d"
+  },
+  {
+   "id": "device-operation-log/empty.partial",
+   "artifact": "device-operation-log",
+   "verdict": "PARTIAL",
+   "requires": [],
+   "sha256": "0x4362203f8a5f9fe5c080345768d01d56336ec8ce6b3c7af990332bae6e9acab8"
+  },
+  {
+   "id": "device-operation-log/six-records.form",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc66617064d5aa264e8dd093af09953620e66f99973eaa7d53f33df52792c0dce"
+  },
+  {
+   "id": "device-operation-log/six-records.form-version",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd1a4f3d3c68665a80d93a0b0877494b9c63974d9c88986a59a147526acca664d"
+  },
+  {
+   "id": "device-operation-log/six-records.form-member-more",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe330e6e4aceb4cc618ed13fb7240e751901712d9a6429f05f3e580f932669ba8"
+  },
+  {
+   "id": "device-operation-log/six-records.identity-untrusted-manufacturer",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x221aeb4afeee33a6a7d2952b615ed8b541f9c7cb129ec31e089f6488a7da7d48"
+  },
+  {
+   "id": "device-operation-log/six-records.identity-recalled",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0736617c73b85f5a67862137d4cd8e8b3d9bdbceadc088f23a10de82e684934b"
+  },
+  {
+   "id": "device-operation-log/six-records.identity-signature",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0a2c81f36796b2cbb07c31539022462ecc7522c6d139cb52eb910928a84422be"
+  },
+  {
+   "id": "device-operation-log/six-records.identity-second-key",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd9af473ca422d8a60cd0135c4813018bc0631aa683b88fc34452025960d010bd"
+  },
+  {
+   "id": "device-operation-log/six-records.record-form",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6741d011bb605a462e066c51870ae95b74d1457d246ef93bd4e19a8d5ca9b5b4"
+  },
+  {
+   "id": "device-operation-log/six-records.record-form-day",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3d8493ee0692daacb8f914e48695609bad82598e12b4fbe5d09518e4ff386060"
+  },
+  {
+   "id": "device-operation-log/six-records.record-signature",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x48059ec4376dc7f9e2c99adc00dd6ded024592711fac5479a42a4a9551617e05"
+  },
+  {
+   "id": "device-operation-log/six-records.record-signature-member-more",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xda6ec6496348e992172fbf0294d5ce57f14423523ca75271e731867f72ee8396"
+  },
+  {
+   "id": "device-operation-log/six-records.record-removed",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdd3c67097f077ab89c9fa9763dd96a73a8a27e0defd8de7421f5e427c06618a8"
+  },
+  {
+   "id": "device-operation-log/six-records.record-time-ahead",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xcfc6e41ac4bb3e9ca47248bebdd2385be74061b3750d4fbab5631424d475fdaf"
+  },
+  {
+   "id": "device-operation-log/clock-30s-behind.record-time-no-tolerance",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x70596d8758f94e6f393c7583571769feb7684f32f46ae75be21e476ecb04262b"
+  },
+  {
+   "id": "device-operation-log/six-records.key-retired",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1d4100393a34afcd18452ce22a42c438aea6bf89ec4106e999bb5c7d24d1bacc"
+  },
+  {
+   "id": "device-operation-log/six-records.anchor-envelope",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x0af94fbe01b622d81c879d6788cc7b18f8de0cde3e35be5afb07153282fe2b1d"
+  },
+  {
+   "id": "device-operation-log/six-records.witness-time",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9c5d835042eb4a4a320a81146117028fc87d2f12549dfb421b3782142f18d397"
+  },
+  {
+   "id": "device-operation-log/six-records.beacon-hash",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xed70f7da045a5147350e40cf18ce35a793eb5be50b2319b9bd9c389e3f1c0ed0"
+  },
+  {
+   "id": "device-operation-log/six-records.beacon-time",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x61272fbd4ffd3fb6742febb76c558a4e6186b63dfc7e30369b1e54d74cc97edb"
+  },
+  {
+   "id": "device-operation-log/six-records.equivocation",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x7502586a14a6c8f83858e8431bd1b625e4002083482131414d4fe9be23c1bfd1"
+  },
+  {
+   "id": "device-operation-log/six-records.equivocation-first-key",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf41fb4c5241f610b20296a0a38f9f4870d600127a851ebfca10b267278e9645a"
+  },
+  {
+   "id": "device-operation-log/six-records.record-key",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xbd51dbbe3c563ee3b694c12ca7795b04e0fad64c7f1d75e9947c937d66cbcad2"
+  },
+  {
+   "id": "device-operation-log/six-records.record-seq",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2d2afa609ed4537d62e8079e9e12b599f77e5ed5d2edf1d9da738b3316af63b7"
+  },
+  {
+   "id": "device-operation-log/six-records.record-prev",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf50b7cb4eff6161258dd0c8b09de120ac7eda1245c3652a55ef10faefa226cee"
+  },
+  {
+   "id": "device-operation-log/six-records.record-time-back",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x87294db931a674c0d6f7626df3a812fffcb064abf94bffe56a723365e27e9de1"
+  },
+  {
+   "id": "device-operation-log/six-records.record-counter",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x63191e5590299996402cdbfc3e89001b44ec479788675f8f32be9d02adf0c989"
+  },
+  {
+   "id": "device-operation-log/six-records.key-window-before",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc99873d14bc87013f7a1e03ad2021e0204ff4a6da4bdaa659dc5d6c12376bb68"
+  },
+  {
+   "id": "device-operation-log/six-records.key-window-ended",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe9a9d82fb1463cf6c5f5e6737577b68e4cf274b0db310292682fca4ee027c0dc"
+  },
+  {
+   "id": "device-operation-log/six-records.rotation-model",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4e967cf68ecd376269c5bb63e590131023ab03a68e3e677871eacf5a1887501c"
+  },
+  {
+   "id": "device-operation-log/six-records.rotation-serial",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9e72ee6ffa69a438ec12ad4286f8339cd784ee51a8be4b65c823024e9f5a8456"
+  },
+  {
+   "id": "device-operation-log/six-records.rotation-other-key",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9804c6e0ab6a17b4d7667c7b25804d716e658ca928052b70bbcd9acf82b9a9b2"
+  },
+  {
+   "id": "device-operation-log/six-records.anchor-envelope-other-source",
+   "artifact": "device-operation-log",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8e9bb53e83404bcb1c0fc76369b5cc8a71dd8f558315a1269024de9bacc517b6"
+  },
+  {
+   "id": "device-reputation/honest.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xb375ae60c0b9eeca4db0e2b830dc701cf71dfb30add955abc69ce9de68fb1a14"
+  },
+  {
+   "id": "device-reputation/honest.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xa631ab69ee4ca9318892f5cb3ebca97976154d7f50f61a661201d98f41b52d91"
+  },
+  {
+   "id": "device-reputation/honest.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x9072faa3e99ea036d08a6b81d718d51006d9ecb8d674a4b2da40dd08dd850293"
+  },
+  {
+   "id": "device-reputation/honest.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x798045f91f4642e2afa664ea3f5910b376aa9b116d4be220c12e089df5855713"
+  },
+  {
+   "id": "device-reputation/honest.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x16a9b484dfb25817661241fc390edeb0cb15a2978dd8bb1a66c58ded5164a636"
+  },
+  {
+   "id": "device-reputation/honest.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x88278ffa9c6c67a16599ef16db163f5b1c04207ebc71ce0226ed76c6ef07950f"
+  },
+  {
+   "id": "device-reputation/honest.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x45ab0c2ef9ccec8a6bfe278cd9dbd8f7a6566ac72050fb6446bdbce3e3d774ff"
+  },
+  {
+   "id": "device-reputation/sparse.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xc3d0136fe40dd6d60a096026c967304052a7e2bf39ddbc919ad025604113c727"
+  },
+  {
+   "id": "device-reputation/sparse.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x83f720d65d1828adbf6eb98a1fa428e425a0db61bcc455903a3a1c2c09690d15"
+  },
+  {
+   "id": "device-reputation/sparse.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x06ebf1671f60c941537408e328428c15cc7c25db7df7e23afa58178258b5bc3b"
+  },
+  {
+   "id": "device-reputation/sparse.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x29ae058c73bb1b9ccfc37ef6fb2b60ed03372e15f26eb147ae01fc4ee5f1d629"
+  },
+  {
+   "id": "device-reputation/sparse.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x819f47915b7b5b67598836b9e209580f81a73a492715f3a6a0eec7e4bfab3f8f"
+  },
+  {
+   "id": "device-reputation/sparse.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x6a003dba09de235a4d3fee37a9b1fb957fcb3e97218f7665e89d4667407fbcb6"
+  },
+  {
+   "id": "device-reputation/sparse.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x708e7d63d1ba47ae8468d6a20eff9036f67c80510b7dd1fd163c7013f724f972"
+  },
+  {
+   "id": "device-reputation/equivocation.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2250d2be52b9472f28bbc20c360d87d1c1f25d8ae17b8a7841a0ba6e736a88e7"
+  },
+  {
+   "id": "device-reputation/equivocation.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xbd6194ba4736ffc2b486d224c1c1c5a3412947544aeb5b3dfed1ae4cf5667616"
+  },
+  {
+   "id": "device-reputation/equivocation.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x7d4929007da975928871b2f5991beb4afba3061a1bc7265a7885ed9c897361d1"
+  },
+  {
+   "id": "device-reputation/equivocation.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x05bf27612875589641b839fb76eb88bbd8688e7431c01e6b527b10b077fe4c60"
+  },
+  {
+   "id": "device-reputation/equivocation.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x869f82adf02a6883f0bef7d88a5ef4f1f846f1714ac75083eaa7377a5e86a773"
+  },
+  {
+   "id": "device-reputation/equivocation.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xcbc1b6dbba73f5efb3ec525fe0c5c0da37884b2bd4bdccad4cda8add98981a0b"
+  },
+  {
+   "id": "device-reputation/equivocation.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x1e1164933e55d58d4a5d40e612b1f47f3c09c7ea224af14cc13afb689cf0eca2"
+  },
+  {
+   "id": "device-reputation/retired.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xba95a1ad286ca81f725a22dfc8ece10bee1e37b773a2b29009c10254e939799f"
+  },
+  {
+   "id": "device-reputation/retired.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x7ab024e1c20956bd924a196572e64e2ec6bd938944d974b6a043334b3035c2dd"
+  },
+  {
+   "id": "device-reputation/retired.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x096d9a7ebb863bb5dfc45bad0f7bbe07b377ae7d39563b6dbfd107b80bc759b1"
+  },
+  {
+   "id": "device-reputation/retired.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xe64880cc2c48b55af31b30ae181e35b5a49798f5c8eaa38e6d2b77c1f5070069"
+  },
+  {
+   "id": "device-reputation/retired.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2f47c9737cbd9f7fa1eedd0829b3d2a89148865ec1ed2e52481a0e61d246b246"
+  },
+  {
+   "id": "device-reputation/retired.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x98526d295cecd9bce7e7ac06d4fe5f41be2eb242244ed4d9427ebc7efb64b94b"
+  },
+  {
+   "id": "device-reputation/retired.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x8fe05a8da99341f323e890aaa6abf37e0798abd50cf7bf9f396cd15a67294e60"
+  },
+  {
+   "id": "device-reputation/witnessed.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x4d84af24eef0eb11429976aea5370496606425c6dcabd5728b6e5e8eed9df0d6"
+  },
+  {
+   "id": "device-reputation/witnessed.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xf3d4aa570c150a75ed72994dba3bbdb05e649268f6870fa18164098bba2617ff"
+  },
+  {
+   "id": "device-reputation/witnessed.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x9a207da6671d925e9ae812b50701f05e6fcf2dbaaca6e771e531db96d2100a18"
+  },
+  {
+   "id": "device-reputation/witnessed.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x2194689cbbf862c8c6219cf81272b77d48a4f2b9f8679f80185137406a3e714f"
+  },
+  {
+   "id": "device-reputation/witnessed.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x0df15470296188253c43ff475fbc785e5b35d3eb92a2476b4ada6d7d6445a7dc"
+  },
+  {
+   "id": "device-reputation/witnessed.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x88fad1544e37e49faec191d53c5d50e73716848dac8b8b375520134af88e5d4f"
+  },
+  {
+   "id": "device-reputation/witnessed.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xac5ae53756310b77796070f5c2914e4e3409812404edabbf552f453abe750a1e"
+  },
+  {
+   "id": "device-reputation/unwitnessed.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x43ab07c486e072aa35219e0c82638ab68c3aefde2ae7ec6151a48fcf416fe81f"
+  },
+  {
+   "id": "device-reputation/unwitnessed.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xae4b9ac6084b9c33f244c6b0dc7904e92d6a005cc2bca4ef7e26d469ced8326c"
+  },
+  {
+   "id": "device-reputation/unwitnessed.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x93fe3b87642e45c35580e9cb75c80897cb07bf0bc0da9729560b22d30b025f4d"
+  },
+  {
+   "id": "device-reputation/unwitnessed.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xa690111ab3212f79285561ff703af9a6861ea00310cf91c6c707275d6f4b24fa"
+  },
+  {
+   "id": "device-reputation/unwitnessed.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xef8a59df1ed7285bbce85b5a1000999fd078524d991078bd3a9d7f519e99715c"
+  },
+  {
+   "id": "device-reputation/unwitnessed.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xb54e5c60c7d31e7c1d351b621b35158d09b9bc6e9d1f5004a980ee55af156f1c"
+  },
+  {
+   "id": "device-reputation/unwitnessed.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x156896d470f3fe5fabd909b9e3bba9d94b2ab2e7654140afa2ecb637580f4d16"
+  },
+  {
+   "id": "device-reputation/refused.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x07e9c988507a519d54baea99f72dc97d8b1ebbff0b0c5cc4538c411eb635934b"
+  },
+  {
+   "id": "device-reputation/refused.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x4c77e1df3445864fe2e1c2747d9d7554c66dd40529397081c736b36607e7ceb2"
+  },
+  {
+   "id": "device-reputation/refused.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x03ad0dab72dadbd6a8962aadc2a724eb53ad84723b64028d15f3a5a9b3a4f854"
+  },
+  {
+   "id": "device-reputation/refused.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x49576ae6051ba7d6ba13ac8444417fc4d28a3d99a6a2796212b9723a7b5c6dbe"
+  },
+  {
+   "id": "device-reputation/refused.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xedfc3ca95b54881cedb4bd279332e0d9c938eba1d0146ee71fb5b93764dae529"
+  },
+  {
+   "id": "device-reputation/refused.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x3dcbac2e57cd6fe630004cea1c9c0eeab97af44326aab82071fbd615f8452b93"
+  },
+  {
+   "id": "device-reputation/refused.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x5b56b4bf1cd4e7ab91a27f66700a6042a05264292b719e67a62a0a512fea4013"
+  },
+  {
+   "id": "device-reputation/empty.h1.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x10a6d122c1d4d905aeb3c66a683f4d0610648452a7259645b8cd81dd67681918"
+  },
+  {
+   "id": "device-reputation/empty.half.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xf21fb219952c4773e8aafff6eed5ee60fad50a344cb7cb9160b3ac347374a021"
+  },
+  {
+   "id": "device-reputation/empty.shift.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x065cf03649b920ec0545b1d1a07458126f79d7bf93169e50f547e856c5853222"
+  },
+  {
+   "id": "device-reputation/empty.before.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x26c2cd42833b1342f196bb4b8b30718a072fba57e48e7b0338dd941e624ae5e3"
+  },
+  {
+   "id": "device-reputation/empty.day.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0x6c97c49913b0c73fb83a7339f82d42326584e6a43aff26aed1cc9a47f10dd48e"
+  },
+  {
+   "id": "device-reputation/empty.quarter.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xf6d4c59836a4b778af212ecc198a12476686745ff553c5a939db15e326aee404"
+  },
+  {
+   "id": "device-reputation/empty.cut.valid",
+   "artifact": "device-reputation",
+   "verdict": "VALID",
+   "requires": [],
+   "sha256": "0xded1bf9821a9bd96b3304f0b9d99e06f12fe6b8b100a4309bce52b95bf9d8fd7"
+  },
+  {
+   "id": "device-reputation/honest.h1.claimed-windows",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf17b95f8a91a07dad37407e51d82f7f3fc56a4960a1d0a56a8a5b731e15fd284"
+  },
+  {
+   "id": "device-reputation/honest.h1.witnessed-permille",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x40569fab69604739d1e3d937b4c997f11cb2d1d8a0ccfd306316ed4e95197c10"
+  },
+  {
+   "id": "device-reputation/honest.h1.gap-count",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x5c21084a85ad8d5018a11b6a6e18daf45221470c1247b71fbd44330bb1957d11"
+  },
+  {
+   "id": "device-reputation/honest.h1.fault-count",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdcc433a9a9419cadf7dd2524c643d35712e26b375a64271cfa4ad33df60db81a"
+  },
+  {
+   "id": "device-reputation/honest.h1.age",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x024e69ec787c8e5609283473f311d014b801796394ed9941d349b3fb05dc5764"
+  },
+  {
+   "id": "device-reputation/honest.h1.witnessed-age",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x17ff333ead92eefe41f4f98f3dd071bac1fbd7cbd605546a8ee4252decaf98fe"
+  },
+  {
+   "id": "device-reputation/honest.h1.facts-hash",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xfa3ce28819ce1816ae4b7a5df1367bfe4cfb7f4e74a535dbef8014a3950e3e9b"
+  },
+  {
+   "id": "device-reputation/honest.h1.evidence",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x9c6eed1c8df22ccfb6cd26295d6c448656ddcf54ba4817b1e4e79d6b0c6cfe93"
+  },
+  {
+   "id": "device-reputation/honest.h1.verdict",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xaaad5f7b794932413f0b6b3d868d0ec2ea693b8ff28e00f36e24ff04b5d5586b"
+  },
+  {
+   "id": "device-reputation/honest.h1.formula",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x90450c3140495a37b181c5a8fd96c974e9ccc27ffa19a2b6c3e6241f4579b49e"
+  },
+  {
+   "id": "device-reputation/honest.h1.no-evidence",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa4e593b15a5e46afd0a48f562ab7ab276424f1ef7b9b999e5c429fa4d5a06b0d"
+  },
+  {
+   "id": "device-reputation/honest.h1.score",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf65bed35534abec36ae9e156b6e7493b528ccaa8d339080c38d0b95dd20df9b1"
+  },
+  {
+   "id": "device-reputation/equivocation.h1.no-equivocation",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xdb71c74d13d74e1128310b1b514002ae3c090f5c168fdbcf63a8eed0fda089f0"
+  },
+  {
+   "id": "device-reputation/equivocation.h1.equivocation-list",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x6b2c8e6cb457d5c8887ab25af991c26e86ce3ee083e95b832256dc4e0d04a794"
+  },
+  {
+   "id": "device-reputation/retired.h1.no-retirement",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x11f59712327c246a9a320c09b9d210a2dfb6813bbfee1877c2442bacc49b4318"
+  },
+  {
+   "id": "device-reputation/retired.h1.uncounted",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xf03df0cbb5dea20653fb684d0fa6e8bded59634b3dd5d34a8deb11bb1f990772"
+  },
+  {
+   "id": "device-reputation/sparse.h1.gap-length",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4686a60867d716bcb52f888e26c22ae9fea27ed500595ee79b79d1284b3c7efa"
+  },
+  {
+   "id": "device-reputation/sparse.h1.longest-gap",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xc9dac741bb4aab831356246cb8c078e81d24e21b316e7c5553564bd0be79bc0c"
+  },
+  {
+   "id": "device-reputation/unwitnessed.h1.witnessed",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x90fc535fd3c1ba88b2172b4927c449d6a22cc37b584addcdaa3271182ae1655f"
+  },
+  {
+   "id": "device-reputation/honest.h1.facts-kind",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x06acfd0eab4629778d63a12f3c835b0ba32c2c2286094c3f15a1472005a7ec17"
+  },
+  {
+   "id": "device-reputation/honest.h1.facts-version",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x488cdfeeb6dc2b77b9142d45c906f63573cdc5eacd7770dd20b933d4b7f8f62d"
+  },
+  {
+   "id": "device-reputation/honest.h1.facts-version-bool",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe9e05a26081f27c6c973596c84e6e87323f1db21fd7cdf7a2613ef047b925cb8"
+  },
+  {
+   "id": "device-reputation/honest.h1.facts-verdict",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xbd646a6f5c8e9d4b258f14025f6484204a6cecc084c5186a65336f871fa3440f"
+  },
+  {
+   "id": "device-reputation/honest.h1.rules-unsorted",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xa6a5e2019b75b1f6c9654de3c64d719628955639956c5e179be4ee7d8a7636f8"
+  },
+  {
+   "id": "device-reputation/honest.h1.unjudged-name",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x98c6a1cf1d39861841878fdcc505af201c50ff7a2c356b706a13d76dcc0de13f"
+  },
+  {
+   "id": "device-reputation/honest.h1.manufacturer",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x077bf955ba14c906885a30c141097b98965a541cbff9c809c9610387a1b5fcba"
+  },
+  {
+   "id": "device-reputation/honest.h1.key",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x4866e947a0213cb7d170e9963e49fde3e2b92a8f17f62736c5144dad5a3bb7b9"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-hash",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x186ca9ce760c84618fc35f274da5d838731003a176aa334d45c1c7d1f4199fb9"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-order",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x66ab0f698f3a477aec3796809de54b0dad38cf48910db10026cfbf0dd3a1d31e"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-seq",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x508873394e7eff1319c103b5ff4f3d80b62e57342f8ddc8d5d2c4388c8fe42f3"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-state",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x8bfb6a78c813628605f735947ae14be76f7d735295d3887dfbd1661c9521687a"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-lo",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x93b53b3f8292cd1e180a23c1b5fda6a6f62f052ff933654a4f09e2989bfed7d5"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-counter-bool",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xae2421a59f63542d7847fd0889d436d599eeb76d10cf4e05c99dc7a749dd1bba"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-at-text",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x3b0e52898add56782cd9f7147f56ebc2d45bad1d607c82bcd2eefdac9b22ea1a"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-at-bound",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xcfa80615ba031b0057aad5e3627758d39dba7525b3c32d3819d09a7b93725c39"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-missing-member",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x341a76a25e2fdca7f233cb96bb799147e20cb7c114b9d22d59b0ce219ee436df"
+  },
+  {
+   "id": "device-reputation/honest.h1.record-member-more",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x19fe3edad833af90faeae51011a533229a91062578beb9fe31b5467bc1c81ca7"
+  },
+  {
+   "id": "device-reputation/honest.h1.uncounted",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xe925943d744dd597813acf7ad19d8667df587ee0d6df433cfc80793fd217bba6"
+  },
+  {
+   "id": "device-reputation/honest.h1.chains",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x1499f22378e25ddcabb6875ff8c59b17455c5cfe3bff6a552543792b6f97ed72"
+  },
+  {
+   "id": "device-reputation/equivocation.h1.equivocation-same",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x2da355d84f247b0bfb19a73c0984183e7626985a79210aacb60ca5ba50101b7f"
+  },
+  {
+   "id": "device-reputation/retired.h1.retirement-at",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x94995285ece5bbc4cfcf22d5f1dd0a7af361dca4a15ad3dc55c77337599b3978"
+  },
+  {
+   "id": "device-reputation/honest.h1.params-order",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x53e210cc41eba2ed831087e37ddb98a9fe02423f064d0e297c161868234c4176"
+  },
+  {
+   "id": "device-reputation/honest.h1.params-window-zero",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x88554e585a2f556f609418edc6d4838fcf33c6731d64aad2e1ac5596018f6507"
+  },
+  {
+   "id": "device-reputation/honest.h1.params-window-fraction",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x372c9ad618c3ca02320a8f9bd589af201c5b4415bbc33ca041e1c641ad69d042"
+  },
+  {
+   "id": "device-reputation/honest.h1.params-windows",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0x591cc42a2355fe41e3e78d39f6bd082a69c9684b345762f5514b4bbb8e645fdd"
+  },
+  {
+   "id": "device-reputation/honest.h1.params-member-more",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xaa95073929bb28aae5ffb9493bb6d2be59dadca4600026347559ecc9c7ba366d"
+  },
+  {
+   "id": "device-reputation/honest.h1.input-member-more",
+   "artifact": "device-reputation",
+   "verdict": "INVALID",
+   "requires": [],
+   "sha256": "0xd2e31466d21a0f977883b73d1d64ff3678a12bc711cad9a9a1ff72417c212470"
   },
   {
    "id": "dataset-record/r5.valid",

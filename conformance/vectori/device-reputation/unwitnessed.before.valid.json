@@ -1,0 +1,399 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "device-reputation/unwitnessed.before.valid",
+ "artifact": "device-reputation",
+ "title": "24 hourly records with no anchor and no block named: the time is the device's word; windows of 3600 s from 2026-09-30T18:00:00.000Z to 2026-10-01T12:00:00.000Z",
+ "source": "the device operation component, fixturi/sursa-vectori.json, scenario unwitnessed: the operation verifier gives VALID (24 record(s) counted), the formula gives the reputation",
+ "requires": [],
+ "exercises": [
+  "reputation.figures",
+  "reputation.form"
+ ],
+ "base": null,
+ "mutation": null,
+ "input": {
+  "facts": {
+   "v": 1,
+   "kind": "aere-device-operation-facts",
+   "verdict": "VALID",
+   "rules": [],
+   "unjudged": [
+    "time-unwitnessed"
+   ],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [
+    "aere-device:9974b9b9577d6f45848dbd2311d1acdccd867297",
+    "aere-device:c44963322e23a1d1f7b6371ae151e2ca73fc2bde"
+   ],
+   "records": [
+    {
+     "seq": 0,
+     "hash": "0xabb2191baff75349a7d9316bcd87703dd5147459e6c9b34c041ed57957655a2a",
+     "at": 1790813100000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 100
+    },
+    {
+     "seq": 1,
+     "hash": "0x8a5b5f7364846550d3a9a9b32a3766ab270db9cafcbbc1b11089ae275ec090ef",
+     "at": 1790816700000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 200
+    },
+    {
+     "seq": 2,
+     "hash": "0xdf358c978be99899f6a1880cda38d9ddea5b14d37da7c1b7afdfd69679880c13",
+     "at": 1790820300000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 300
+    },
+    {
+     "seq": 3,
+     "hash": "0xdec11f3bb58724d9b32f46ce37d14cba15e39d2ef97dd50f4eeb41914d8468a3",
+     "at": 1790823900000,
+     "lo": null,
+     "hi": null,
+     "state": "idle",
+     "counter": 400
+    },
+    {
+     "seq": 4,
+     "hash": "0x3a3a1ce113f62519eb744918518dfbe31c8c84cc8097909dfa7de11484c0a6d9",
+     "at": 1790827500000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 500
+    },
+    {
+     "seq": 5,
+     "hash": "0x7a61509b0b376e3eb76a6c33b45cb981912ff84adb0b9dde8e5304d8518b36a9",
+     "at": 1790831100000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 600
+    },
+    {
+     "seq": 6,
+     "hash": "0x9e3c270784b3280087e880cdcbfed48887984c05290ba47879f5c833540adfc9",
+     "at": 1790834700000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 700
+    },
+    {
+     "seq": 7,
+     "hash": "0x54ef88c9de4774cc32a214f1c57473d84ad3381269e52481f3d26de0cfd4da54",
+     "at": 1790838300000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 800
+    },
+    {
+     "seq": 8,
+     "hash": "0x090a65ff531b9c6f3b94dfe40617b944763e93fc0c116d056d697e2cb3d25885",
+     "at": 1790841900000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 900
+    },
+    {
+     "seq": 9,
+     "hash": "0xf8ff7b8e278ee0c4b85cdcd731539d570b2eebb2b46012b770ebc38589f2f1bf",
+     "at": 1790845500000,
+     "lo": null,
+     "hi": null,
+     "state": "fault",
+     "counter": 1000
+    },
+    {
+     "seq": 10,
+     "hash": "0xfd248a6c9c661df7cecb63fd124dd169c0c76477617f8217297ae841430a341f",
+     "at": 1790849100000,
+     "lo": null,
+     "hi": null,
+     "state": "idle",
+     "counter": 1100
+    },
+    {
+     "seq": 11,
+     "hash": "0x073800ba0b026e3d47a30b49afd6b744100c9ec8e4acba996875595e6350e804",
+     "at": 1790852700000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 1200
+    },
+    {
+     "seq": 12,
+     "hash": "0xab224f50ee99d22787ea3960af5f870ce697a34bade757abfa0e42716503bd35",
+     "at": 1790856300000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 1300
+    },
+    {
+     "seq": 13,
+     "hash": "0xbe56d347cba18654e2699162caddb3464481ca012958eebc922bc6ad289632a1",
+     "at": 1790859900000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 1400
+    },
+    {
+     "seq": 14,
+     "hash": "0xa1b4241fcb62e76c81b7b1f0213488df6207183b090da4b8ad571856e06d1d69",
+     "at": 1790863500000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 1500
+    },
+    {
+     "seq": 15,
+     "hash": "0x6770b0f6e9bdfb164e819f6546eebe8eb2f6a4495be77af6b511f0496ec568b5",
+     "at": 1790867100000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 1600
+    },
+    {
+     "seq": 16,
+     "hash": "0x625b7c5197947ad7a551ca98361b8f9ecd704884d3d5e7ca23c9298905d852c4",
+     "at": 1790870700000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 1700
+    },
+    {
+     "seq": 17,
+     "hash": "0xd24fc8bd5e780d795dbfdf58f93fef143fa6ad9a811fea91705e3effbf07e3b5",
+     "at": 1790874300000,
+     "lo": null,
+     "hi": null,
+     "state": "idle",
+     "counter": 1800
+    },
+    {
+     "seq": 18,
+     "hash": "0x86c00f30f548cef2d808146a75842041d0b06994d4aae60df759d1de9b01e53c",
+     "at": 1790877900000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 1900
+    },
+    {
+     "seq": 19,
+     "hash": "0x84bac961f7a064da8fece2ed83c32d40ba5f239f665e15262ea84bd23027d5ad",
+     "at": 1790881500000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 2000
+    },
+    {
+     "seq": 20,
+     "hash": "0x2ad5697312577b7eb37cd700282664311a1fdeb9ebc4ed0ee41781f882af0428",
+     "at": 1790885100000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 2100
+    },
+    {
+     "seq": 21,
+     "hash": "0x7442c041aaff7362c2d21fbb8008bf570a07404170d6d983c7fc9224d5d8b2e1",
+     "at": 1790888700000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 2200
+    },
+    {
+     "seq": 22,
+     "hash": "0x554ccc9a477fe9965fb8ff2774b27a8581dc3aa500d61e13e04c8defe8cd485f",
+     "at": 1790892300000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 2300
+    },
+    {
+     "seq": 23,
+     "hash": "0x31bea074a966b3b6ec39e8c9861837321699a665528e9a1a46df0b8013bc5419",
+     "at": 1790895900000,
+     "lo": null,
+     "hi": null,
+     "state": "operating",
+     "counter": 2400
+    }
+   ],
+   "uncounted": 0,
+   "equivocations": [],
+   "retirements": [],
+   "chains": {
+    "anchors": [],
+    "beacons": []
+   }
+  },
+  "params": {
+   "from": 1790791200000,
+   "to": 1790856000000,
+   "windowS": 3600
+  },
+  "claimed": {
+   "v": 1,
+   "kind": "aere-device-reputation",
+   "formula": "aere-device-reputation/1",
+   "factsHash": "0xbc18258348c3fe2b608a91087050cca2ad54b50220281f2373e2dc64882402d4",
+   "params": {
+    "from": 1790791200000,
+    "to": 1790856000000,
+    "windowS": 3600
+   },
+   "verdict": "VALID",
+   "rules": [],
+   "unjudged": [
+    "time-unwitnessed"
+   ],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [
+    "aere-device:9974b9b9577d6f45848dbd2311d1acdccd867297",
+    "aere-device:c44963322e23a1d1f7b6371ae151e2ca73fc2bde"
+   ],
+   "chains": {
+    "anchors": [],
+    "beacons": []
+   },
+   "records": {
+    "inRange": 12,
+    "byState": {
+     "operating": 9,
+     "idle": 2,
+     "fault": 1,
+     "maintenance": 0
+    },
+    "uncounted": 0
+   },
+   "availability": {
+    "windows": 18,
+    "claimed": 12,
+    "witnessed": 0,
+    "claimedPerMille": 666,
+    "witnessedPerMille": 0
+   },
+   "gaps": {
+    "count": 1,
+    "longestWindows": 6,
+    "list": [
+     [
+      0,
+      6
+     ]
+    ]
+   },
+   "equivocations": {
+    "count": 0,
+    "list": []
+   },
+   "retirements": {
+    "count": 0,
+    "list": []
+   },
+   "age": {
+    "claimedS": 42900,
+    "witnessedS": null
+   },
+   "evidence": {
+    "windows": [
+     [
+      6,
+      0,
+      null
+     ],
+     [
+      7,
+      1,
+      null
+     ],
+     [
+      8,
+      2,
+      null
+     ],
+     [
+      9,
+      3,
+      null
+     ],
+     [
+      10,
+      4,
+      null
+     ],
+     [
+      11,
+      5,
+      null
+     ],
+     [
+      12,
+      6,
+      null
+     ],
+     [
+      13,
+      7,
+      null
+     ],
+     [
+      14,
+      8,
+      null
+     ],
+     [
+      15,
+      9,
+      null
+     ],
+     [
+      16,
+      10,
+      null
+     ],
+     [
+      17,
+      11,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "device-reputation/refused.cut.valid",
+ "artifact": "device-reputation",
+ "title": "the honest log with record 15 signed again with a counter lower than the one before; windows of 3600 s from 2026-10-01T00:00:00.000Z to 2026-10-01T12:05:00.000Z",
+ "source": "fixturi/sursa-vectori.json, scenario refused: the operation verifier gives INVALID (15 record(s) counted), the formula gives the reputation",
+ "requires": [],
+ "exercises": [
+  "reputation.form",
+  "reputation.figures"
+ ],
+ "input": {
+  "facts": {
+   "v": 1,
+   "kind": "aere-device-operation-facts",
+   "verdict": "INVALID",
+   "rules": [
+    "record-counter"
+   ],
+   "unjudged": [
+    "after-refusal",
+    "time-unwitnessed"
+   ],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [
+    "aere-device:9974b9b9577d6f45848dbd2311d1acdccd867297",
+    "aere-device:c44963322e23a1d1f7b6371ae151e2ca73fc2bde"
+   ],
+   "records": [
+    {
+     "seq": 0,
+     "hash": "0x53cb1eebb04bf3bf08e0ab7c2ff113e8a2f1cd5e8602a8554aa061f060057fb4",
+     "at": 1790813100000,
+     "lo": 1790812980000,
+     "hi": 1790831700000,
+     "state": "operating",
+     "counter": 100
+    },
+    {
+     "seq": 1,
+     "hash": "0x042fa29ca6f5e1bc9ef57f390f5c229ea8ed0c7223c9b7fb41c2ced0ca0c609b",
+     "at": 1790816700000,
+     "lo": 1790816580000,
+     "hi": 1790831700000,
+     "state": "operating",
+     "counter": 200
+    },
+    {
+     "seq": 2,
+     "hash": "0x7473acd3a914fa8d798fe7ced091c4003df46dda4a6d89f809661dd75a87cf62",
+     "at": 1790820300000,
+     "lo": 1790820180000,
+     "hi": 1790831700000,
+     "state": "operating",
+     "counter": 300
+    },
+    {
+     "seq": 3,
+     "hash": "0x7d94ee9a920f64739d9c362cfa20330687f21809648949cdec725ef630ce7504",
+     "at": 1790823900000,
+     "lo": 1790823780000,
+     "hi": 1790831700000,
+     "state": "idle",
+     "counter": 400
+    },
+    {
+     "seq": 4,
+     "hash": "0x00c36e8b3cf0e4639e8f7f463153cefcab24a7aee46159eaab13fc2920254c9e",
+     "at": 1790827500000,
+     "lo": 1790827380000,
+     "hi": 1790831700000,
+     "state": "operating",
+     "counter": 500
+    },
+    {
+     "seq": 5,
+     "hash": "0x96031ca67fd2c2980e1264cce156e11ba6ec8230ca8466f00d57f86901b09cae",
+     "at": 1790831100000,
+     "lo": 1790830980000,
+     "hi": 1790831700000,
+     "state": "operating",
+     "counter": 600
+    },
+    {
+     "seq": 6,
+     "hash": "0x2cdc1964b52c58c3ed91004a5cefb36f1628d0ff8e5ada1cb090f861bbc8266d",
+     "at": 1790834700000,
+     "lo": 1790834580000,
+     "hi": 1790853300000,
+     "state": "operating",
+     "counter": 700
+    },
+    {
+     "seq": 7,
+     "hash": "0xda93eb3fb6f8b18f8063d6840fbbf38467c906e4fdd48af6c78f22f61c6e3b7d",
+     "at": 1790838300000,
+     "lo": 1790838180000,
+     "hi": 1790853300000,
+     "state": "operating",
+     "counter": 800
+    },
+    {
+     "seq": 8,
+     "hash": "0xff5a65dbe7e38555165da395cb6be43549cd071e8c695f950ca6e000abf14f9a",
+     "at": 1790841900000,
+     "lo": 1790841780000,
+     "hi": 1790853300000,
+     "state": "operating",
+     "counter": 900
+    },
+    {
+     "seq": 9,
+     "hash": "0x3c33378ec9022d18c50a722adceeb32e8a5d52d9e481622ee9e3c477aca00c13",
+     "at": 1790845500000,
+     "lo": 1790845380000,
+     "hi": 1790853300000,
+     "state": "fault",
+     "counter": 1000
+    },
+    {
+     "seq": 10,
+     "hash": "0x411c98b49891cf8f7670c5f606db087756b479d6249ce7a2fdba6d7c86d21e85",
+     "at": 1790849100000,
+     "lo": 1790848980000,
+     "hi": 1790853300000,
+     "state": "idle",
+     "counter": 1100
+    },
+    {
+     "seq": 11,
+     "hash": "0x870c34cb31785eeac7bc78d5df3ba00756a68d424e594451515735a3fa5cc80b",
+     "at": 1790852700000,
+     "lo": 1790852580000,
+     "hi": 1790853300000,
+     "state": "operating",
+     "counter": 1200
+    },
+    {
+     "seq": 12,
+     "hash": "0xa167bb4143c27393e1c5d1fadf46210130dc2b2213b9bda63c361bd4eb3710ef",
+     "at": 1790856300000,
+     "lo": 1790856180000,
+     "hi": null,
+     "state": "operating",
+     "counter": 1300
+    },
+    {
+     "seq": 13,
+     "hash": "0x745c83969dd01098939ca4767951ddeda28456e652b7aa45fab566e78f4b4187",
+     "at": 1790859900000,
+     "lo": 1790859780000,
+     "hi": null,
+     "state": "operating",
+     "counter": 1400
+    },
+    {
+     "seq": 14,
+     "hash": "0x185355eea35ea7889d748671962376625629fa59aed3731cab21fa670d4040c6",
+     "at": 1790863500000,
+     "lo": 1790863380000,
+     "hi": null,
+     "state": "operating",
+     "counter": 1500
+    }
+   ],
+   "uncounted": 9,
+   "equivocations": [],
+   "retirements": [],
+   "chains": {
+    "anchors": [
+     28001
+    ],
+    "beacons": [
+     28001
+    ]
+   }
+  },
+  "params": {
+   "from": 1790812800000,
+   "to": 1790856300000,
+   "windowS": 3600
+  },
+  "claimed": {
+   "v": 1,
+   "kind": "aere-device-reputation",
+   "formula": "aere-device-reputation/1",
+   "factsHash": "0x1ee745f2e26cd57784e9047e860578223a5d818a4559537bb9fb43bf276c7bd8",
+   "params": {
+    "from": 1790812800000,
+    "to": 1790856300000,
+    "windowS": 3600
+   },
+   "verdict": "INVALID",
+   "rules": [
+    "record-counter"
+   ],
+   "unjudged": [
+    "after-refusal",
+    "time-unwitnessed"
+   ],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [
+    "aere-device:9974b9b9577d6f45848dbd2311d1acdccd867297",
+    "aere-device:c44963322e23a1d1f7b6371ae151e2ca73fc2bde"
+   ],
+   "chains": {
+    "anchors": [
+     28001
+    ],
+    "beacons": [
+     28001
+    ]
+   },
+   "records": {
+    "inRange": 12,
+    "byState": {
+     "operating": 9,
+     "idle": 2,
+     "fault": 1,
+     "maintenance": 0
+    },
+    "uncounted": 9
+   },
+   "availability": {
+    "windows": 13,
+    "claimed": 12,
+    "witnessed": 2,
+    "claimedPerMille": 923,
+    "witnessedPerMille": 153
+   },
+   "gaps": {
+    "count": 1,
+    "longestWindows": 1,
+    "list": [
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "equivocations": {
+    "count": 0,
+    "list": []
+   },
+   "retirements": {
+    "count": 0,
+    "list": []
+   },
+   "age": {
+    "claimedS": 43200,
+    "witnessedS": 24600
+   },
+   "evidence": {
+    "windows": [
+     [
+      0,
+      0,
+      null
+     ],
+     [
+      1,
+      1,
+      null
+     ],
+     [
+      2,
+      2,
+      null
+     ],
+     [
+      3,
+      3,
+      null
+     ],
+     [
+      4,
+      4,
+      null
+     ],
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      6,
+      6,
+      null
+     ],
+     [
+      7,
+      7,
+      null
+     ],
+     [
+      8,
+      8,
+      null
+     ],
+     [
+      9,
+      9,
+      null
+     ],
+     [
+      10,
+      10,
+      null
+     ],
+     [
+      11,
+      11,
+      11
+     ]
+    ]
+   }
+  }
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}

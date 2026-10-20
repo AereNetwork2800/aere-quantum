@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "kind": "aere-conformance-vector",
+ "id": "device-reputation/empty.half.valid",
+ "artifact": "device-reputation",
+ "title": "a log that carries no record; windows of 1800 s from 2026-10-01T00:00:00.000Z to 2026-10-02T00:00:00.000Z",
+ "source": "the device operation component, fixturi/sursa-vectori.json, scenario empty: the operation verifier gives PARTIAL (0 record(s) counted), the formula gives the reputation",
+ "requires": [],
+ "exercises": [
+  "reputation.figures",
+  "reputation.form"
+ ],
+ "base": null,
+ "mutation": null,
+ "input": {
+  "facts": {
+   "v": 1,
+   "kind": "aere-device-operation-facts",
+   "verdict": "PARTIAL",
+   "rules": [],
+   "unjudged": [
+    "records-missing"
+   ],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [],
+   "records": [],
+   "uncounted": 0,
+   "equivocations": [],
+   "retirements": [],
+   "chains": {
+    "anchors": [],
+    "beacons": []
+   }
+  },
+  "params": {
+   "from": 1790812800000,
+   "to": 1790899200000,
+   "windowS": 1800
+  },
+  "claimed": {
+   "v": 1,
+   "kind": "aere-device-reputation",
+   "formula": "aere-device-reputation/1",
+   "factsHash": "0x7d21afee8ba187a8602692a2ae21066de93a0df15840a6291b37b5127f953043",
+   "params": {
+    "from": 1790812800000,
+    "to": 1790899200000,
+    "windowS": 1800
+   },
+   "verdict": "PARTIAL",
+   "rules": [],
+   "unjudged": [
+    "records-missing"
+   ],
+   "manufacturer": "aere-id:cace6edb2a28b21af4fc14367f07dcf23e320997",
+   "keys": [],
+   "chains": {
+    "anchors": [],
+    "beacons": []
+   },
+   "records": {
+    "inRange": 0,
+    "byState": {
+     "operating": 0,
+     "idle": 0,
+     "fault": 0,
+     "maintenance": 0
+    },
+    "uncounted": 0
+   },
+   "availability": {
+    "windows": 48,
+    "claimed": 0,
+    "witnessed": 0,
+    "claimedPerMille": 0,
+    "witnessedPerMille": 0
+   },
+   "gaps": {
+    "count": 1,
+    "longestWindows": 48,
+    "list": [
+     [
+      0,
+      48
+     ]
+    ]
+   },
+   "equivocations": {
+    "count": 0,
+    "list": []
+   },
+   "retirements": {
+    "count": 0,
+    "list": []
+   },
+   "age": {
+    "claimedS": null,
+    "witnessedS": null
+   },
+   "evidence": {
+    "windows": []
+   }
+  }
+ },
+ "expected": {
+  "verdict": "VALID",
+  "failed": [],
+  "levels": {
+   "integrity": "PASSED",
+   "authenticity": "NOT_MEASURED",
+   "anchoring": "NOT_MEASURED",
+   "finality": "NOT_MEASURED"
+  }
+ }
+}
