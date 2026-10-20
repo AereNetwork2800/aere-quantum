@@ -39,8 +39,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 .mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
 .glyph{width:26px;height:26px;flex:none}
 .mark .sub{font-weight:500;color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.host{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12.5px}
-.host .mono{color:var(--ink)}
+.host{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12.5px;min-width:0;flex-wrap:wrap}
+.host .mono{color:var(--ink);overflow-wrap:anywhere;min-width:0}
 .verdict{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.03em;border:1px solid}
 .verdict.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
 .verdict.bad{color:var(--crit);border-color:color-mix(in srgb,var(--crit) 45%,transparent);background:color-mix(in srgb,var(--crit) 12%,transparent)}
@@ -121,7 +121,37 @@ button.ghost{border:1px solid var(--line2);background:transparent;color:var(--mu
 .err{color:var(--crit);font-size:12.5px;font-family:var(--mono)}
 .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px;line-height:1.7}
 .foot code{font-family:var(--mono);color:var(--mut)}
-.warnbox{margin-top:12px;border:1px solid color-mix(in srgb,var(--crit) 45%,transparent);background:color-mix(in srgb,var(--crit) 10%,transparent);color:var(--crit);border-radius:10px;padding:11px 13px;font-size:12.5px}
+.warnbox{margin-top:12px;border:1px solid color-mix(in srgb,var(--crit) 45%,transparent);background:color-mix(in srgb,var(--crit) 10%,transparent);color:var(--crit);border-radius:10px;padding:11px 13px;font-size:12.5px;overflow-wrap:anywhere}
+
+/* organization judgement (organizatie.mjs): one card per domain, each artifact with the verifier and the evidence it rests on */
+.verdict.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.notebox{margin-top:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--mut);border-radius:10px;padding:11px 13px;font-size:12.5px;overflow-wrap:anywhere}
+.hmeta{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:none;letter-spacing:0}
+.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.domains{grid-template-columns:minmax(0,1fr)}}
+.dcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;gap:8px}
+.dcard.np{background:var(--panel2);box-shadow:none;border-style:dashed}
+.dhead{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;min-width:0}
+.dtitle{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.did{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.pill{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.pill.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.pill.bad{color:var(--crit);border-color:color-mix(in srgb,var(--crit) 45%,transparent);background:color-mix(in srgb,var(--crit) 10%,transparent)}
+.pill.dim{color:var(--mut);border-color:var(--line2);background:transparent}
+.pill.sm{margin-left:0;font-size:10px;padding:1px 7px}
+.reqtag{font-size:10.5px;color:var(--dim);border:1px solid var(--line2);border-radius:5px;padding:0 6px}
+.dreason{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.arow{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.aline{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;min-width:0}
+.aid{font-family:var(--mono);font-size:12px;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.akind{font-family:var(--mono);font-size:10.5px;color:var(--mut);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+.ameta{font-size:11.5px;color:var(--mut);overflow-wrap:anywhere}
+.arules{font-family:var(--mono);font-size:11.5px;color:var(--crit);overflow-wrap:anywhere}
+.anote{font-size:11.5px;color:var(--warn);overflow-wrap:anywhere}
+.alevels{display:flex;flex-wrap:wrap;gap:3px 10px;font-family:var(--mono);font-size:10.5px}
+.alevels .p{color:var(--ok)} .alevels .f{color:var(--crit)} .alevels .n{color:var(--dim)}
+.adig{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;min-width:0}
 </style>
 </head>
 <body>
@@ -136,30 +166,37 @@ button.ghost{border:1px solid var(--line2);background:transparent;color:var(--mu
       <div>AERE Verification Console<div class="sub">quantum security control plane</div></div>
     </div>
     <div class="host">
-      <span>host</span><span class="mono" id="host">—</span>
+      <span id="hostlab">host</span><span class="mono" id="host">—</span>
       <span id="verdict" class="verdict ok"><span class="dot"></span><span id="vtext">OK</span></span>
     </div>
   </div>
 </header>
 
 <div class="wrap">
-  <p class="lead">The state of a deployment, <b>checked again independently</b> by the control plane: the audit chain is recomputed from its entries, and the integrity of every AIP-23 envelope is recomputed. The console does not trust what the sidecar says about itself.</p>
+  <p class="lead" id="lead-console">The state of a deployment, <b>checked again independently</b> by the control plane: the audit chain is recomputed from its entries, and the integrity of every AIP-23 envelope is recomputed. The console does not trust what the sidecar says about itself.</p>
 
   <div class="tiles" id="tiles"></div>
 
+  <p class="lead" id="lead-org" hidden>The evidence of an organization, <b>judged again domain by domain</b> by the published verifier of each artifact. A domain with no artifact is not presented, never green; a verifier that does not start is not measured; the summary is never stronger than the weakest required domain. Nothing is judged in this browser.</p>
+
   <div id="alert"></div>
 
-  <section>
+  <section id="orgsec" hidden>
+    <h2>Domains <span class="rule"></span> <span id="orgmeta" class="hmeta"></span></h2>
+    <div class="domains" id="domains"></div>
+  </section>
+
+  <section id="sec-chain">
     <h2>Audit chain <span class="rule"></span> <span id="chainmeta" class="mono" style="font-size:11px;color:var(--dim);text-transform:none;letter-spacing:0"></span></h2>
     <div class="chain" id="chain"></div>
   </section>
 
-  <section>
+  <section id="sec-ladder">
     <h2>Post-quantum certificate <span class="rule"></span></h2>
     <div class="ladder" id="ladder"></div>
   </section>
 
-  <section>
+  <section id="sec-mig">
     <h2>Post-quantum migration <span class="rule"></span></h2>
     <div class="mig">
       <div class="card">
@@ -178,7 +215,7 @@ button.ghost{border:1px solid var(--line2);background:transparent;color:var(--mu
 
   <section class="paste">
     <h2>Render your own output <span class="rule"></span></h2>
-    <p class="lead" style="margin-top:0">Paste the output of <code class="mono" style="color:var(--ink)">node consola.mjs --bundle b.json --json</code> or a bundle from <code class="mono" style="color:var(--ink)">node sidecar.mjs bundle</code>.</p>
+    <p class="lead" style="margin-top:0">Paste the output of <code class="mono" style="color:var(--ink)">node consola.mjs --bundle b.json --json</code>, the output of <code class="mono" style="color:var(--ink)">node organizatie.mjs --pack pack.json --json</code> (every domain of an organization), or a bundle from <code class="mono" style="color:var(--ink)">node sidecar.mjs bundle</code>.</p>
     <textarea id="in" spellcheck="false" placeholder='{ "kind":"aere-control-plane-console", ... }'></textarea>
     <div class="row">
       <button class="act" id="render">Render</button>
@@ -244,9 +281,133 @@ function copyBtn(text){
   return b;
 }
 
+// judecata organizatiei (organizatie.mjs, 2026-10-20): o VEDERE, nu a doua judecata. O iesire lipita se arata asa cum a dat-o unealta (domeniile,
+// verdictele, verificatorul si amprenta dovezii fiecarui artefact); un pachet brut lipit e UNCHECKED: browserul nu judeca nimic. Un domeniu
+// neprezentat nu e niciodata verde. Datele intra numai prin textContent.
+const PILL = { VALID: "ok", PARTIAL: "warn", NOT_MEASURED: "warn", NOT_PRESENTED: "dim", INVALID: "bad", UNCHECKED: "bad" };
+// (revizia B2, 2026-10-21) o iesire lipita poate fi editata: vederea nu judeca nimic, dar nu arata un verdict mai bun decat cel pe care il dau
+// chiar randurile iesirii (domeniul nu e mai tare decat cel mai slab artefact al lui, rezumatul nu e mai tare decat cel mai slab domeniu cerut);
+// cand iesirea se contrazice, se arata citirea mai slaba si se spune de ce. Un verdict necunoscut e mai slab decat toate.
+const RANGV = { INVALID: 0, NOT_MEASURED: 1, NOT_PRESENTED: 1, PARTIAL: 2, VALID: 3 };
+const rangV = (v) => Object.hasOwn(RANGV, String(v)) ? RANGV[v] : -1;
+const slabV = (vs) => vs.reduce((a, b) => (rangV(b) < rangV(a) ? b : a));
+const pill = (v) => Object.hasOwn(PILL, String(v)) ? PILL[v] : "bad";
+const STRIPE = { ok: "s-ok", warn: "s-warn", bad: "s-crit", dim: "s-acc" };
+const eOrg = (o) => !!o && typeof o === "object" && (o.kind === "aere-organization-judgement" || o.kind === "aere-organization-evidence-pack");
+const textVerdict = (v) => v === "NOT_PRESENTED" ? "NOT PRESENTED" : v === "NOT_MEASURED" ? "NOT MEASURED" : String(v || "?");
+function consoleMode(on){
+  for (const id of ["sec-chain","sec-ladder","sec-mig","lead-console"]) document.getElementById(id).hidden = !on;
+  for (const id of ["orgsec","lead-org"]) document.getElementById(id).hidden = on;
+  document.getElementById("hostlab").textContent = on ? "host" : "organization";
+}
+function tile(t){ const c=el("div","tile"); const k=el("div","k"); k.append(el("i","pin "+t.pin),document.createTextNode(t.k)); c.append(k,el("div","v",t.v),el("div","n",t.n),el("div","stripe "+t.s)); return c; }
+function randArtefact(r){
+  const w = el("div","arow"); w.dataset.id = String(r.id); w.dataset.verdict = String(r.verdict);
+  const l1 = el("div","aline"); l1.append(el("span","aid",String(r.id)), el("span","akind",String(r.artifact)), el("span","pill sm "+pill(r.verdict),textVerdict(r.verdict)));
+  w.append(l1);
+  const vf = r.verifier || {};
+  w.append(el("div","ameta","judged by "+(vf.module||"?")+(vf.through?" through "+vf.through:"")+(r.verifierVerdict && r.verifierVerdict!==r.verdict?" · the verifier said "+r.verifierVerdict:"")));
+  if (Array.isArray(r.failed) && r.failed.length) w.append(el("div","arules","refused by "+r.failed.join(", ")));
+  if (r.error) w.append(el("div","anote","not measured: "+r.error));
+  if (r.capped) w.append(el("div","anote",r.capped));
+  if (Array.isArray(r.levels)) {
+    const lv = el("div","alevels");
+    for (const x of r.levels) { const k = x.state==="PASSED"?"p":x.state==="FAILED"?"f":"n"; const sp = el("span",k,x.level+" "+(x.state==="NOT_MEASURED"?"not measured"+(x.cause?" ("+x.cause+")":""):String(x.state).toLowerCase())); sp.title = String(x.reason||""); lv.append(sp); }
+    w.append(lv);
+  }
+  const dc = r.details && r.details.console;
+  if (dc) w.append(el("div","ameta","console: audit chain "+(dc.auditChain&&dc.auditChain.ok?"intact":"BROKEN")+", "+(dc.auditChain?dc.auditChain.count:0)+" entries; envelopes "+(dc.envelopes?dc.envelopes.intact+"/"+dc.envelopes.total:"?")+(dc.migration&&dc.migration.total!=null?"; plan "+dc.migration.total+" action(s), "+dc.migration.critical+" critical":"")+(dc.execution?"; execution "+dc.execution.actions+" action(s)":"")));
+  const dr = r.details && r.details.report;
+  if (dr && dr.finding) w.append(el("div","ameta","the report says (re-derived from its own findings; the findings are not judged here): "+dr.finding));
+  const n = r.inputs || {}; const parti = [];
+  if ((n.selfSupplied||[]).length) parti.push("verifier inputs from the pack: "+n.selfSupplied.join(", "));
+  if ((n.dropped||[]).length) parti.push("dropped from the pack: "+n.dropped.join(", "));
+  if (parti.length) w.append(el("div","ameta",parti.join(" · ")));
+  const dg = el("div","adig"); dg.append(el("span","hlab","evidence"), el("span","hval",r.inputSha256||"—"), copyBtn(r.inputSha256||"")); w.append(dg);
+  return w;
+}
+function renderOrg(o){
+  consoleMode(false);
+  const pachet = o.kind === "aere-organization-evidence-pack";
+  const s = (!pachet && o.summary && typeof o.summary === "object") ? o.summary : {};
+  const doms = (Array.isArray(o.domains) ? o.domains : []).filter((d) => d && typeof d === "object");
+  const arts = (Array.isArray(o.artifacts) ? o.artifacts : []).filter((r) => r && typeof r === "object");
+  const req = o.required && Array.isArray(o.required.domains) ? o.required.domains : [];
+  // ce se arata: niciodata mai bine decat randurile iesirii; fiecare contradictie e numita
+  const contrazic = [];
+  const aleDom = (d) => arts.filter((x) => x.domain === d.domain);
+  const aratatDom = new Map(doms.map((d) => {
+    const ale = aleDom(d);
+    const v = ale.length ? slabV([String(d.verdict), ...ale.map((x) => String(x.verdict))]) : "NOT_PRESENTED";
+    if (v !== d.verdict) contrazic.push("domain "+d.domain+" says "+d.verdict+(ale.length ? ", its artifacts give "+v : ", and has no artifact"));
+    return [d, v];
+  }));
+  let verdict = pachet ? "UNCHECKED" : String(s.verdict || "?");
+  if (!pachet) {
+    const din = doms.filter((d) => req.includes(d.domain)).map((d) => aratatDom.get(d) === "NOT_PRESENTED" ? "NOT_MEASURED" : aratatDom.get(d));
+    let v = slabV([verdict, ...din]);
+    if (v === "VALID" && (o.unjudged || []).length) v = "PARTIAL";
+    if (v !== verdict) { contrazic.push("the summary says "+verdict+", its required domains give "+v); verdict = v; }
+  }
+  const cls = pill(verdict);
+  document.getElementById("host").textContent = o.organization || "?";
+  document.getElementById("verdict").className = "verdict " + cls;
+  document.getElementById("vtext").textContent = textVerdict(verdict);
+  const net = o.network || {}; const ceas = o.clock || {};
+  const neprez = doms.filter((d) => aratatDom.get(d) === "NOT_PRESENTED");
+  // reteaua: "read" in culoarea buna numai cand chiar s-a citit tot ce se cerea, si o finalitate de testnet e spusa ca atare
+  const lst = (k) => Array.isArray(net[k]) ? net[k] : [];
+  const fin = lst("finality").filter((f) => f && typeof f === "object"), pePlasa = fin.filter((f) => f.testnet === true), neNumit = fin.filter((f) => f.chain == null);
+  const retea = [];
+  if (lst("needed").length) retea.push(lst("needed").length+" artifact(s) claim a notarization not read: run with --online");
+  if (lst("readings").length) retea.push(lst("readings").length+" artifact(s) need the relying party's own readings of a notarization (context)");
+  if (lst("unmeasured").length) retea.push("the chain could not be read for "+lst("unmeasured").length+" artifact(s)");
+  if (pePlasa.length) retea.push("final only on a testnet (chain "+[...new Set(pePlasa.map((f) => f.chain))].join(", ")+") for "+pePlasa.length+" artifact(s)");
+  if (neNumit.length) retea.push("final on a chain not named for "+neNumit.length+" artifact(s)");
+  const reteaBuna = !!net.online && !retea.length;
+  const reteaN = retea.length ? retea.join(" · ") : net.online ? (fin.length ? "final on chain "+[...new Set(fin.map((f) => f.chain))].join(", ") : "the chain was read for the claims") : "no artifact waits on the chain";
+  const tiles = pachet ? [
+    {k:"Pack", pin:"crit", v:"not judged", n:arts.length+" artifact(s) declared, none judged here", s:"s-crit"},
+    {k:"Domains presented", pin:"warn", v:"—", n:"run organizatie.mjs on it", s:"s-warn"},
+    {k:"Network", pin:"warn", v:"—", n:"nothing was read", s:"s-warn"},
+    {k:"Clock", pin:"acc", v:"—", n:"no verifier ran", s:"s-acc"},
+  ] : [
+    {k:"Summary", pin:cls==="ok"?"ok":cls==="warn"?"warn":"crit", v:textVerdict(verdict), n:"over "+req.length+" required domain(s)"+(Array.isArray(s.weakest)&&s.weakest.length?" · weakest: "+s.weakest.join(", "):""), s:STRIPE[cls]||"s-crit"},
+    {k:"Domains presented", pin:neprez.length?"warn":"ok", v:(doms.length-neprez.length)+"/"+doms.length, n:neprez.length?"not presented: "+neprez.map((d)=>d.domain).join(", "):"every domain presented", s:neprez.length?"s-warn":"s-ok"},
+    {k:"Network", pin:reteaBuna?"ok":"warn", v:!net.online?"not read":lst("unmeasured").length?"partly read":"read", n:reteaN, s:reteaBuna?"s-ok":"s-warn"},
+    {k:"Clock", pin:"acc", v:String(ceas.now||"?").slice(0,10), n:"the verifier's clock, "+String(ceas.now||"").slice(11,19)+" UTC, from "+(ceas.source||"?"), s:"s-acc"},
+  ];
+  const T = document.getElementById("tiles"); T.innerHTML = "";
+  for (const t of tiles) T.append(tile(t));
+  const A = document.getElementById("alert"); A.innerHTML = "";
+  if (pachet) A.append(el("div","warnbox","An evidence pack pasted here is not judged: the browser checks nothing. Run node organizatie.mjs --pack pack.json --context context.json --json on it and paste that output."));
+  else {
+    if (contrazic.length) A.append(el("div","warnbox","This output contradicts itself, so the weaker reading is shown: "+contrazic.join("; ")+". organizatie.mjs never writes such an output: it was edited, or made by another tool."));
+    if (s.reason) A.append(el("div","notebox",s.reason));
+    for (const x of (o.selfReport && o.selfReport.suspect) || []) A.append(el("div","warnbox","Suspect self-report, ignored: the pack says "+x.where+" = "+x.says+"; measured "+x.measured+"."));
+    for (const u of o.unjudged || []) A.append(el("div","warnbox","Not judged: "+u.id+" ("+(u.artifact||"?")+"): "+u.reason));
+  }
+  document.getElementById("orgmeta").textContent = pachet ? "" : ((o.pack && o.pack.sha256) ? "pack "+short(o.pack.sha256)+" · " : "")+arts.length+" artifact(s)";
+  const D = document.getElementById("domains"); D.innerHTML = "";
+  if (pachet || !doms.length) { D.append(el("div","card", pachet ? "Not judged." : "No domain in this output.")); return; }
+  for (const d of doms) {
+    const dv = aratatDom.get(d), np = dv === "NOT_PRESENTED";
+    const c = el("div","dcard"+(np?" np":"")); c.dataset.domain = String(d.domain); c.dataset.verdict = String(dv);
+    const h = el("div","dhead"); h.append(el("span","dtitle",String(d.title||d.domain)), el("span","did",String(d.domain)));
+    if (!req.includes(d.domain)) h.append(el("span","reqtag","not required"));
+    h.append(el("span","pill "+pill(dv),textVerdict(dv)));
+    c.append(h, el("div","dreason", np ? "No artifact of this domain in the pack: not presented, not green." : (d.reason||"")));
+    if (Array.isArray(d.failed) && d.failed.length) c.append(el("div","arules","refused by "+d.failed.join(", ")));
+    for (const r of arts.filter((x)=>x.domain===d.domain)) c.append(randArtefact(r));
+    D.append(c);
+  }
+}
+
 // `exemplu`: numai exemplul are o treapta de finalitate cunoscuta (capul lui nu e notarizat); pentru o iesire lipita consola nu masoara
 // finalitatea, deci nu se marcheaza nicio treapta si caseta spune ca nu e verificata aici (2026-09-30, B-24)
 function render(d, exemplu=false){
+  if(eOrg(d)){ renderOrg(d); return; }
+  consoleMode(true);
   d=normalize(d);
   const ok = d.verdict==="OK";
   document.getElementById("host").textContent=d.host||"?";
@@ -339,8 +500,12 @@ function render(d, exemplu=false){
 
 document.getElementById("render").addEventListener("click",()=>{
   const e=document.getElementById("perr");e.hidden=true;
-  try{ const o=JSON.parse(document.getElementById("in").value.trim()); render(o); }
-  catch(err){ e.hidden=false; e.textContent="invalid JSON: "+err.message; }
+  // (2026-10-20) un JSON stricat si o iesire care nu se poate reda sunt doua lucruri: pana azi o eroare de script la redare iesea "invalid JSON"
+  let o;
+  try{ o=JSON.parse(document.getElementById("in").value.trim()); }
+  catch(err){ e.hidden=false; e.textContent="invalid JSON: "+err.message; return; }
+  try{ render(o); }
+  catch(err){ e.hidden=false; e.textContent="cannot render this output: "+err.message; }
 });
 document.getElementById("reset").addEventListener("click",()=>{
   document.getElementById("in").value=JSON.stringify(SAMPLE,null,1);
