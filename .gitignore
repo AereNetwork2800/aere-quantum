@@ -1,2 +1,28 @@
 node_modules/
 package-lock.json
+# Private keys written by the usage examples of the component READMEs (run them in a clone and `git add -A` would commit them):
+# identity/
+issuer.keys.json
+holder.keys.json
+phone.keys.json
+session.keys.json
+# device-identity/ and device-operation/
+maker.keys.json
+owner.keys.json
+device.key.json
+d1.key.json
+d2.key.json
+# pq-pki/ (sealed CA and server keys; api.p8.pem is an UNENCRYPTED PKCS#8 file)
+root.key
+issuing.key
+api.key
+api.p8.pem
+# verify-layer/ (keygen --out keys: the operator's head key)
+head.key.pem
+# agents/ (agent-cli.mjs id --out agent/, the approvers' human.key.pem, the hosted witness's testnet.key)
+agent.key.pem
+human.key.pem
+testnet.key
+# the default data directories of the KMS and of the secrets service (sealed key files, the audit log)
+/pq-kms/data/
+/pq-secrets/data/

@@ -33,8 +33,18 @@ claim with it. Until 2026-10-03 the time was taken from the claim. Without a cer
 AERE_TESTNET_KEY_FILE=<key> AERE_ETHERS_DIR=<dir with node_modules/ethers> node proba-piata-28001.mjs    # the flow on 28001 (five scenarios)
 node proba-judecata.mjs                       # the judge on the recorded timelines: 7 honest VALID, 18 forged or malformed INVALID, the receipt
 node proba-judecata.mjs --control-negativ     # 10 plantings on a copy of piata.mjs; each forged fixture must then be accepted
+AERE_ETHERS_DIR=<dir with node_modules/ethers> node proba-cronologie-citire.mjs   # reads only: the sender of every recorded event, read raw
 node extrage-artefact.mjs                     # regenerate AereComputeMarketV3.json from the contracts build (refuses a changed source)
 ```
+
+`proba-cronologie-citire.mjs` (2026-10-20) checks the change of that day: `piata.mjs` takes the sender of an event from the RAW
+transaction (`eth_getTransactionByHash`), because ethers does not decode the post-quantum transaction type 0x50 (AIP-20, live on 28001).
+For every event of the newest evidence file in `dovezi/` (written with the form before, which asked ethers), the sender read raw now
+must be exactly the recorded one. Measured on 2026-10-21 from a fresh clone of this repository, reading testnet 28001: 19 distinct
+transactions, 21 events, every sender equal, exit 0. Its control row, a real 0x50 transaction of 28001 that ethers refuses and the raw
+form reads, looks for one in the last 400 blocks; that day it found none and said `NEMASURAT` on that row (the exit code does not count
+it), so the raw reading of a 0x50 transaction was not measured by this run. The whole timeline is not read again: a query from the
+job's block to the head passes the range limit of the testnet's endpoint.
 
 ## What it is not, and what is not measured
 

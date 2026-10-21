@@ -9,7 +9,7 @@ import { buildProof, KINDS, SCHEME, AGENT_WITNESS_CHECKPOINT } from './proof-kin
 
 const AICI = path.dirname(fileURLToPath(import.meta.url));
 const VERIFY = process.env.AERE_VERIFY_PROOF ? path.resolve(process.env.AERE_VERIFY_PROOF) : path.resolve(AICI, '..', 'aere-proof-protocol', 'verify.mjs');
-if (!fs.existsSync(VERIFY)) { console.log(`NEMASURAT: verificatorul AIP-23 nu e la ${VERIFY}; dati AERE_VERIFY_PROOF (de ex. verify-proof.mjs din aere-node/tools)`); process.exit(2); }
+if (!fs.existsSync(VERIFY)) { console.log(`NEMASURAT: verificatorul AIP-23 nu e la ${VERIFY}; dati AERE_VERIFY_PROOF (verify-proof.mjs servit la aere.network/tools, cu fisierele de langa el si npm install facut acolo; vezi README.md)`); process.exit(2); }
 const T = fs.mkdtempSync(path.join(os.tmpdir(), 'pk-'));
 let rele = 0; const cer = (n, c) => { console.log(`  [${c ? 'OK  ' : 'RAU '}] ${n}`); if (!c) rele++; };
 function verdict(plicPath) { try { return JSON.parse(execFileSync(process.execPath, [VERIFY, plicPath, '--json'], { encoding: 'utf8' })).verdict; } catch (e) { try { return JSON.parse((e.stdout || '')).verdict; } catch { return '?'; } } }

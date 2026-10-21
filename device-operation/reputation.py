@@ -313,6 +313,10 @@ def main(a):
 
 
 if __name__ == '__main__':
+    # 2026-10-21 (the stranger pass): the same BYTES as `operation-cli.mjs reputation --canonical` on every system. Python's text-mode
+    # stdout turns '\n' into '\r\n' on Windows, Node's console.log writes '\n' everywhere; without this the two outputs differ by the
+    # line ending on Windows, and only there.
+    sys.stdout.reconfigure(newline='\n')
     try:
         sys.exit(main(sys.argv[1:]))
     except (ValueError, OSError, KeyError, TypeError) as e:

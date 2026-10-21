@@ -9,7 +9,7 @@ It is a single Node.js script with no dependencies: only built-in `node:*` modul
 scanned tree is executed, and no network request is made.
 
 ```
-node tools/crypto-inventory/inventar.mjs scan ./my-service --out cbom.json --summary
+node inventar.mjs scan ./my-service --out cbom.json --summary      # from this folder; from the root of a clone: node crypto-inventory/inventar.mjs ...
 ```
 
 ## What it detects

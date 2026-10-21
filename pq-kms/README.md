@@ -279,10 +279,13 @@ one defect at a time (KDF without the ML-KEM secret, KDF without the X25519 secr
 accepts one signature, ignored aad, ignored minimum version, unchained audit writer, verifier that skips
 the chain, verifier that skips row MACs, private key written in clear, key file MAC not checked, root
 key generated silently, fingerprint not checked, rewrap returning plaintext, missing auth accepted, body
-limit ignored), and requires the named tests to fail with the named message. It reads the suite's JSON
-output, not its exit code, and checks that the original files are byte-identical afterwards.
+limit ignored, a mutation kept on disk when its audit row cannot be written), and requires the named tests
+to fail with the named message. It reads the suite's JSON output, not its exit code, and checks that the
+original files are byte-identical afterwards.
 
-Measured on 2026-09-25, Windows 11, Node 24.14.1, OpenSSL 3.5.5: 61/61 tests pass; the negative control
-catches 15/15 plantings; the control's self-test gives 5/5 decoys their failure verdict. Not measured:
+Measured on 2026-10-21, Windows 11, Node 24.14.1, OpenSSL 3.5.5, from a fresh clone of the public
+repository: 62/62 tests pass; the negative control catches 16/16 plantings; the control's self-test gives
+5/5 decoys their failure verdict. (On 2026-09-25 this paragraph said 61/61 and 15/15: the test and the
+planting for the audit rollback were added that day and the figures were not brought along.) Not measured:
 Linux or macOS (including whether the `0o600`/`0o700` file modes are applied; Windows ignores them),
 throughput under load, behaviour with concurrent processes, side channels.

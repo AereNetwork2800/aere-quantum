@@ -186,8 +186,8 @@ named. Everything that comes from the pack is shown as text.
 ## Tests
 
     bash probele-b1.sh                  # all seven below, each VERDE / ROSU / STRICAT (in the development repository only)
-    node proba-plan-migrare.mjs         # 30: real certificates and keys (openssl) through the real inventory; the scanner's ids derived from its source
-    node proba-control-plane.mjs        # 9: the command line end to end, an all-post-quantum tree gives an empty plan
+    node proba-plan-migrare.mjs         # 44: real certificates and keys (openssl) through the real inventory; the scanner's ids derived from its source
+    node proba-control-plane.mjs        # 10: the command line end to end, an all-post-quantum tree gives an empty plan
     node proba-executa-migrare.mjs      # 30: on real products started locally (KMS, PQ CA, gateway), with the attacks of the review
     node proba-remediere.mjs            # 33: real TLS servers on 127.0.0.1 scanned by the readiness scanner, before and after the recipe
     node control-negativ-remediere.mjs  # 7 of 7 guards broken in a copy, each turns the test red
@@ -204,4 +204,6 @@ named. Everything that comes from the pack is shown as text.
     node control-negativ-organizatie-web.mjs   # 20 defects planted in a copy of the page, each turns its named check red
 
 The report test runs the envelope through the AIP-23 reference verifier (`AERE_VERIFY_PROOF=<verify-proof.mjs from aere.network/tools>`).
+The counts above were measured on 2026-10-21 in the development repository and from a fresh clone of the public one (until
+that day the planner and command-line lines said 30 and 9, counts from before rows were added to those two probes).
 No third party has reviewed any of this.
