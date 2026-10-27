@@ -28,7 +28,9 @@ node proba-risc.mjs --control-negativ     # 10 plantings on copies of risc.mjs a
 AERE_TESTNET_KEY_FILE=<key> AERE_ETHERS_DIR=<dir with node_modules/ethers> AERE_VERIFY_PROOF=<verify-proof.mjs> node proba-plata-28001.mjs
                                           # the flow on testnet 28001; AERE_VERIFY_PROOF names the reference verifier (verify-proof.mjs as served at aere.network/tools, with verify-anchor.mjs, mpt.mjs, falcon512.mjs, registry-v3.mjs and package.json beside it and `npm install` done there),
                                           # and without a usable one the flow stops NEMASURAT before it reads or sends anything
-node proba-plata-fara-verificator.mjs     # 4 rows, no chain: that refusal, before any request, against a local stub that counts them
+AERE_ETHERS_DIR=<dir with node_modules/ethers> node proba-plata-fara-verificator.mjs
+                                          # 4 rows, no chain: that refusal, before any request, against a local stub that counts them;
+                                          # ethers starts the flow of the positive control (without it the harness stops and says so)
 node verifica-chitanta.mjs dovezi/chitanta-28001-<date>.json --rpc https://testnet-rpc.aere.network --verify-proof <verify-proof.mjs>
 node proba-verifica-chitanta.mjs           # 20 rows, no chain: the public reader against a local RPC stub and a stub of the reference
                                           # verifier, each exit code and verdict word as POST /v1/payments/verify gives them
