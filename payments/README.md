@@ -32,7 +32,7 @@ AERE_ETHERS_DIR=<dir with node_modules/ethers> node proba-plata-fara-verificator
                                           # 4 rows, no chain: that refusal, before any request, against a local stub that counts them;
                                           # ethers starts the flow of the positive control (without it the harness stops and says so)
 node verifica-chitanta.mjs dovezi/chitanta-28001-<date>.json --rpc https://testnet-rpc.aere.network --verify-proof <verify-proof.mjs>
-node proba-verifica-chitanta.mjs           # 20 rows, no chain: the public reader against a local RPC stub and a stub of the reference
+node proba-verifica-chitanta.mjs           # 21 rows, no chain: the public reader against a local RPC stub and a stub of the reference
                                           # verifier, each exit code and verdict word as POST /v1/payments/verify gives them
 ```
 
