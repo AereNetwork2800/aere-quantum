@@ -66,4 +66,4 @@ interface, command line and data (`definePolicy`, `verifyLedger`, `approve`, ...
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Files: 1255 (pq-gateway 9, pq-kms 10, pq-secrets 6, pq-pki 6, crypto-inventory 73, verify-layer 56, proof-kinds 3, control-plane 33, agents 44, identity 24, proof-of-ai 3, ai-trust 6, verifiable-data 7, market-settlement 10, payments 10, conformance 803, device-identity 11, device-operation 114, exposure-report 18, readiness 4).
+MIT, see [LICENSE](LICENSE). Files: 1257 (pq-gateway 9, pq-kms 10, pq-secrets 6, pq-pki 6, crypto-inventory 73, verify-layer 56, proof-kinds 3, control-plane 33, agents 46, identity 24, proof-of-ai 3, ai-trust 6, verifiable-data 7, market-settlement 10, payments 10, conformance 803, device-identity 11, device-operation 114, exposure-report 18, readiness 4).
