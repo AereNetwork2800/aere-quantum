@@ -6,7 +6,8 @@
 #   A forma noua                     cod 0, 2 x "ROSU cum trebuia ... proba oprita dupa el", "oprite la randul-tinta: 2 din 2"
 #   B tinta falsa (control negativ)  cod 1, 2 x "CONTROL CAZUT": fara randul cerut oprirea nu are loc si plantarea cade, ca inainte
 #   C forma veche (rulare intreaga)  cod 0, 2 x "ROSU cum trebuia" FARA "oprita", "oprite la randul-tinta: 0 din 2"
-# Iesire: 0 toate trei cum trebuia, 1 cel putin unul altfel. Durata lui A si C se tipareste (economia pe aceste doua plantari).
+# Iesire: 0 toate trei cum trebuia, 1 cel putin unul altfel, 2 NEMASURAT (martorul nu e verde in acest mediu: la un strain fara
+# AERE_VERIFY_PROOF, ca la controlul insusi). Durata lui A si C se tipareste (economia pe aceste doua plantari).
 # AERE-DOVADA-FARA-FLOTA: ruleaza numai proba martorului pe copii locale (notarul-mock), fara ssh, docker sau systemctl.
 set -u
 AICI="$(cd "$(dirname "$0")" && pwd)"
@@ -21,6 +22,8 @@ caz() {
   env AERE_CONTROL_DOAR="$P" "$@" node "$C" < /dev/null > "$W/$n" 2>&1
   local c=$?
   echo "$n: cod $c (asteptat $a), $(( $(date +%s) - t0 )) s"
+  # fara martorul verde nicio plantare nu masoara nimic (si B ar trece pe un mediu stricat): NEMASURAT pe nume, nu RAU
+  grep -q '^  OK       martorul: copia neatinsa verde' "$W/$n" || { echo "NEMASURAT: in cazul $n martorul nu e verde in acest mediu: $(grep -m1 'martorul' "$W/$n" | cut -c1-220)"; echo "  (la un strain: AERE_VERIFY_PROOF=<verify-proof.mjs de pe aere.network/tools>, ca la controlul insusi)"; exit 2; }
   [ "$c" = "$a" ] || { echo "  RAU  $n: codul"; rau=$((rau+1)); return 1; }
   return 0
 }
