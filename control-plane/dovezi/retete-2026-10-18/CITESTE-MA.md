@@ -38,3 +38,7 @@ vedea HSTS, fiindca regulile `http-response` nu se aplica unui raspuns generat i
 masurare trece raspunsul unui backend real prin frontend, si antetul apare; (2) comanda de preconditie a retetei `haproxy -vv | grep -i
 "running on openssl"` NU prinde nimic pe HAProxy 3.4: randul e "Running on SSL library version : OpenSSL 3.5.9"; reteta spune acum
 `grep -i "SSL library version"`. Ramane NEMASURAT: un Apache/HAProxy de productie cu configuratia lui intreaga, clienti reali (browsere).
+
+*Nota 2026-11-26:* cele trei scripturi care au rulat masuratorile pe masina noastra (`masoara-nginx-rpc2.sh`,
+`masoara-apache-haproxy-rpc2.sh`, `masoara-haproxy2-rpc2.sh`) nu sunt in copia publica: purtau caile acelei masini. Jurnalele lor si
+rezultatele de mai sus raman cum au fost scrise; reteta de reprodus e cea din tabel si din sondele `tls-sonda.mjs` / `scaneaza-local.mjs`.

@@ -12,7 +12,7 @@ wrote it.
 Paths that DO resolve are written relative to a side-by-side checkout of the Aere repositories, so they begin with a
 repository name, for example `aere-contracts/contracts/pqc/AereCryptoRegistry.sol`.
 
-Unresolvable distinct paths in this repository: **21**.
+Unresolvable distinct paths in this repository: **25**.
 
 - `ContainerApps_ListBySubscription.json`  cited in: aere-quantum/verify-layer/fixturi-cloud/README.md
 - `VirtualMachine_List_MaximumSet_Gen.json`  cited in: aere-quantum/verify-layer/fixturi-cloud/README.md
@@ -26,7 +26,11 @@ Unresolvable distinct paths in this repository: **21**.
 - `data/service.lock`  cited in: aere-quantum/pq-secrets/README.md
 - `fixturi-cloud/deriva.mjs`  cited in: aere-quantum/README.md
 - `libs.versions.toml`  cited in: aere-quantum/crypto-inventory/README.md
+- `masoara-apache-haproxy-rpc2.sh`  cited in: aere-quantum/control-plane/dovezi/retete-2026-10-18/CITESTE-MA.md
+- `masoara-haproxy2-rpc2.sh`  cited in: aere-quantum/control-plane/dovezi/retete-2026-10-18/CITESTE-MA.md
+- `masoara-nginx-rpc2.sh`  cited in: aere-quantum/control-plane/dovezi/retete-2026-10-18/CITESTE-MA.md
 - `plic-aip23.json`  cited in: aere-quantum/exposure-report/README.md
+- `pqgw-imagine-rpc2.sh`  cited in: aere-quantum/pq-gateway/dovezi/imagine-docker-2026-10-18.md
 - `proba-client-real.mjs`  cited in: aere-quantum/readiness/README.md
 - `probele-b2.sh`  cited in: aere-quantum/agents/README.md
 - `raport.json`  cited in: aere-quantum/exposure-report/README.md

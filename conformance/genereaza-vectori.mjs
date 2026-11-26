@@ -547,7 +547,7 @@ const PROASPETE_IN_PLUS = {
     for (const [n, r] of [['strangerAsOriginator', ['message-id']], ['forOtherVasp', ['message-recipient']], ['createdEarlier', ['message-freshness']], ['kemAlg', ['kem-alg']], ['kemCiphertextCut', ['kem-open']], ['ciphertextByte', ['ciphertext']], ['headerAmount', ['ciphertext']]]) cere(n, deschide(forged[n]), r);
     cere('receiptByOther', TR.verifyReceipt(forged.receiptByOther, { message: M, beneficiaryId: B.id }), ['receipt-from']);
     // the KEM key files carry their private half (it is what opens a message), declared test material at the scene: the secret gate
-    // (scripts/poarta-secrete.cjs) reads the AERE-SINTETIC marker on the line or the two lines above a private key in DER and reports
+    // of the publication step reads the AERE-SINTETIC marker on the line or the two lines above a private key in DER and reports
     // it as seen, not blocking; without the marker a PKCS8 key in a public folder is BLOCANT, as it must be
     const sintetic = (k) => ({ ...k, private: { 'AERE-SINTETIC': 'a hybrid KEM key pair (X25519 + ML-KEM-768) made at generation for these conformance vectors; test material that opens only the messages of these vectors', ...k.private } });
     return { at: at(0), now: at(30), later: at(3700), nonce: NONCE, messageId: MID, registries: [reg.id], otherRegistries: [regStrain.id], ids: { originator: A.id, beneficiary: B.id, other: C.id, stranger: strain.id },

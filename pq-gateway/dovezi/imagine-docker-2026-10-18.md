@@ -25,3 +25,6 @@ Doua capcane platite in aceeasi rulare, fara paguba: (1) randul `listening` a fo
 OpenSSL a gateway-ului a lipsit din jurnalul adus si s-a masurat separat pe imaginea de baza; (2) serverul de proba pornit cu
 `nohup ... &` dintr-un subshell a ramas in viata dupa script (`$!` scris intr-un fisier relativ sters de curatenie), a tinut sesiunea
 ssh deschisa 10 minute dupa ce scriptul se terminase (aceeasi familie cu C5, 2026-10-11) si a fost oprit de mana; nimic nu a ramas armat.
+
+*Nota 2026-11-26:* scriptul `pqgw-imagine-rpc2.sh` nu e in copia publica: purta caile masinii pe care a rulat. Sonda `pqgw-sonda.mjs`,
+jurnalul rularii si cifrele de mai sus raman cum au fost scrise.
