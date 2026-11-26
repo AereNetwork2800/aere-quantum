@@ -3,7 +3,7 @@
 // deschidere, KMS-ul pornit din radacina deschisa si o runda hibrida (ML-KEM-768 + X25519) prin el. Fiecare refuz se judeca dupa
 // MOTIV (codul), nu dupa faptul ca a aruncat ceva.
 // Cere: Node 24 (kms.mjs), softhsm2-util si pkcs11-tool (OpenSC) in PATH; libsofthsm2.so. Ruleaza in WSL / Linux:
-//   /root/node24/bin/node test/proba-hsm.mjs      -> 0 toate cum trebuia, 1 altfel, 2 NEMASURAT (HSM-ul de proba nu porneste)
+//   node test/proba-hsm.mjs      (Node 24) -> 0 toate cum trebuia, 1 altfel, 2 NEMASURAT (HSM-ul de proba nu porneste)
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';

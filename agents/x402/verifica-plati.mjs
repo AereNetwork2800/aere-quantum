@@ -11,7 +11,7 @@
 //      fiindca usile publice refuza un interval mare (2026-10-21, trecerea straina: un singur eth_getLogs de la 4.022.094 la varful lui
 //      28001 a primit `-32005 Requested range exceeds maximum RPC range limit`; usa testnetului accepta 5.001 de blocuri si refuza 10.000).
 //      Un raspuns e MASURAT numai cand `result` e o lista; orice altceva (eroare JSON-RPC, transport, rezultat care nu e lista) e o fereastra
-//      NECITITA, numarata separat, si verificarea iese NEMASURAT, niciodata "0 transferuri" (lectia din 2026-10-15 a lui CLAUDE.md). Un
+//      NECITITA, numarata separat, si verificarea iese NEMASURAT, niciodata "0 transferuri" (lectia din 2026-10-15). Un
 //      Transfer strain gasit intr-o fereastra citita da INVALID oricum. Peste --max-requests ferestre (implicit 2000) nu se cere nimic:
 //      verificarea iese NEMASURAT si spune cate ar fi trebuit;
 //   5. cand dosarul numeste un portofel-contract 2-din-2 (walletContract: {agentSigner, policySigner}): codul de pe lant al portofelului e
@@ -26,7 +26,7 @@ import { verifyLedger } from '../agent-ledger.mjs';
 import { incarcaEthers, nonceForEntry, assetId } from './wallet.mjs';
 import { incarcaArtefact, codulAsteptat, amprentaSursei } from './contract-2of2.mjs';
 
-// fereastra implicita: limita masurata a lui rpc2 (5.000, CLAUDE.md 2026-10-15) si sub cea a usii testnetului (refuza 10.000);
+// fereastra implicita: limita masurata a lui rpc2 (5.000, 2026-10-15) si sub cea a usii testnetului (refuza 10.000);
 // plafonul: 2000 de ferestre = 10 milioane de blocuri la fereastra implicita (28001 avea 7,2 milioane pe 2026-10-21)
 export const FEREASTRA_IMPLICITA = 5000, CERERI_MAXIME = 2000;
 // cate ferestre se cer deodata: putine, ca usa publica sa nu le refuze pentru ritm (un refuz pentru ritm ar iesi NEMASURAT, nu fals)

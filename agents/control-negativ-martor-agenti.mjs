@@ -267,7 +267,7 @@ function ruleaza(d, gateway = fs.existsSync(GW) ? GW : null, tinta = null) {
     // randul-tinta conteaza numai INTREG (urmat de '\n'): o bucata de iesire poate taia un rand in doua
     const vazut = () => { if (!cauta || laTinta) return; const s = '\n' + out; const k = s.indexOf(cauta); if (k >= 0 && s.indexOf('\n', k + 1) >= 0) { laTinta = true; opresteArborele(c); } };
     c.stdout.on('data', (x) => { out += x; vazut(); }); c.stderr.on('data', (x) => { out += x; });
-    c.on('close', (cod) => { clearTimeout(ceas); const linii = out.split('\n'); resolve({ cod, taiat: taiat && !laTinta, laTinta, rulat: /martor-agenti: \d+\/\d+ cum trebuia/.test(out), rosii: linii.filter((l) => l.startsWith('  RAU  ')), sarite: linii.filter((l) => l.startsWith('  --   ')) }); });
+    c.on('close', (cod) => { clearTimeout(ceas); const linii = out.split('\n'); resolve({ cod, taiat: taiat && !laTinta, laTinta, rulat: /martor-agenti: \d+\/\d+ cum trebuia/.test(out), coada: linii.map((l) => l.trim()).filter(Boolean).slice(-3).join(' | ').slice(0, 400), rosii: linii.filter((l) => l.startsWith('  RAU  ')), sarite: linii.filter((l) => l.startsWith('  --   ')) }); });
   });
 }
 // o plantare NEUTRA: proba rulata si verde intreaga (zero rosii, zero sarite in afara usii gateway-ului)
@@ -279,7 +279,7 @@ async function neutru([nume, fisier, din, inl]) {
     fs.writeFileSync(f, src.replace(din, () => inl));
     const r = await ruleaza(d);
     if (r.taiat) return [null, `  NEMASURAT  (neutra) ${nume}: proba taiata de ceasul de ${CEAS_MS / 1000} s (sarcina masinii), nu a masurat nimic`];
-    if (!r.rulat) return [false, `  STRICAT  (neutra) ${nume}: proba nu a ajuns la rezumat (cod ${r.cod})`];
+    if (!r.rulat) return [false, `  STRICAT  (neutra) ${nume}: proba nu a ajuns la rezumat (cod ${r.cod}); ultimele randuri: ${r.coada}`];
     const sarite = r.sarite.filter((l) => !/usa gateway-ului/.test(l));
     if (!r.rosii.length && !sarite.length) return [true, `  VERDE cum trebuia  (neutra) ${nume} (proba intreaga verde: ordinea nu schimba nimic)`];
     return [false, `  CONTROL CAZUT  (neutra) ${nume}: ${r.rosii.length} rosii, ${sarite.length} sarite: ${[...r.rosii, ...sarite].join(' | ').slice(0, 300)}`];
@@ -299,7 +299,7 @@ async function planteaza([nume, fisier, din, inl, tinta0]) {
     const r = await ruleaza(d, cuGw ? f : undefined, tinta);
     if (r.laTinta && r.rosii.some((l) => l.startsWith('  RAU  ' + tinta))) return [true, `  ROSU cum trebuia  ${nume} (randul '${tinta}' pica; proba oprita dupa el)`];
     if (r.taiat) return [null, `  NEMASURAT  ${nume}: proba taiata de ceasul de ${CEAS_MS / 1000} s (sarcina masinii), nu a masurat nimic`];
-    if (!r.rulat) return [false, `  STRICAT  ${nume}: proba nu a ajuns la rezumat (cod ${r.cod})`];
+    if (!r.rulat) return [false, `  STRICAT  ${nume}: proba nu a ajuns la rezumat (cod ${r.cod}); ultimele randuri: ${r.coada}`];
     if (r.rosii.some((l) => l.startsWith('  RAU  ' + tinta))) return [true, `  ROSU cum trebuia  ${nume} (randul '${tinta}' pica)`];
     return [false, `  CONTROL CAZUT  ${nume}: randul '${tinta}' a ramas verde (${r.rosii.length} rosii altundeva)`];
   } finally { stergeCopia(t); }
