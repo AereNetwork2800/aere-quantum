@@ -61,11 +61,25 @@ if (!ADRESE_PRIVATE) throw new Error('adaptoare.mjs: adrese-private.mjs (the pri
 const { ipPrivat, lookupFixat } = await import(pathToFileURL(ADRESE_PRIVATE).href);
 import * as B from './bitcoin.mjs';
 import * as E from './ethereum.mjs';
+import { TIPURI_CHEIE_IN_IESIRE } from './clasifica.mjs';
 
 /** a refusal of the input, named. `citate`: hex strings that are the requester's OWN input or public chain data computed from it (a
  * transaction id given with --txids), which the command line may print in full; every other long hex run in a message is masked */
 export class Refuz extends Error { constructor(motiv, detaliu, citate = []) { super(detaliu ? motiv + ': ' + detaliu : motiv); this.motiv = motiv; this.citate = citate.map((x) => String(x).toLowerCase()); } }
-export const CAP_TRANZACTII = 2000;   // a history larger than this is reported as not measured, not truncated in silence
+// A history larger than this is read only as far as its NEWEST CAP_TRANZACTII transactions (Electrum: the last entries of the list it
+// serves; Esplora: the first pages), newest first, stopping at the first one that shows the key (aratCheia), and the observation says
+// so (istoriePartiala). That is enough for "exposed": one spend that reveals
+// the key or script, or for a key-in-output type one output, among them shows the key on chain whatever the older transactions hold. It
+// is never enough for "no on-chain evidence of exposure", which needs the whole history: past the cap, an address without such evidence
+// among the newest transactions stays unmeasured, named (clasifica.mjs). Before 2026-12-08 the whole address was unmeasured past the cap,
+// even one that spends every day. AERE_EXPUNERE_CAP (a positive integer) sets another cap; the test uses it to cross the cap with a few
+// transactions. Any other value refuses to start, so a mistyped cap is never a silent 2000.
+export const CAP_TRANZACTII = (() => {
+  const v = process.env.AERE_EXPUNERE_CAP;
+  if (v === undefined || v === '') return 2000;
+  if (!/^[1-9]\d{0,6}$/.test(v)) throw new Error('adaptoare.mjs: AERE_EXPUNERE_CAP must be a positive integer (at most 7 digits)');
+  return Number(v);
+})();
 const timeoutMs = () => Math.max(1000, Number(process.env.AERE_EXPUNERE_TIMEOUT_MS || 20000));
 /** a message cut to 200 characters, every long hex run masked; a cut that falls inside a [served: ...] quote closes the quote, so that what
  * the target served never reaches the report unquoted (the language gate would then judge it as the tool's own text) */
@@ -160,6 +174,16 @@ export function neatinse(t, txs) {
   return txs.filter((tx) => !tx.vout.some((o) => B.platesteTinta(t, o.scriptPubKey)) && !tx.vin.some((v) => iesiri.has(v.txid + ':' + v.vout) || v.prevoutPaysTarget === true || B.dovezileIntrarii(t, v, false).length > 0)).map((tx) => tx.txid);
 }
 
+/** past the cap (CAP_TRANZACTII), whether one CONFIRMED transaction already shows the key of the target on chain, so that reading can stop:
+ * for a key-in-output type (P2PK, bare multisig, P2TR: clasifica.mjs TIPURI_CHEIE_IN_IESIRE) an output to the script, for the others an
+ * input whose evidence is a revealing one (bitcoin.mjs DOVEZI_REVELATOARE). Only a stop: the label is given by clasifica.mjs from the
+ * whole observation, as for any history */
+export function aratCheia(t, tx) {
+  if (!tx || tx.unconfirmed) return false;
+  if (TIPURI_CHEIE_IN_IESIRE.includes(t.type)) return tx.vout.some((o) => B.platesteTinta(t, o.scriptPubKey));
+  return tx.vin.some((v) => B.dovezileIntrarii(t, v, v.prevoutPaysTarget === true).some((f) => B.DOVEZI_REVELATOARE.has(f.what)));
+}
+
 // ---------------------------------------------------------------- evidence from a list of parsed transactions
 /** txs: [{ txid, height, unconfirmed, vin: [{txid, vout, scriptSig, witness}], vout: [{scriptPubKey}] }] -> the observation for clasifica.mjs.
  * Only CONFIRMED transactions become on-chain evidence; the ones the target holds unconfirmed (its mempool) are counted, and a revealing
@@ -213,23 +237,35 @@ async function istoricElectrum(cl, t, cerere) {
   const sh = B.scripthash(t.scriptPubKey);
   const hist = await cl.call('blockchain.scripthash.get_history', [sh]); cerere();
   if (!Array.isArray(hist)) return { error: 'get_history did not return a list' };
-  if (hist.length > CAP_TRANZACTII) return { partial: `a history of ${hist.length} transactions exceeds the cap of ${CAP_TRANZACTII}` };
-  const txs = [];
+  // every entry is checked before any transaction is requested, so that a malformed entry anywhere in the list is named, inside the cap or not
   for (const h of hist) {
     if (!h || typeof h.tx_hash !== 'string') return { partial: 'a history entry has no tx_hash' };
     // the id is used in the report (and in the next request) only as an id: 64 hex digits; anything else is the target's text, quoted
     if (!ID_BTC.test(h.tx_hash)) return { partial: `a history entry has a tx_hash that is not a transaction id (64 lowercase hex digits): ${servit(h.tx_hash)}` };
     if (!Number.isInteger(h.height)) return { partial: `the history entry of ${h.tx_hash} has a height that is not an integer: ${servit(JSON.stringify(h.height))}` };
+  }
+  // past the cap, the NEWEST entries: confirmed by height, the mempool entries (height 0 or -1) after them, as the protocol lists them;
+  // the order is imposed here, not taken from the server
+  const trunchiat = hist.length > CAP_TRANZACTII;
+  const ordonat = trunchiat ? [...hist].sort((a, b) => (a.height > 0 ? a.height : Infinity) - (b.height > 0 ? b.height : Infinity)) : hist;
+  // past the cap they are read newest first, and reading stops at the first confirmed one that shows the key (aratCheia)
+  const deCitit = trunchiat ? ordonat.slice(-CAP_TRANZACTII).reverse() : hist;
+  const txs = [];
+  for (const h of deCitit) {
     const raw = await cl.call('blockchain.transaction.get', [h.tx_hash, false]); cerere();
     if (typeof raw !== 'string' || !raw) return { partial: `transaction ${h.tx_hash} was served empty` };
     let tx; try { tx = B.parseTx(Buffer.from(raw, 'hex')); } catch (e) { return { partial: `transaction ${h.tx_hash} does not parse (${e.message})` }; }
     if (tx.txid !== h.tx_hash) return { partial: `the bytes served for ${h.tx_hash} hash to ${tx.txid}` };
     // Electrum: height 0 = in the mempool, -1 = in the mempool with an unconfirmed parent; neither is on chain
     txs.push({ ...tx, height: h.height > 0 ? h.height : null, unconfirmed: !(h.height > 0) });
+    if (trunchiat && aratCheia(t, txs[txs.length - 1])) break;
   }
   const straine = neatinse(t, txs);
-  if (straine.length) return { partial: `the history served for this script holds ${straine.length} transaction(s) that neither pay it nor spend it (the first: ${straine[0]}); an index serves, for a script, the transactions that touch it` };
-  return { txs, gol: hist.length === 0 };
+  if (straine.length && !trunchiat) return { partial: `the history served for this script holds ${straine.length} transaction(s) that neither pay it nor spend it (the first: ${straine[0]}); an index serves, for a script, the transactions that touch it` };
+  // past the cap, a transaction read that neither pays this script nor shows a spend of it may spend an output funded BEFORE the newest
+  // entries (Electrum serves no prevout, and that funding was not read): it carries no evidence either way and is left out, counted
+  const folosite = trunchiat ? txs.filter((x) => !straine.includes(x.txid)) : txs;
+  return { txs: folosite, gol: hist.length === 0, partiala: trunchiat ? { citite: txs.length, total: hist.length, cap: CAP_TRANZACTII, faraLegatura: straine.length } : null };
 }
 export async function electrum(t, o) {
   const tinta = tintaElectrum(o.target); let cl; let cereri = 0;
@@ -262,13 +298,13 @@ export async function electrum(t, o) {
     }
     const h = await istoricElectrum(cl, t, cerere);
     if (!h.txs) return { ...h, requests: cereri };
-    const obs = observatieDinTranzactii(t, h.txs, { tip, server: servit((Array.isArray(ver) ? String(ver[0]) : String(ver)).slice(0, 60)), chain, note: h.gol ? 'the target served an empty history for this script: either it was never used on chain or the target does not index it' : null });
+    const obs = observatieDinTranzactii(t, h.txs, { tip, server: servit((Array.isArray(ver) ? String(ver[0]) : String(ver)).slice(0, 60)), chain, note: h.gol ? 'the target served an empty history for this script: either it was never used on chain or the target does not index it' : null, ...(h.partiala ? { istoriePartiala: h.partiala } : {}) });
     // the SIBLING scripts of the same HASH160 (bitcoin.mjs scripturiSurori), through the same connection: a key revealed by a spend there
     // is the same key. A sibling that cannot be read is named as such (the classification does not give "no on-chain evidence" past it)
     obs.siblings = [];
     for (const s of B.scripturiSurori(t)) {
       const st = B.tintaSora(s, t.network);
-      let so; try { const hs = await istoricElectrum(cl, st, cerere); so = hs.txs ? observatieDinTranzactii(st, hs.txs) : hs; } catch (e) { so = { error: 'Electrum target ' + tinta.host + ':' + tinta.port + ': ' + taie(e.message) }; }
+      let so; try { const hs = await istoricElectrum(cl, st, cerere); so = hs.txs ? observatieDinTranzactii(st, hs.txs, hs.partiala ? { istoriePartiala: hs.partiala } : {}) : hs; } catch (e) { so = { error: 'Electrum target ' + tinta.host + ':' + tinta.port + ': ' + taie(e.message) }; }
       obs.siblings.push({ type: s.type, relatie: s.relatie, codificare: s.codificare, input: s.input, t: st, obs: so });
     }
     obs.requests = cereri;
@@ -351,29 +387,39 @@ async function istoricEsplora(t, get) {
   // the classification (mempoolNecitit), which then gives no "no on-chain evidence"
   const memBrut = stats.mempool_stats;
   const mem = memBrut && typeof memBrut === 'object' && [memBrut.tx_count, memBrut.funded_txo_count, memBrut.spent_txo_count].every((x) => numarator(x) !== null) ? memBrut : null;
-  if (total > CAP_TRANZACTII) return { partial: `a history of ${total} transactions exceeds the cap of ${CAP_TRANZACTII}` };
+  // past the cap only the first pages are read (Esplora serves the newest first): see CAP_TRANZACTII
+  const trunchiat = total > CAP_TRANZACTII;
+  const limita = trunchiat ? CAP_TRANZACTII : total;
   // the first page carries the target's mempool transactions (status.confirmed false) before the confirmed ones; they are kept apart:
   // never on-chain evidence, but a revealing spend among them is flagged by observatieDinTranzactii (same treatment as Electrum height 0)
   const neconf = [];
   // an id that is not 64 hex digits is the target's text, quoted, and the page is not used
   const confirmate = (l) => { if (!Array.isArray(l)) throw new Error('the transaction list is not a list'); const rau = l.find((x) => !x || !ID_BTC.test(String(x.txid))); if (rau !== undefined) throw new Error(`a transaction in the list has an id that is not a transaction id (64 lowercase hex digits): ${servit(rau && rau.txid)}`); neconf.push(...l.filter((x) => x.status && !x.status.confirmed)); return l.filter((x) => x.status && x.status.confirmed); };
-  const pagina = confirmate(await get(baza + '/txs'));
-  let ultim = pagina.length ? pagina[pagina.length - 1].txid : null;
-  while (pagina.length < total && ultim) {
-    const next = confirmate(await get(baza + '/txs/chain/' + ultim));
-    if (!next.length) break;
-    pagina.push(...next); ultim = next[next.length - 1].txid;
-  }
-  if (pagina.length !== total) return { partial: `the target served ${pagina.length} confirmed transactions of the ${total} it counts for this script` };
-  // an index serves each transaction as FIELDS, not bytes: they are re-serialized here (version, inputs, outputs, locktime: exactly what
-  // the id covers; the witness is not under the id) and must hash to the id the index gives, or nothing from that page is used
-  for (const x of [...pagina, ...neconf]) { const id = idDinCampuriEsplora(x); if (id.eroare) return { partial: `transaction ${x.txid} as served cannot be re-serialized from its fields (${id.eroare})` }; if (id.txid !== x.txid) return { partial: `transaction ${x.txid} as served does not hash to its id: its fields re-serialized hash to ${id.txid}` }; }
   const tx = (x, unconfirmed) => ({
     txid: x.txid, height: unconfirmed ? null : x.status.block_height, unconfirmed,
     vin: (x.vin || []).map((v) => ({ txid: v.txid, vout: v.vout, scriptSig: B.dinHex(v.scriptsig || ''), witness: (v.witness || []).map((w) => B.dinHex(w)), prevoutPaysTarget: !!(v.prevout && v.prevout.scriptpubkey && B.platesteTinta(t, B.dinHex(v.prevout.scriptpubkey))) })),
     vout: (x.vout || []).map((v) => ({ scriptPubKey: B.dinHex(v.scriptpubkey || '') })),
   });
-  const txs = [...pagina.map((x) => tx(x, false)), ...neconf.map((x) => tx(x, true))];
+  const pagina = confirmate(await get(baza + '/txs'));
+  let ultim = pagina.length ? pagina[pagina.length - 1].txid : null;
+  // past the cap, paging stops at the first page that already shows the key (aratCheia): the common case of an address that spends
+  // often is one page, not CAP_TRANZACTII / 25
+  let opritLaDovada = trunchiat && pagina.some((x) => aratCheia(t, tx(x, false)));
+  while (!opritLaDovada && pagina.length < limita && ultim) {
+    const next = confirmate(await get(baza + '/txs/chain/' + ultim));
+    if (!next.length) break;
+    pagina.push(...next); ultim = next[next.length - 1].txid;
+    if (trunchiat && next.some((x) => aratCheia(t, tx(x, false)))) opritLaDovada = true;
+  }
+  if (!trunchiat && pagina.length !== total) return { partial: `the target served ${pagina.length} confirmed transactions of the ${total} it counts for this script` };
+  if (trunchiat && !opritLaDovada && pagina.length < limita) return { partial: `the target counts ${total} confirmed transactions for this script, past the cap of ${CAP_TRANZACTII}, and served ${pagina.length} of the newest ${limita} read in that case` };
+  // two pages may share no transaction: a repeated id means the index did not page as it says (a count reached with a repeat hides a
+  // transaction not served), and nothing from it is used
+  if (new Set(pagina.map((x) => x.txid)).size !== pagina.length) return { partial: 'the pages the target served repeat a transaction' };
+  // an index serves each transaction as FIELDS, not bytes: they are re-serialized here (version, inputs, outputs, locktime: exactly what
+  // the id covers; the witness is not under the id) and must hash to the id the index gives, or nothing from that page is used
+  for (const x of [...pagina, ...neconf]) { const id = idDinCampuriEsplora(x); if (id.eroare) return { partial: `transaction ${x.txid} as served cannot be re-serialized from its fields (${id.eroare})` }; if (id.txid !== x.txid) return { partial: `transaction ${x.txid} as served does not hash to its id: its fields re-serialized hash to ${id.txid}` }; }
+  const txs =[...pagina.map((x) => tx(x, false)), ...neconf.map((x) => tx(x, true))];
   const straine = neatinse(t, txs);
   if (straine.length) return { partial: `the history served for this script holds ${straine.length} transaction(s) that neither pay it nor spend it (the first: ${straine[0]}); an index serves, for a script, the transactions that touch it` };
   const obs = observatieDinTranzactii(t, txs, { note: pagina.length === 0 ? 'the target served no confirmed transaction for this script: either it was never used on chain or the target does not index it' : null });
@@ -381,6 +427,8 @@ async function istoricEsplora(t, get) {
   // counts more holds an output it did not serve) and SPENT outputs (compared with the spends read from the pages)
   obs.fundedOutputsServed = finantate;
   obs.spentOutputsServed = cheltuite;
+  // past the cap: how much of the history was read (clasifica.mjs gives "exposed" from it, never "no on-chain evidence")
+  if (trunchiat) obs.istoriePartiala = { citite: pagina.length, total, cap: CAP_TRANZACTII, faraLegatura: 0 };
   // its mempool counts. A spend counted there is a broadcast spend (it reveals the key even if it never confirms): the count is compared
   // with the unconfirmed inputs the page carried that SPEND this script; when it counts more, a spend was not served (gone between the
   // two requests, or left off), whatever other mempool transactions of the address the page carried. OUTPUTS to this script (a P2TR,

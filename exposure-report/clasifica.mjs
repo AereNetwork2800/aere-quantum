@@ -44,6 +44,8 @@ const TIP_EXPUS = Object.freeze({
   p2ms: 'bare multisig output: the public keys are the script',
   p2tr: 'P2TR output: the output key (the tweaked public key) is the script',
 });
+/** the script types whose output carries the key itself; adaptoare.mjs reads it to stop past the cap (aratCheia), from this one list */
+export const TIPURI_CHEIE_IN_IESIRE = Object.freeze(Object.keys(TIP_EXPUS));
 const TIP_HASH = Object.freeze({
   p2pkh: 'P2PKH: the output carries HASH160 of the key; the key is revealed by a spend',
   p2wpkh: 'P2WPKH: the output carries HASH160 of the key; the key is revealed by a spend',
@@ -295,6 +297,10 @@ function clasificaUna(t, obs, mode) {
   // Bitcoin Core with --txids: an output of this address that the node's scan no longer finds unspent, and that none of the given
   // transactions spends, was spent by a transaction NOT given: the key may be revealed there
   if (!revel.length && !tipExpus && obs.spentNotRead > 0) return nem(r, `not measured: ${obs.spentNotRead} output(s) of this address are no longer unspent (scantxoutset), and the transaction(s) that spent them are not among the --txids given; the key may be revealed there; add them`);
+  // past the cap (adaptoare.mjs CAP_TRANZACTII) only the newest transactions were read: enough to show the key, never enough to say it is
+  // not shown. Placed before the index-count comparisons below, which compare the WHOLE history's counts with what was read
+  const ip = obs.istoriePartiala;
+  if (ip && (tipExpus ? !outs.length : !revel.length)) return nem(r, `not measured: a history of ${ip.total} transactions exceeds the cap of ${ip.cap}; the newest ${ip.citite} were read and show no ${tipExpus ? 'output to this script' : 'spend that reveals its key or script'}, and "${ETICHETA.FARA_DOVADA}" needs the whole history`);
   // Esplora: the index counts more spent outputs than the spends read from the pages it served
   if (!revel.length && !tipExpus && Number.isFinite(obs.spentOutputsServed) && obs.spentOutputsServed > spends.length) return nem(r, `not measured: the target counts ${obs.spentOutputsServed} spent output(s) of this address (chain_stats) but only ${spends.length} spend(s) were in the ${obs.txCount} transaction(s) it served; the key may be revealed in a spend not served`);
   // Bitcoin Core: the history read here is the --txids list the requester gave, and no answer of the node shows it to be complete (it
@@ -324,6 +330,11 @@ function clasificaUna(t, obs, mode) {
     // what the data source says about the outputs: Bitcoin Core from its unspent set, an index from its statistics, Electrum from the pages
     if (Number.isFinite(obs.unspentFound)) r.evidence.push(`${obs.spentAbsent} of ${outs.length} output(s) absent from the node's unspent set (scantxoutset), ${spends.length} spend(s) read from the given transaction ids`);
     else if (obs.spentOutputs !== undefined && obs.spentOutputs !== null) r.evidence.push(`${obs.spentOutputs} of ${outs.length} output(s) spent, as served` + (Number.isFinite(obs.spentOutputsServed) ? ` (the target counts ${obs.spentOutputsServed} spent output(s))` : ''));
+  }
+  // only "exposed" reaches here past the cap: what was read, and that the older transactions were not needed for this label
+  if (ip) {
+    r.evidence.push(`history read: the newest ${ip.citite} of the ${ip.total} transactions the target lists for this script (the cap of ${ip.cap}); the key is shown within them${ip.faraLegatura ? `; ${ip.faraLegatura} of them neither pay this script nor show a spend of it in what was read (they may spend an output funded earlier) and were not used` : ''}`);
+    r.notSeen.push(`the ${ip.total - ip.citite} older transaction(s) of this script, past the cap: not needed for this label, not read`);
   }
   if (obs.unconfirmedCount) r.notSeen.push(`${obs.unconfirmedCount} unconfirmed transaction(s) ${neconf} were not used as on-chain evidence`);
   if (obs.note) r.notSeen.push(obs.note);

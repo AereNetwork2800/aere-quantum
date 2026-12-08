@@ -137,6 +137,15 @@ What never becomes `no on-chain evidence of exposure`, and is `unmeasured` with 
   revealed); and otherwise because the tool cannot check that the list is the address's whole history: the label "no on-chain
   evidence" would rest on the requester's list, not on a measurement. Read the address through an index that serves its history
   (Electrum, Esplora) to measure it;
+- an address whose history, as the target counts it (Electrum: its list; Esplora: `chain_stats.tx_count`), is longer than 2000
+  transactions. Such a history is read NEWEST FIRST, up to its newest 2000, and reading stops at the first confirmed transaction
+  that shows the key (a spend that reveals it, or for a P2TR, P2PK or bare-multisig script an output to it): that is enough for
+  `exposed`, and the verdict says `history read: the newest N of the T transactions the target lists`, with the older ones named
+  as not read. Without such evidence among them the address is `unmeasured` (`a history of T transactions exceeds the cap of
+  2000; the newest N were read and show no ...`), because only the whole history can show that no spend reveals the key. Through
+  Electrum, which serves no previous outputs, a transaction among the newest that neither pays the script nor shows a spend of it
+  (it may spend an output funded before them) is left out and counted. Changed on 2026-12-08: before, an address past the cap was
+  `unmeasured` whatever its newest transactions showed, which left the busiest addresses (an exchange's, for one) unmeasured;
 - a revealing spend that the target holds only in its mempool (public, but not on chain yet), or a spend its index counts in the
   mempool and its pages did not carry; for a P2TR, P2PK or bare-multisig script that already has an output on chain, a pending
   spend does not take that evidence away, and the label stays `exposed`. For Bitcoin Core, "on chain" means a block of the
@@ -525,6 +534,14 @@ Added on 2026-12-08 (`--eth-tx`, section n. of the proof: a transaction named by
 under that hash, the block served at its number lists it, and the key recovered from its signature gives the address; the
 inverse of each rule is planted and must turn its row red): `node proba-expunere.mjs` exit 0, 168 green, 0 red, 0 broken,
 1 unmeasured (mode 3 against a real provider, by design), 104 s.
+
+Added on 2026-12-08 in the evening (a history past the cap, read newest first; five rows of section d. with the cap lowered to 10
+through `AERE_EXPUNERE_CAP`: Esplora and Electrum, the stop at the first page that shows the key, a cap that is not a positive
+integer refused, and two reverse plantings, the behaviour before that day and the rule that keeps "no on-chain evidence" away past
+the cap): `node proba-expunere.mjs` exit 0, 173 green, 0 red, 0 broken, 1 unmeasured (mode 3, by design); in the public copy after
+`npm install --ignore-scripts`: 162 passed, 12 `NEMASURAT` (171 and 3 with the three variables below). Against a real index
+(blockstream.info, mode 2) an address with 6143 transactions and 5992 spent outputs, `unmeasured` past the cap until that day, is
+`exposed`, from the first page.
 
 ## Outside the AERE development tree
 

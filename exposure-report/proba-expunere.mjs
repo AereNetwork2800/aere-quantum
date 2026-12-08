@@ -818,6 +818,56 @@ try {
       const mB = await porneste('esplora', path.join(FIX, 'esplora.json'), ['--suprascrie', fara]); const r2 = ruleaza({ args: ['--mod', '2', '--adrese', lista, '--esplora', mB.url], tinte: mB.tinta }); mB.opreste();
       return [r1.cod === 0 && eticheta(r1.raport, adresa) === E_ && dovada(r1.raport, adresa, 'public key revealed in the scriptSig') && c1.requests >= 3 && r2.cod === 2 && nemasuratCu(r2.raport, adresa, 'served 25 confirmed transactions of the 31'), `${detaliu(r1.raport, adresa)} (${c1.requests} cereri) -> ${detaliu(r2.raport, adresa)}`];
     });
+    // d. D-729 (2026-12-08): PESTE CAP se citesc cele mai NOI tranzactii (AERE_EXPUNERE_CAP=10 aici, ca sa nu trebuiasca 2000): o cheltuire
+    // care dezvaluie cheia printre ele -> E, cu "history read: the newest ..."; numai printre cele vechi -> NEMASURAT numit, niciodata F.
+    // Masurat inainte pe lumea reala: 3JZq4atUahhuA9rLhXLMhhTo133J9rF97j (6143 de tranzactii, 5992 de iesiri cheltuite) iesea "not measured"
+    // in modul 2 numai din cauza capului. Istoric sintetic: 30 de finantari P2PKH la 100, 102, ..., 158 si cheltuirea celei mai VECHI, fie la
+    // 200 (cea mai noua, in fereastra), fie la 101 (a doua cea mai veche, in afara ferestrei: 10 pe Electrum, prima pagina de 25 pe Esplora)
+    const capSintetic = (et, noua) => {
+      const k = cheie('cap ' + et); const h = B.hash160(k.pub); const spk = p2pkhSpk(h); const adresa = b58check(0, h);
+      const fonduri = Array.from({ length: 30 }, (_, i) => ({ ...finantare(spk, `cap ${et} ${i}`), height: 100 + 2 * i }));
+      const s = { ...cheltuire(fonduri[0].id, Buffer.concat([push(SIG), push(k.pub)]), []), height: noua ? 200 : 101 };
+      const urcator = [...fonduri, s].sort((x, y) => x.height - y.height);   // ordinea serverului Electrum: de la cea mai veche
+      const stats = { address: adresa, chain_stats: { funded_txo_count: 30, funded_txo_sum: 3000000, spent_txo_count: 1, spent_txo_sum: 100000, tx_count: 31 }, mempool_stats: { funded_txo_count: 0, funded_txo_sum: 0, spent_txo_count: 0, spent_txo_sum: 0, tx_count: 0 } };
+      const fEs = path.join(T, `planta-cap-es-${et}.json`); fs.writeFileSync(fEs, JSON.stringify({ raspunsuri: { ['/address/' + adresa]: stats, ['/address/' + adresa + '/txs']: [...urcator].reverse().slice(0, 25).map(esploraTx) } }));
+      return { adresa, lista: scrieLista('sintetic-cap-' + et, [adresa]), fEs, fEl: suprascriereElectrum('planta-cap-el-' + et, spk, urcator) };
+    };
+    const ruleazaCap = async (fel, fixtura, lista, dir = AICI, env = { AERE_EXPUNERE_CAP: '10' }) => { const m = await porneste(fel, path.join(FIX, fel + '.json'), ['--suprascrie', fixtura]); const r = ruleaza({ dir, args: ['--mod', '2', '--adrese', lista, fel === 'esplora' ? '--esplora' : '--electrum', fel === 'esplora' ? m.url : m.tinta], tinte: m.tinta, env }); m.opreste(); return r; };
+    const capNoua = capSintetic('noua', true), capVeche = capSintetic('veche', false);
+    await incearca('d. D-729: PESTE CAP (cap 10, 31 de tranzactii) cheltuirea cu cheia printre cele mai NOI -> E pe Esplora si pe Electrum, cu "history read: the newest ... of the 31" in dovada si cele vechi numite in "not seen"; numai printre cele VECHI -> NEMASURAT "exceeds the cap of 10; the newest ... were read", niciodata F; aceeasi istorie VECHE fara cap (Electrum, 2000) -> E', async () => {
+      const a1 = await ruleazaCap('esplora', capNoua.fEs, capNoua.lista), a2 = await ruleazaCap('electrum', capNoua.fEl, capNoua.lista);
+      const b1 = await ruleazaCap('esplora', capVeche.fEs, capVeche.lista), b2 = await ruleazaCap('electrum', capVeche.fEl, capVeche.lista);
+      const c2 = await ruleazaCap('electrum', capVeche.fEl, capVeche.lista, AICI, {});
+      const okE = (r, n) => r.cod === 0 && eticheta(r.raport, capNoua.adresa) === E_ && dovada(r.raport, capNoua.adresa, 'public key revealed in the scriptSig') && dovada(r.raport, capNoua.adresa, `history read: the newest ${n} of the 31 transactions`) && nevazut(r.raport, capNoua.adresa, /older transaction\(s\) of this script, past the cap/);
+      const okU = (r, n) => r.cod === 2 && nemasuratCu(r.raport, capVeche.adresa, `exceeds the cap of 10; the newest ${n} were read and show no spend that reveals its key or script`);
+      return [okE(a1, 25) && okE(a2, 1) && okU(b1, 25) && okU(b2, 10) && c2.cod === 0 && eticheta(c2.raport, capVeche.adresa) === E_, `nou: esplora ${detaliu(a1.raport, capNoua.adresa)}, electrum ${detaliu(a2.raport, capNoua.adresa)} | vechi: esplora ${detaliu(b1.raport, capVeche.adresa).slice(0, 90)}, electrum ${detaliu(b2.raport, capVeche.adresa).slice(0, 90)} | vechi fara cap: ${detaliu(c2.raport, capVeche.adresa)}`];
+    });
+    await incearca('d. D-729: peste cap, Esplora se OPRESTE la prima pagina care arata cheia: cu capul 26 (peste pagina de 25) cheltuirea noua -> E fara pagina a doua (macheta nu o are); PLANTAREA INVERSA (oprirea scoasa) cere pagina a doua si iese NEMASURAT', async () => {
+      const r1 = await ruleazaCap('esplora', capNoua.fEs, capNoua.lista, AICI, { AERE_EXPUNERE_CAP: '26' });
+      const d = copie('cap-oprire'); const n = planteaza(path.join(d, 'adaptoare.mjs'), 'let opritLaDovada = trunchiat && pagina.some', 'let opritLaDovada = false && pagina.some');
+      if (n !== 1) return `tinta plantarii apare de ${n} ori`;
+      const r2 = await ruleazaCap('esplora', capNoua.fEs, capNoua.lista, d, { AERE_EXPUNERE_CAP: '26' });
+      return [r1.cod === 0 && eticheta(r1.raport, capNoua.adresa) === E_ && dovada(r1.raport, capNoua.adresa, 'history read: the newest 25 of the 31 transactions') && eticheta(r2.raport, capNoua.adresa) === U_, `cu oprire: ${detaliu(r1.raport, capNoua.adresa)} | fara oprire: ${detaliu(r2.raport, capNoua.adresa).slice(0, 110)}`];
+    });
+    await incearca('d. D-729: AERE_EXPUNERE_CAP care nu e un intreg pozitiv refuza pornirea (cod 1, niciun raport), nu devine in tacere 2000', async () => {
+      const r = await ruleazaCap('electrum', capNoua.fEl, capNoua.lista, AICI, { AERE_EXPUNERE_CAP: '1e3' });
+      return [r.cod === 1 && !r.scris && /AERE_EXPUNERE_CAP must be a positive integer/.test(r.err), `cod ${r.cod}, raport ${r.scris ? 'scris' : 'nescris'}`];
+    });
+    await incearca('d. D-729 PLANTAREA INVERSA: forma de dinainte de 8 dec (peste cap, toata adresa NEMASURAT) da NEMASURAT pe cheltuirea NOUA, si verificarea "-> E" de mai sus iese ROSIE pe ambele adaptoare', async () => {
+      const d = copie('cap-veche'); const f = path.join(d, 'adaptoare.mjs');
+      const n1 = planteaza(f, 'const trunchiat = total > CAP_TRANZACTII;', 'if (total > CAP_TRANZACTII) return { partial: `a history of ${total} transactions exceeds the cap of ${CAP_TRANZACTII}` }; const trunchiat = false;');
+      const n2 = planteaza(f, 'const trunchiat = hist.length > CAP_TRANZACTII;', 'if (hist.length > CAP_TRANZACTII) return { partial: `a history of ${hist.length} transactions exceeds the cap of ${CAP_TRANZACTII}` }; const trunchiat = false;');
+      if (n1 !== 1 || n2 !== 1) return `tinta plantarii apare de ${n1} / ${n2} ori`;
+      const r1 = await ruleazaCap('esplora', capNoua.fEs, capNoua.lista, d), r2 = await ruleazaCap('electrum', capNoua.fEl, capNoua.lista, d);
+      return [eticheta(r1.raport, capNoua.adresa) === U_ && eticheta(r2.raport, capNoua.adresa) === U_ && nemasuratCu(r1.raport, capNoua.adresa, 'a history of 31 transactions exceeds the cap of 10'), `forma veche: esplora ${detaliu(r1.raport, capNoua.adresa)} | electrum ${detaliu(r2.raport, capNoua.adresa)}`];
+    });
+    await incearca('d. D-729 PLANTAREA INVERSA: garda din clasifica.mjs scoasa da F pe istoria VECHE citita prin Electrum (care nu are numaratorile indexului care sa o mai prinda), si verificarea "-> NEMASURAT" de mai sus iese ROSIE', async () => {
+      const d = copie('cap-garda');
+      const n = planteaza(path.join(d, 'clasifica.mjs'), 'if (ip && (tipExpus ? !outs.length : !revel.length))', 'if (false && ip && (tipExpus ? !outs.length : !revel.length))');
+      if (n !== 1) return `tinta plantarii apare de ${n} ori`;
+      const r = await ruleazaCap('electrum', capVeche.fEl, capVeche.lista, d);
+      return [eticheta(r.raport, capVeche.adresa) === F_, `garda scoasa: ${detaliu(r.raport, capVeche.adresa)}`];
+    });
     // d. o cheltuire VAZUTA a unei adrese de tip hash dezvaluie, prin consens, preimaginea hash-ului: niciodata F. Cheia hibrida (06/07, valida
     // in consens) si cheia urmata de un OP_NOP se citesc (E); o cheltuire in care nu se gaseste nicio preimagine iese NEMASURAT numit
     const cazuriChei = (() => {
