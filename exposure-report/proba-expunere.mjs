@@ -79,6 +79,14 @@
 //         cu hash-ul inlocuit -> autorizatia nu e dovada (NEMASURAT cu codul gol, E numai prin designator), cu plantarea inversa ROSIE;
 //         un cuvant servit in locul hash-ului unei tranzactii, al lui eth_chainId, al r-ului unei semnaturi sau dupa cei 20 de octeti ai
 //         delegatului EIP-7702 nu ajunge necitat in raport, fiecare cu plantarea lui inversa (refuzata de poarta de limbaj)
+//      n. (2026-12-08) --eth-tx, tranzactii NUMITE de cel care cere prin hash: hash-ul e un indiciu, dovada e cheia re-derivata din
+//         semnatura. Indiciul bun (tranzactia nu e in fereastra) -> E fara niciun bloc al ferestrei citit, cu "named by the requester"
+//         in dovada; fara indiciu, aceeasi rulare e NEMASURAT (controlul); regula veche a ferestrei (copie) il face NEMASURAT. Opt
+//         indicii care nu duc la o semnatura a adresei (alt expeditor, r schimbat, hash nelistat in blocul servit, alt hash de bloc, in
+//         asteptare, dupa cap, neservit, servit cu alt hash) -> NEMASURAT numit, niciodata E, cu plantarile inverse (trei dau E pe cazul
+//         lor, doua isi pierd motivul si raman NEMASURAT prin semnatura). Pe lista intreaga etichetele raman cele asteptate si fiecare
+//         hash e cerut o data pe raport (+2 cereri; fara memoria comuna, intr-o copie, +5). Refuzurile de folosire: cod 1, nimic
+//         scris, zero cereri. Raspunsurile eth_getTransactionByHash si blocul fara tranzactii sunt DERIVATE din blocul inregistrat
 //   6. textele publicabile: fara cuvintele interzise (limbaj.mjs, singurul care le numeste, e exclus), fara nimic din operarea noastra,
 //      fara child_process / worker_threads / process.binding / lookupService / module native in sursele uneltei; fisierele uneltei neatinse
 //      de proba; copiile-frate (.expunere-planta-*, .expunere-oglinda-*) sunt ignorate de git; curatenia de la pornire sterge o copie
@@ -1642,6 +1650,103 @@ try {
         const p = await ruleazaCu(d, 'esplora', mic.es, mic.lista); rezP.push([k, !p5[k](p) && eticheta(p.raport, mic[k]) === F_, eticheta(p.raport, mic[k])]);
       }
       return [rezP.every(([, ok]) => ok), `${det} | copiile plantate: ${rezP.map(([k, , e]) => k + '=' + e.slice(0, 8)).join(' ')}`];
+    });
+    // n. --eth-tx: tranzactii NUMITE de cel care cere. Un punct JSON-RPC nu poate fi intrebat ce tranzactii a trimis o adresa, deci o
+    // tranzactie mai veche decat fereastra se gaseste numai daca cel care cere ii da hash-ul. Hash-ul e un INDICIU, nu o dovada: eticheta
+    // se sprijina numai pe cheia re-derivata din semnatura. Raspunsurile eth_getTransactionByHash si blocul fara tranzactii se DERIVA din
+    // blocul inregistrat al fixturii (prin --suprascrie); fixtura inregistrata nu se atinge. Capul fixturii NU are blocul lui cu
+    // tranzactii: o fereastra citita ar iesi "was not served with its transactions", deci un E cu fereastra 1 arata ca fereastra nu s-a citit
+    const BLOC_HEX = '0x' + ETHV.bloc.toString(16);
+    const blocPlin = ethFixR[`eth_getBlockByNumber:${JSON.stringify([BLOC_HEX, true])}`];
+    const CAP_N = Number(BigInt(CAP_ETH)); const TS_N = ethFixR[`eth_getBlockByNumber:${JSON.stringify([CAP_ETH, false])}`].timestamp;
+    const exped = ETHV.expeditor.toLowerCase(); const altii = [exped, ETHV.primitor.toLowerCase(), ETHV.autoritate7702.toLowerCase()];
+    const txExp = blocPlin.transactions.find((t) => typeof t.from === 'string' && t.from.toLowerCase() === exped);
+    const txAlt = blocPlin.transactions.find((t) => typeof t.from === 'string' && !altii.includes(t.from.toLowerCase()) && t.type !== '0x4' && E.recupereazaExpeditor(t).ok);
+    const blocFara = { ...blocPlin, transactions: blocPlin.transactions.map((t) => t.hash) };
+    const cheieTx = (h) => `eth_getTransactionByHash:${JSON.stringify([h.toLowerCase()])}`;
+    const cheieBloc = (hex) => `eth_getBlockByNumber:${JSON.stringify([hex, false])}`;
+    const capGol = { [`eth_getBlockByNumber:${JSON.stringify([CAP_ETH, true])}`]: { number: CAP_ETH, timestamp: TS_N, hash: '0x' + '55'.repeat(32), transactions: [] } };
+    const fisierTx = (nume, hashuri) => { const f = path.join(T, 'ethtx-' + nume + '.txt'); fs.writeFileSync(f, hashuri.join('\n') + '\n'); return f; };
+    const ruleazaTx = async (dir, nume, supra, hashuri, lista = [ETHV.expeditor], fereastra = '1') => {
+      const m = await porneste('eth', path.join(FIX, 'eth-rpc.json'), ['--suprascrie', fisierSupra('n-' + nume, supra)]);
+      const r = ruleaza({ dir, args: ['--mod', '2', '--adrese', scrieLista('n-' + nume, lista), '--eth-rpc', m.url, '--eth-blocks', fereastra, ...(hashuri ? ['--eth-tx', fisierTx(nume, hashuri)] : [])], tinte: m.tinta });
+      const c = m.contor(); m.opreste(); return { ...r, cereri: c.requests };
+    };
+    const PLANTA_ETH_FEREASTRA = 'if (obs.window && !(obs.scanned > 0) && !obs.sentTx && !obs.authorization) return nem(';
+    const PLANTA_ETH_CHEIE = 'return s && rec.ok && rec.address === a.address && rec.txHashMatches ?';
+    const supraBun = txExp ? { [cheieTx(txExp.hash)]: txExp, [cheieBloc(BLOC_HEX)]: blocFara } : {};
+    const bunE = (r) => r.cod === 0 && eticheta(r.raport, ETHV.expeditor) === E_ && dovada(r.raport, ETHV.expeditor, 'public key recovered from the signature of transaction ' + ETHV.tx) && dovada(r.raport, ETHV.expeditor, 'named by the requester and read by its hash') && dovada(r.raport, ETHV.expeditor, 'as served by the endpoint lists it');
+    await incearca('n. --eth-tx: tranzactia expeditorului NUMITA prin hash (nu e in fereastra: fereastra 1 = capul, al carui bloc cu tranzactii fixtura nu il are) -> E prin cheia recuperata din semnatura, cu "named by the requester" in dovada si nota adaptorului in raport; FARA indiciu, aceeasi rulare iese NEMASURAT (fereastra ceruta, blocul capului neservit de macheta): controlul; cu REGULA VECHE a ferestrei (copie: "niciun bloc citit = nemasurat" si cu semnatura in mana) indiciul bun iese NEMASURAT', async () => {
+      if (!txExp || !txAlt) return 'blocul fixturii nu are tranzactia expeditorului si una a altui expeditor';
+      const r1 = await ruleazaTx(AICI, 'bun', supraBun, [txExp.hash]);
+      const r0 = await ruleazaTx(AICI, 'fara', supraBun, null);
+      const control = r0.cod === 2 && eticheta(r0.raport, ETHV.expeditor) === U_ && nemasuratCu(r0.raport, ETHV.expeditor, 'eth_getBlockByNumber');
+      const nota = JSON.stringify(r1.raport || {}).includes('were named with --eth-tx') && r1.md.includes('were named with --eth-tx');
+      if (!(bunE(r1) && control && nota)) return [false, `cu indiciu: ${detaliu(r1.raport, ETHV.expeditor).slice(0, 60)} (cod ${r1.cod}) ${r1.err.slice(0, 80)} | fara: ${detaliu(r0.raport, ETHV.expeditor).slice(0, 80)} | nota: ${nota}`];
+      const d = copie('n-fereastra'); const n = planteaza(path.join(d, 'clasifica.mjs'), PLANTA_ETH_FEREASTRA, 'if (obs.window && !(obs.scanned > 0)) return nem(');
+      if (n !== 1) return `tinta plantarii apare de ${n} ori`;
+      const p = await ruleazaTx(d, 'bun-p', supraBun, [txExp.hash]);
+      return [!bunE(p) && nemasuratCu(p.raport, ETHV.expeditor, 'no block was read'), `cu indiciu: E (cod ${r1.cod}, ${r1.cereri} cereri la macheta); fara indiciu: NEMASURAT (blocul capului cerut si neservit); regula veche a ferestrei: ${detaliu(p.raport, ETHV.expeditor).slice(0, 44)}`];
+    });
+    await incearca('n. --eth-tx: un hash e un INDICIU, nu o dovada. Opt indicii care nu duc la o semnatura a adresei (tranzactia ALTUI expeditor; semnatura cu un bit schimbat in r; hash-ul NELISTAT in blocul servit la numarul lui; alt hash de bloc decat al blocului servit; tranzactie in ASTEPTARE; tranzactie minata DUPA capul judecat; hash pe care punctul nu il serveste; o tranzactie servita cu ALT hash decat cel cerut) lasa adresa NEMASURAT numit (cod 2), niciodata E; PLANTARILE INVERSE (eticheta pe o tranzactie numita fara cheia recuperata; fara cerinta ca blocul sa listeze hash-ul; fara cerinta "la cap sau sub el") dau E pe cazul lor, iar fara filtrul expeditorului si fara egalitatea cu hash-ul cerut cazurile lor isi pierd motivul (raman NEMASURAT prin semnatura, al doilea strat)', async () => {
+      if (!txExp || !txAlt) return 'blocul fixturii nu are tranzactia expeditorului si una a altui expeditor';
+      const flip = (hex) => '0x' + (BigInt(hex) ^ 1n).toString(16);
+      const DUPA = '0x' + (CAP_N + 5).toString(16); const HB = '0x' + '77'.repeat(32);
+      const NICIUNA = ', none usable as a mined transaction of this address';
+      const cazuri = [
+        { nume: 'alt-expeditor', supra: { [cheieTx(txAlt.hash)]: txAlt, [cheieBloc(BLOC_HEX)]: blocFara, ...capGol }, hashuri: [txAlt.hash], fragment: 'of 1 transaction hash(es) named by the requester, 1 were served by the endpoint' + NICIUNA },
+        { nume: 'semnatura', supra: { [cheieTx(txExp.hash)]: { ...txExp, r: flip(txExp.r) }, [cheieBloc(BLOC_HEX)]: blocFara, ...capGol }, hashuri: [txExp.hash], fragment: 'could not be re-derived here' },
+        { nume: 'nelistat', supra: { [cheieTx(txExp.hash)]: txExp, [cheieBloc(BLOC_HEX)]: { ...blocFara, transactions: blocFara.transactions.filter((h) => h !== txExp.hash) }, ...capGol }, hashuri: [txExp.hash], fragment: '1 of them not listed in the block the endpoint serves at its number' + NICIUNA },
+        { nume: 'alt-bloc', supra: { [cheieTx(txExp.hash)]: { ...txExp, blockHash: HB }, [cheieBloc(BLOC_HEX)]: blocFara, ...capGol }, hashuri: [txExp.hash], fragment: '1 of them not listed in the block the endpoint serves at its number' + NICIUNA },
+        { nume: 'asteptare', supra: { [cheieTx(txExp.hash)]: { ...txExp, blockNumber: null, blockHash: null }, ...capGol }, hashuri: [txExp.hash], fragment: '1 were served by the endpoint' + NICIUNA },
+        { nume: 'dupa-cap', supra: { [cheieTx(txExp.hash)]: { ...txExp, blockNumber: DUPA, blockHash: HB }, [cheieBloc(DUPA)]: { number: DUPA, hash: HB, transactions: [txExp.hash] }, ...capGol }, hashuri: [txExp.hash], fragment: '1 were served by the endpoint' + NICIUNA },
+        { nume: 'neservit', supra: { [cheieTx(txExp.hash)]: null, ...capGol }, hashuri: [txExp.hash], fragment: 'of 1 transaction hash(es) named by the requester, 0 were served by the endpoint' + NICIUNA },
+        { nume: 'alt-hash', supra: { [cheieTx(txExp.hash)]: { ...txExp, hash: txAlt.hash }, [cheieBloc(BLOC_HEX)]: blocFara, ...capGol }, hashuri: [txExp.hash], fragment: '1 were served by the endpoint' + NICIUNA },
+      ];
+      const rez = [];
+      for (const c of cazuri) { const r = await ruleazaTx(AICI, c.nume, c.supra, c.hashuri); rez.push([c.nume, r.cod === 2 && eticheta(r.raport, ETHV.expeditor) === U_ && nemasuratCu(r.raport, ETHV.expeditor, c.fragment), detaliu(r.raport, ETHV.expeditor) + ' ' + r.err.slice(0, 60)]); }
+      if (!rez.every(([, ok]) => ok)) return [false, rez.filter(([, ok]) => !ok).map(([k, , d]) => `${k}: ${d.slice(0, 170)}`).join(' | ')];
+      const plante = [
+        { nume: 'n-semnatura', fisier: 'clasifica.mjs', vechi: PLANTA_ETH_CHEIE, nou: 'return s && (s.fromRequesterList || (rec.ok && rec.address === a.address && rec.txHashMatches)) ?', caz: 'semnatura', cere: (r) => eticheta(r.raport, ETHV.expeditor) === E_ },
+        { nume: 'n-listat', fisier: 'adaptoare.mjs', vechi: 'if (!listat) { obs.txNotInBlock++; continue; }', nou: 'if (false) { obs.txNotInBlock++; continue; }', caz: 'nelistat', cere: (r) => eticheta(r.raport, ETHV.expeditor) === E_ },
+        { nume: 'n-cap', fisier: 'adaptoare.mjs', vechi: 'if (nb === null || nb > BigInt(varf)) continue;', nou: 'if (nb === null) continue;', caz: 'dupa-cap', cere: (r) => eticheta(r.raport, ETHV.expeditor) === E_ },
+        { nume: 'n-expeditor', fisier: 'adaptoare.mjs', vechi: "if (typeof numita.from !== 'string' || numita.from.toLowerCase() !== a.address) continue;", nou: '', caz: 'alt-expeditor', cere: (r, c) => eticheta(r.raport, ETHV.expeditor) === U_ && !nemasuratCu(r.raport, ETHV.expeditor, c.fragment) },
+        { nume: 'n-hash', fisier: 'adaptoare.mjs', vechi: "if (typeof numita.hash !== 'string' || numita.hash.toLowerCase() !== h) continue;", nou: '', caz: 'alt-hash', cere: (r, c) => eticheta(r.raport, ETHV.expeditor) === U_ && !nemasuratCu(r.raport, ETHV.expeditor, c.fragment) },
+      ];
+      const rezP = [];
+      for (const p of plante) {
+        const d = copie(p.nume); const n = planteaza(path.join(d, p.fisier), p.vechi, p.nou);
+        if (n !== 1) return `tinta plantarii ${p.nume} apare de ${n} ori`;
+        const c = cazuri.find((x) => x.nume === p.caz); const r = await ruleazaTx(d, c.nume + '-p', c.supra, c.hashuri);
+        rezP.push([p.nume, p.cere(r, c), eticheta(r.raport, ETHV.expeditor)]);
+      }
+      return [rezP.every(([, ok]) => ok), `${rez.length} indicii fara semnatura a adresei: toate NEMASURAT numit; copiile plantate: ${rezP.map(([k, ok, e]) => `${k}=${String(e).slice(0, 10)}${ok ? '' : ' (NEPRINS)'}`).join(' ')}`];
+    });
+    await incearca('n. --eth-tx pe lista intreaga (cei 4 vectori, fereastra = blocul fixturii, doua hash-uri date: al expeditorului si al altcuiva): etichetele sunt cele asteptate, expeditorul e expus prin tranzactia NUMITA, contractul si contul fara iesiri raman F, autoritatea EIP-7702 ramane E prin fereastra; fiecare hash e cerut O DATA pentru tot raportul (+2 cereri la macheta fata de rularea fara hash-uri); PLANTAREA INVERSA (fara memoria comuna) cere mai multe', async () => {
+      if (!txExp || !txAlt) return 'blocul fixturii nu are tranzactia expeditorului si una a altui expeditor';
+      const supra = { [cheieTx(txExp.hash)]: txExp, [cheieTx(txAlt.hash)]: txAlt, [cheieBloc(BLOC_HEX)]: blocFara };
+      const LISTA4 = vectori.filter((v) => v.startsWith('0x')); const FER = `${ETHV.bloc}..${ETHV.bloc}`;
+      const r1 = await ruleazaTx(AICI, 'lista', supra, [txExp.hash, txAlt.hash], LISTA4, FER);
+      const r0 = await ruleazaTx(AICI, 'lista-fara', supra, null, LISTA4, FER);
+      const c = compara(r1.raport, ASTEPT_ETH);
+      const numit = dovada(r1.raport, ETHV.expeditor, 'named by the requester') && !dovada(r0.raport, ETHV.expeditor, 'named by the requester') && compara(r0.raport, ASTEPT_ETH).ok;
+      const dif = r1.cereri - r0.cereri;
+      if (!(c.ok && numit && dif === 2)) return [false, `${c.rele} | numit: ${numit} | cereri: ${r1.cereri} - ${r0.cereri} = ${dif} (asteptat 2)`];
+      const d = copie('n-memorie'); const n = planteaza(path.join(d, 'adaptoare.mjs'), "if (!cache.has(h)) cache.set(h, await rpc('eth_getTransactionByHash', [h]));", "cache.set(h, await rpc('eth_getTransactionByHash', [h]));");
+      if (n !== 1) return `tinta plantarii apare de ${n} ori`;
+      const p = await ruleazaTx(d, 'lista-p', supra, [txExp.hash, txAlt.hash], LISTA4, FER);
+      return [p.cereri - r0.cereri > 2, `4 etichete neschimbate; cu doua hash-uri date: +${dif} cereri fata de fara; fara memoria comuna (copie): +${p.cereri - r0.cereri}`];
+    });
+    await incearca('n. --eth-tx: refuzuri de folosire, fiecare cu cod 1, nimic scris si ZERO cereri la tinta: cu alt adaptor decat --eth-rpc; o linie care nu e un hash (0x si 64 de cifre hexa); un fisier care nu se poate citi', async () => {
+      if (!txExp) return 'blocul fixturii nu are tranzactia expeditorului';
+      const fRau = path.join(T, 'ethtx-rau.txt'); fs.writeFileSync(fRau, txExp.hash.slice(0, 40) + '\n');
+      const a = ruleaza({ args: ['--mod', '2', '--adrese', scrieLista('n-refuz-a', [ETHV.expeditor]), '--esplora', 'http://127.0.0.1:9', '--eth-tx', fisierTx('refuz', [txExp.hash])] });
+      const m = await porneste('eth', path.join(FIX, 'eth-rpc.json'));
+      const b = ruleaza({ args: ['--mod', '2', '--adrese', scrieLista('n-refuz-b', [ETHV.expeditor]), '--eth-rpc', m.url, '--eth-tx', fRau], tinte: m.tinta });
+      const c = ruleaza({ args: ['--mod', '2', '--adrese', scrieLista('n-refuz-c', [ETHV.expeditor]), '--eth-rpc', m.url, '--eth-tx', path.join(T, 'ethtx-nu-exista.txt')], tinte: m.tinta });
+      const cereri = m.contor().requests; m.opreste();
+      const ok = [a, b, c].every((r) => r.cod === 1 && !r.scris) && /--eth-tx belongs to --eth-rpc/.test(a.err) && /every line of --eth-tx must be a transaction hash/.test(b.err) && /the --eth-tx file cannot be read/.test(c.err) && cereri === 0;
+      return [ok, `coduri ${a.cod}/${b.cod}/${c.cod}; scris ${a.scris}/${b.scris}/${c.scris}; cereri la macheta: ${cereri} | ${a.err.slice(0, 50)} | ${b.err.slice(0, 50)} | ${c.err.slice(0, 50)}`];
     });
   });
 

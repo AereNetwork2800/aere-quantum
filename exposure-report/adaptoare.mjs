@@ -31,7 +31,10 @@
 //              number, which must hash to the code hash proven (stareLaCap); nothing is read at 'latest'. Then eth_getBlockByNumber with
 //              transactions over a window of blocks to FIND a transaction sent by the address; the sender's key is re-derived from its
 //              signature here. The head is judged against the report date (see clasifica.mjs); the head block itself is the endpoint's
-//              answer, not checked against the consensus of the chain (README, NOT measured).
+//              answer, not checked against the consensus of the chain (README, NOT measured). With transaction hashes named by the
+//              requester (--eth-tx), each is read by its hash BEFORE the window (eth_getTransactionByHash, then the block at its
+//              number without transactions, which must list it): the hash is a hint, the evidence is the key re-derived from the
+//              signature, and the window is read only for what the named transactions did not give.
 // Electrum and Esplora read the CHAIN the target serves (its genesis block, and on mainnet its block at a checkpoint height) and its TIP
 // before the history (its height and its 80-byte header; clasifica.mjs judges the chain against the address's network and the checkpoint,
 // the header against that chain's proof-of-work limit, and the header time against the report date), and every Bitcoin adapter reads the
@@ -601,7 +604,40 @@ export async function ethRpc(a, o) {
     if (code !== '0x' && !E.esteDelegare7702(code)) { obs.requests = cereri; return obs; }
     const [w0, w1] = fereastraBlocuri(o.ethBlocks, varf); obs.window = [w0, w1];
     const delegat = E.esteDelegare7702(code);
-    for (let n = w1; n >= w0; n--) {
+    // TRANSACTIONS NAMED BY THE REQUESTER (o.ethTx, --eth-tx): an endpoint cannot be asked which transactions an address sent, so a
+    // transaction older than the window is found only when the requester names it. A hash is a HINT, never evidence: the transaction is
+    // read by its hash, it must be mined at or below the head judged, the block the endpoint serves at its number must list that hash
+    // and carry its block hash, and the label rests only on the key re-derived from its signature (clasifica.mjs, as for a transaction
+    // found in the window). A hash the endpoint does not serve, a transaction of another sender, a pending one, or one its block does
+    // not list changes nothing. Each hash is read once per report (o.cacheEthTx, shared by every address).
+    // Only a hash in its own form (0x + 64 hex digits) is asked for, and the hash written in the report is the one ASKED, which the
+    // served transaction must carry: nothing the endpoint serves in place of a hash reaches the report through this path.
+    const date = [...new Set((Array.isArray(o.ethTx) ? o.ethTx : []).filter((h) => typeof h === 'string' && HASH_ETH.test(h)).map((h) => h.toLowerCase()))];
+    if (date.length) {
+      const cache = o.cacheEthTx instanceof Map ? o.cacheEthTx : new Map();
+      obs.txGiven = date.length; obs.txRead = 0; obs.txNotInBlock = 0;
+      for (const h of date) {
+        if (!cache.has(h)) cache.set(h, await rpc('eth_getTransactionByHash', [h]));
+        const numita = cache.get(h);
+        if (!numita || typeof numita !== 'object' || Array.isArray(numita)) continue;
+        obs.txRead++;
+        if (typeof numita.hash !== 'string' || numita.hash.toLowerCase() !== h) continue;
+        if (typeof numita.from !== 'string' || numita.from.toLowerCase() !== a.address) continue;
+        const nb = cantitate(numita.blockNumber);
+        if (nb === null || nb > BigInt(varf)) continue;
+        const n = Number(nb);
+        const bloc = await rpc('eth_getBlockByNumber', ['0x' + n.toString(16), false]);
+        const listat = !!bloc && typeof bloc === 'object' && cantitate(bloc.number) === nb && Array.isArray(bloc.transactions)
+          && bloc.transactions.some((x) => typeof x === 'string' && x.toLowerCase() === h)
+          && typeof bloc.hash === 'string' && typeof numita.blockHash === 'string' && bloc.hash.toLowerCase() === numita.blockHash.toLowerCase();
+        if (!listat) { obs.txNotInBlock++; continue; }
+        obs.sentTx = { hash: h, block: n, type: typeof numita.type === 'string' ? numita.type : '0x0', recovered: E.recupereazaExpeditor(numita), fromRequesterList: true };
+        break;
+      }
+    }
+    // the window is read only for what the named transactions did not give: a delegated account still wants its authorization
+    const destul = () => (delegat ? (obs.sentTx && obs.authorization) : (obs.sentTx || obs.authorization));
+    for (let n = w1; n >= w0 && !destul(); n--) {
       const bloc = await rpc('eth_getBlockByNumber', ['0x' + n.toString(16), true]); obs.scanned++;
       if (!bloc || !Array.isArray(bloc.transactions)) return { ...obs, partial: `block ${n} was not served with its transactions` };
       // the hash the endpoint gives is the report's text only in its own form (0x + 64 hex digits); anything else is quoted as served
@@ -620,7 +656,7 @@ export async function ethRpc(a, o) {
       }
       // stop when what the classification needs is in hand: a delegated account wants its authorization too; any other account stops at
       // the first signature of its key (a sent transaction, or an authorization)
-      if (delegat ? (obs.sentTx && obs.authorization) : (obs.sentTx || obs.authorization)) break;
+      if (destul()) break;
     }
     obs.requests = cereri;
     return obs;

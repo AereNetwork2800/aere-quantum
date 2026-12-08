@@ -5,7 +5,7 @@
 //
 //   mode 1  offline: by script / address type only. Reads no chain data, opens no connection. Cannot see spends.
 //   mode 2  with the client's OWN node or index, through one adapter: --electrum host:port | --esplora url | --bitcoind url
-//           [--txids file] | --eth-rpc url [--eth-blocks N|a..b]. Connections go only to that declared target.
+//           [--txids file] | --eth-rpc url [--eth-blocks N|a..b] [--eth-tx file]. Connections go only to that declared target.
 //   mode 3  with a THIRD-PARTY provider: the same adapters, only with --consimtamant-tert "<the written consent>"; the target must
 //           be a public service (a private or loopback target is refused) and the addresses are sent to it.
 // Every address gets exactly one of two labels, "exposed (on-chain evidence)" or "no on-chain evidence of exposure", or the state
@@ -60,7 +60,7 @@ function argumente(argv) {
     const val = (k) => { if (i + 1 >= argv.length) throw new Refuz('usage', `${k} needs a value`); return argv[++i]; };
     if (t === '--mod') o.mod = val(t); else if (t === '--adrese') o.adrese = val(t); else if (t === '--iesire') o.iesire = val(t);
     else if (t === '--electrum') o.electrum = val(t); else if (t === '--esplora') o.esplora = val(t); else if (t === '--bitcoind') o.bitcoind = val(t); else if (t === '--eth-rpc') o['eth-rpc'] = val(t);
-    else if (t === '--eth-blocks') o.ethBlocks = val(t); else if (t === '--txids') o.txids = val(t);
+    else if (t === '--eth-blocks') o.ethBlocks = val(t); else if (t === '--txids') o.txids = val(t); else if (t === '--eth-tx') o.ethTx = val(t);
     else if (t === '--consimtamant-tert') o.consimtamant = val(t); else if (t === '--data') o.data = val(t); else if (t === '--subiect') o.subiect = val(t);
     else if (t === '--xpub-partajat') o.xpub = val(t); else if (t === '--semnaturi-offchain') o.offchain = val(t); else if (t === '--alte-lanturi') o.alteLanturi = val(t);
     else if (t === '--cnsa') o.cnsa = true; else if (t === '--json') o.json = true; else if (t === '--help' || t === '-h') o.help = true;
@@ -69,7 +69,7 @@ function argumente(argv) {
   return o;
 }
 const USAGE = `usage: node raport.mjs --mod 1|2|3 --adrese <file> --iesire <dir>
-       [--electrum host:port | --esplora <url> | --bitcoind <url> [--txids <file>] | --eth-rpc <url> [--eth-blocks N|a..b]]
+       [--electrum host:port | --esplora <url> | --bitcoind <url> [--txids <file>] | --eth-rpc <url> [--eth-blocks N|a..b] [--eth-tx <file>]]
        [--consimtamant-tert "<written consent>"] [--data YYYY-MM-DD] [--subiect <label>] [--xpub-partajat da|nu|necunoscut]
        [--semnaturi-offchain da|nu|necunoscut] [--alte-lanturi da|nu|necunoscut] [--cnsa] [--json]`;
 
@@ -210,6 +210,17 @@ async function main() {
     txids = [...new Set(text.split(/\r?\n/).map((l) => l.replace(/#.*$/, '').trim().toLowerCase()).filter(Boolean))];
     if (txids.some((x) => !/^[0-9a-f]{64}$/.test(x))) throw new Refuz('input', 'every line of --txids must be a 64-hex transaction id');
   }
+  // --eth-tx: transaction hashes the requester names for the Ethereum accounts of the list (one per line). A hash is a hint: the
+  // adapter reads it from the endpoint and the label rests only on the key re-derived from the signature (adaptoare.mjs, ethRpc)
+  let ethTx = [];
+  if (o.ethTx) {
+    if (fel !== 'eth-rpc') throw new Refuz('usage', '--eth-tx belongs to --eth-rpc');
+    let text; try { text = fs.readFileSync(o.ethTx, 'utf8'); } catch { throw new Refuz('input', 'the --eth-tx file cannot be read'); }
+    ethTx = [...new Set(text.split(/\r?\n/).map((l) => l.replace(/#.*$/, '').trim().toLowerCase()).filter(Boolean))];
+    if (ethTx.some((x) => !/^0x[0-9a-f]{64}$/.test(x))) throw new Refuz('input', 'every line of --eth-tx must be a transaction hash: 0x and 64 hex digits');
+    if (ethTx.length > 1000) throw new Refuz('input', '--eth-tx takes at most 1000 transaction hashes');
+  }
+  const cacheEthTx = new Map();
   const subject = o.subiect ? String(o.subiect).slice(0, 120) : 'addresses:' + crypto.createHash('sha256').update(lines.slice().sort().join('\n'), 'utf8').digest('hex').slice(0, 16);
 
   const rezultate = []; const adapterNotes = []; const serverSeen = new Set();
@@ -232,7 +243,7 @@ async function main() {
       if (mode === 1) { rezultate.push(C.clasificaEthOffline(a)); continue; }
       if (a.error) { rezultate.push(C.clasificaEthObservat(a, null, mode)); continue; }
       if (fel !== 'eth-rpc') { rezultate.push({ input: line, chain: 'ethereum', address: a.address, checksum: a.checksum, mode, evidence: [], notSeen: [], label: null, unmeasured: `not measured: an Ethereum address needs --eth-rpc, the data source given is ${fel}` }); continue; }
-      const obs = await ADAPTOARE['eth-rpc'](a, { target: o[fel], mode, lookup, ethBlocks: o.ethBlocks });
+      const obs = await ADAPTOARE['eth-rpc'](a, { target: o[fel], mode, lookup, ethBlocks: o.ethBlocks, ethTx, cacheEthTx });
       rezultate.push(C.clasificaEthObservat(a, obs, mode, ctx));
     } else {
       const t = decodeazaIntrareBitcoin(line);
@@ -244,6 +255,7 @@ async function main() {
       rezultate.push(C.clasificaBitcoinObservat(t, obs, mode, ctx));
     }
   }
+  if (ethTx.length) adapterNotes.push(`Ethereum JSON-RPC: ${ethTx.length} transaction hash(es) were named with --eth-tx; ${[...cacheEthTx.values()].filter((x) => x && typeof x === 'object').length} of the ${cacheEthTx.size} asked for were served by the endpoint (each asked once, and only for an account without contract code). A named hash is a hint: an address is "exposed" through it only by the key re-derived from the signature of the transaction`);
   const raport = construiesteRaport({ mode, date, subject, target, consent: mode === 3 ? o.consimtamant.trim() : null, declarations, cnsa: !!o.cnsa, rezultate, adapterNotes });
   const evidenta = sha256Canonic(raport);
   const plic = buildProof('compliance', { subject, policy: VERSIUNE, result: raport.summary.verdict, evidenceHash: evidenta, createdAt: date + 'T00:00:00Z' });

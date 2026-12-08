@@ -380,7 +380,12 @@ function clasificaEthUna(a, obs, mode) {
   const nonce = obs.nonce === undefined || obs.nonce === null ? null : Number(BigInt(obs.nonce));
   const [w0, w1] = obs.window || [null, null];
   const fereastra = obs.window ? `blocks ${w0}..${w1} (${obs.scanned} block(s) read)` : 'no block read';
-  const cheieDinTx = () => { const s = obs.sentTx, rec = (s && s.recovered) || {}; return s && rec.ok && rec.address === a.address && rec.txHashMatches ? `public key recovered from the signature of transaction ${s.hash} in block ${s.block}${chain} (type 0x${Number(s.type || 0).toString(16)}); keccak256 of that key gives this address; the transaction hash re-derived from the served fields matches` : null; };
+  // a transaction named by the requester (adaptoare.mjs, o.ethTx) is evidence exactly as one found in the window is: through the key
+  // re-derived from its signature. The line says how it was reached, since no block of the window was read for it
+  const numita = () => (obs.sentTx && obs.sentTx.fromRequesterList ? `; the transaction was named by the requester and read by its hash (eth_getTransactionByHash), and block ${obs.sentTx.block} as served by the endpoint lists it` : '');
+  const cheieDinTx = () => { const s = obs.sentTx, rec = (s && s.recovered) || {}; return s && rec.ok && rec.address === a.address && rec.txHashMatches ? `public key recovered from the signature of transaction ${s.hash} in block ${s.block}${chain} (type 0x${Number(s.type || 0).toString(16)}); keccak256 of that key gives this address; the transaction hash re-derived from the served fields matches${numita()}` : null; };
+  // what became of the hashes the requester named, for the lines that say why nothing was found
+  const date = obs.txGiven ? `; of ${obs.txGiven} transaction hash(es) named by the requester, ${obs.txRead} were served by the endpoint${obs.txNotInBlock ? `, ${obs.txNotInBlock} of them not listed in the block the endpoint serves at its number` : ''}, none usable as a mined transaction of this address` : '';
   // an authorization counts only when the transaction that carries it hashes to the hash the endpoint gives (re-derived from its fields)
   const autorizare = () => (obs.authorization && obs.authorization.txHashMatches ? `authorization signed by this account in transaction ${obs.authorization.hash} (block ${obs.authorization.block}, authorization ${obs.authorization.index}, delegate ${obs.authorization.delegate}): the authority recovered from the authorization's signature is this address; the transaction hash re-derived from the served fields matches` : null);
   const autorizareNepotrivita = () => (obs.authorization && !obs.authorization.txHashMatches ? `the endpoint serves an authorization signed by this account in transaction ${obs.authorization.hash} (block ${obs.authorization.block}), but the served fields of that transaction do not hash to that hash; not used as evidence` : null);
@@ -403,8 +408,9 @@ function clasificaEthUna(a, obs, mode) {
     r.notSeen.push(ALTE_LANTURI_ETH(obs.chainId));
     return r;
   }
-  // a window in which no block was read measured nothing: a label on the nonce alone would rest on what this tool calls "not evidence"
-  if (obs.window && !(obs.scanned > 0)) return nem(r, `not measured: no block was read in ${fereastra}; the window must cover at least one block at or below the head ${obs.blockNumber}`);
+  // a window in which no block was read measured nothing: a label on the nonce alone would rest on what this tool calls "not evidence".
+  // A signature in hand (a transaction named by the requester, read by its hash) is evidence without the window, which is then not read
+  if (obs.window && !(obs.scanned > 0) && !obs.sentTx && !obs.authorization) return nem(r, `not measured: no block was read in ${fereastra}; the window must cover at least one block at or below the head ${obs.blockNumber}`);
   if (obs.sentTx) {
     const tx = cheieDinTx();
     if (tx) { r.label = ETICHETA.EXPUSA; r.evidence.push(tx); if (nonce !== null) r.evidence.push(`nonce ${nonce} at head block ${obs.blockNumber}, proven under its state root (eth_getProof)`); return r; }
@@ -419,7 +425,7 @@ function clasificaEthUna(a, obs, mode) {
     return r;
   }
   if (nonce === null) return nem(r, 'not measured: no nonce was proven for this account');
-  if (nonce > 0) return nem(r, `not measured: the account proof at head block ${obs.blockNumber} gives nonce ${nonce} (transactions sent), but no transaction or authorization of this address was found in ${fereastra}; widen --eth-blocks to the block of a known transaction`);
+  if (nonce > 0) return nem(r, `not measured: the account proof at head block ${obs.blockNumber} gives nonce ${nonce} (transactions sent), but no transaction or authorization of this address was found in ${fereastra}${date}; widen --eth-blocks to the block of a known transaction, or name one of its transactions by hash (--eth-tx)`);
   r.label = ETICHETA.FARA_DOVADA;
   r.evidence.push(`externally owned account${chain}: no code and nonce 0 at head block ${obs.blockNumber}, both proven under its state root (eth_getProof: every node of the proof checked by its hash from that root); no transaction sent and no EIP-7702 authorization signed by this address in ${fereastra}`);
   r.notSeen.push(`transactions and authorizations in blocks outside ${w0}..${w1}`);

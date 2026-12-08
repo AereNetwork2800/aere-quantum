@@ -13,6 +13,7 @@ node raport.mjs --mod 2 --adrese addresses.txt --electrum 127.0.0.1:50001 --iesi
 node raport.mjs --mod 2 --adrese addresses.txt --esplora http://127.0.0.1:3000 --iesire out/
 node raport.mjs --mod 2 --adrese addresses.txt --bitcoind http://127.0.0.1:8332 --txids ids.txt --iesire out/
 node raport.mjs --mod 2 --adrese addresses.txt --eth-rpc http://127.0.0.1:8545 --eth-blocks 20000000..20000500 --iesire out/
+node raport.mjs --mod 2 --adrese addresses.txt --eth-rpc http://127.0.0.1:8545 --eth-tx hashes.txt --iesire out/
 node raport.mjs --mod 3 --adrese addresses.txt --esplora https://example-provider.invalid --consimtamant-tert "written consent" --iesire out/
 ```
 
@@ -90,8 +91,21 @@ Every "revealed" statement is computed by the tool from the bytes the target ser
 For Ethereum, the nonce and the code of an account are read only at the head block the verdict names, from an account proof
 (`eth_getProof`) under the state root of that block, and the code must hash to the code hash proven (below, "The head of an
 Ethereum endpoint"); nothing is read at `latest`. A nonce above zero with no transaction or authorization found in the searched
-blocks gives `unmeasured`, with the advice to widen `--eth-blocks`; a window that would read no block (it starts after the head)
-is refused. Every Ethereum verdict names the head block the endpoint served and its time.
+blocks gives `unmeasured`, with the advice to widen `--eth-blocks` or to name one of its transactions with `--eth-tx`; a window
+that would read no block (it starts after the head) is refused. Every Ethereum verdict names the head block the endpoint served and
+its time.
+
+`--eth-tx <file>` (2026-12-08) names transaction hashes, one per line, for the Ethereum accounts of the list. An endpoint cannot be
+asked which transactions an address sent, so a transaction older than the window is found only when the requester names it, as
+`--txids` does for Bitcoin Core. A named hash is a hint, not evidence. The transaction is read by that hash
+(`eth_getTransactionByHash`); it must carry the hash asked for, be mined at or below the head judged, and be listed, under its
+block hash, in the block the endpoint serves at its number (read without transactions). The label then rests on the key re-derived
+from its signature, exactly as for a transaction found in the window, and the evidence line says that the transaction was named by
+the requester and read by its hash. The window is read only for what the named transactions did not give. A hash the endpoint does
+not serve, a transaction of another sender, a pending one, one mined after the head, one served under another hash or one its
+block does not list changes no label, and the reason of an account left `unmeasured` counts them. Each hash is asked once per
+report, and only for an account without contract code. The hash written in the report is the one asked for, never a text served in
+its place.
 
 What gets NO label at all, `exposed` or not, and is `unmeasured` with its reason (README sections below):
 
@@ -506,6 +520,11 @@ still prints "no on-chain evidence" in THAT harness only because its mock answer
 Bitcoin's headers and checkpoint with a foreign history, which is the lying index named under Limits (the history is not checked
 against the headers with Merkle proofs), not an honest fork, whose block at that height is its own (case m.2, `unmeasured`) or whose
 chain ends below 967680 (m.3, `unmeasured`).
+
+Added on 2026-12-08 (`--eth-tx`, section n. of the proof: a transaction named by its hash counts only when the endpoint serves it
+under that hash, the block served at its number lists it, and the key recovered from its signature gives the address; the
+inverse of each rule is planted and must turn its row red): `node proba-expunere.mjs` exit 0, 168 green, 0 red, 0 broken,
+1 unmeasured (mode 3 against a real provider, by design), 104 s.
 
 ## Outside the AERE development tree
 
