@@ -1,0 +1,208 @@
+# osv-scanner.toml (2026-12-19): the manifests in this folder are TEST FIXTURES. The crypto-inventory tests (test/proba.mjs) scan
+# them to check that each manifest format yields the declared libraries; nothing in this repository depends on them, and the
+# versions they name are chosen as examples, not used. A vulnerability scanner that reads this folder reports the advisories of
+# those example versions; they are listed here one by one, so that a real dependency elsewhere is never covered by this file.
+
+[[IgnoredVulns]]
+id = "GHSA-537c-gmf6-5ccf"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GHSA-574f-3g2m-x479"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GHSA-9pwp-9qqc-pr26"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GHSA-c3fc-8qff-9hwx"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GHSA-p93r-85wp-75v3"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GHSA-pxh4-856f-4h89"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GHSA-qp49-qgx5-5m26"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GHSA-x527-x647-q7gg"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2025-4116"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2025-4134"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2025-4135"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-4550"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5005"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5006"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5013"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5014"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5015"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5016"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5017"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5018"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5019"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5020"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5021"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5033"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5932"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-5970"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-6303"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-6354"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-6355"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "GO-2026-6629"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2025-183"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-120"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-1284"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-175"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-177"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-178"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-179"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-1872"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-2141"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-2275"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-35"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-3553"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-3554"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4140"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4141"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4144"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4145"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4147"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4148"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4149"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4183"
+reason = "Test fixture only: an example manifest scanned by the crypto-inventory tests, not a dependency of this repository."
