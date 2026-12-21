@@ -84,7 +84,7 @@ Go 1.26.5; Node earlier): a client offering only the hybrid group is accepted, a
     import { complianceReport, verifyReport } from './raport-conformitate.mjs';
     const { report, envelope, evidenceHash } = complianceReport({ plan, organization, date: '2026-09-28', risk: 'high', cnsa: true, cnsaCategories });
 
-For every action: which regimes apply (NIST IR 8547 initial public draft; the EU coordinated roadmap of 2025-06-23; optionally
+For every action: which regimes apply (NIST IR 8547, final, October 2026; the EU coordinated roadmap of 2025-06-23; optionally
 CNSA 2.0), each deadline and the days left on the report's date, and whether the asset is exposed today (key exchange: yes;
 signature: no; a key of unknown use: not known). Each regime carries its source, the source's date and the date it was read; CNSA 2.0
 is read from secondary sources, and says so. An action the report cannot classify is counted, and then the report cannot say that

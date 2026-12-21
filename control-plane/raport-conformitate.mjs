@@ -8,8 +8,10 @@
 // descarcarea automata, 403, masurat 2026-09-28).
 //
 // REGIMURILE (fiecare cu sursa si data citirii):
-//  - NIST IR 8547 ipd (2024-11-12, proiect, nefinalizat): algoritmii cu cheie publica vulnerabili cuantic (RSA, ECDSA, ECDH, DH)
-//    DEPRECATI dupa 2030 la nivelul de 112 biti, INTERZISI dupa 2035. Se aplica schimbului de cheie si semnaturilor.
+//  - NIST IR 8547 (FINAL, octombrie 2026; citit in PDF pe 2026-12-21, tabelele 2 si 4): algoritmii cu cheie publica vulnerabili cuantic (RSA,
+//    ECDSA, EdDSA, ECDH, DH) DEPRECATI dupa 2030 la orice tarie (varianta de lucru din 2024-11-12, citata aici pana azi, ii depreca numai la
+//    112 biti), INTERZISI dupa 2035. Pentru sistemele federale prioritare termenele sunt mai scurte (EO 14412, OMB M-26-15): nu se aplica
+//    singure unei organizatii oarecare, deci stau in `note`, nu in termene.
 //  - Foaia de parcurs coordonata a UE (2025-06-23): inventar si planuri pana la 31.12.2026; pentru cazurile cu RISC INALT, tranzitia
 //    pana la 31.12.2030 ("quantum-vulnerable public key mechanisms shall not be used stand-alone after the end of 2030"); risc mediu
 //    pana la 31.12.2035. Un mecanism HIBRID (clasic + PQ) nu e "stand-alone", deci e conform la 2030.
@@ -31,13 +33,14 @@ const PK = [new URL('../proof-kinds/proof-kinds.mjs', import.meta.url), new URL(
 if (!PK) throw new Error('raport-conformitate: the proof-kinds builder is not beside the control plane (../proof-kinds) nor in tools/');
 const { buildProof } = await import(PK.href);
 
-export const VERSIUNE = 'aere-quantum/compliance-report/2 (2026-09-29)';
+export const VERSIUNE = 'aere-quantum/compliance-report/2 (2026-12-21)';
 export const REGIMURI = Object.freeze({
   'nist-ir-8547': Object.freeze({
-    name: 'NIST IR 8547 ipd, Transition to Post-Quantum Cryptography Standards',
-    source: 'https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf', sourceDate: '2024-11-12', read: '2026-09-28', verified: 'primary',
-    status: 'initial public draft, not final on the date it was read',
+    name: 'NIST IR 8547, Transition to Post-Quantum Cryptography Standards',
+    source: 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', sourceDate: '2026-10', read: '2026-12-21', verified: 'primary',
+    status: 'final',
     deadlines: Object.freeze({ deprecated: '2030-12-31', disallowed: '2035-12-31' }),
+    note: 'US federal high value assets and high impact systems have earlier dates (OMB M-26-15): post-quantum key establishment by 2030-12-31, digital signatures by 2031-12-31',
   }),
   'eu-2025': Object.freeze({
     name: 'A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography (EU)',
@@ -95,7 +98,7 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     const nat = natura(a);
     const reg = [];
     if (nat === 'key-exchange' || nat === 'signature' || nat === 'key-use-unknown') {
-      reg.push({ regime: 'nist-ir-8547', deadline: N.deadlines.deprecated, what: 'deprecated after 2030 (112 bits); disallowed after 2035', days: zile(date, N.deadlines.deprecated) });
+      reg.push({ regime: 'nist-ir-8547', deadline: N.deadlines.deprecated, what: 'deprecated after 2030; disallowed after 2035', days: zile(date, N.deadlines.deprecated) });
       const tu = risk === 'medium' ? U.deadlines.mediumRisk : U.deadlines.highRisk;
       reg.push({ regime: 'eu-2025', deadline: tu, what: risk === 'medium' ? 'medium risk: transition by 2035' : risk === 'high'
         ? 'high risk: no vulnerable mechanism used stand-alone after 2030 (hybrid is compliant)' : 'risk not declared: the high-risk deadline (2030) applies until it is declared',
@@ -151,7 +154,7 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     limits: [
       'The report covers only what was inventoried and scanned; an asset that was not measured does not appear, and its absence does not mean compliance.',
       'It is not a certification and not a legal opinion; the deadlines are those of the documents named, as read on the date written beside each.',
-      'NIST IR 8547 was a draft when it was read; its deadlines may change in the final version.',
+      'The NIST IR 8547 dates are those of its final version (October 2026); they bind NIST standards and US federal use, and other organizations use them as a reference.',
     ],
   };
   const evidenta = sha256Canonic(raport);
