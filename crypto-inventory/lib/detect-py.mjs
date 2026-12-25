@@ -154,6 +154,47 @@ export function detecteazaPy(ctx) {
     }
   }
 
+  // --- Ethereum in Python (web3.py, eth-account, eth-keys, coincurve): accounts and signatures are secp256k1 ECDSA (0.5.0) ---
+  const primulNume = (m) => m[1] || m[2].split(',')[0].trim();
+  const ethPy = importaPy(ctx, /^(web3|eth_account|eth_keys|coincurve)(\.|$)/);
+  if (ethPy.length) {
+    const nume = primulNume(ethPy[0]);
+    ctx.adauga(ethPy[0].index, `import ${nume}`, 'import', { grup: 'SECP256K1', nota: `Imported library: ${nume}, whose accounts and signatures are secp256k1 ECDSA; the import alone does not show that this file signs.` }, { suprimaDe: ['SECP256K1'], bucata: `import ${nume}` });
+    const cont = /(?<![\w.])(?:\w+\s*\.\s*)*Account\s*\.\s*(create|create_with_mnemonic|from_key|privateKeyToAccount|from_mnemonic|decrypt|sign_message|sign_transaction|sign_typed_data|unsafe_sign_hash|signHash|recover_message|recover_transaction)\s*\(/g;
+    const metoda = /\.\s*(sign_message|sign_transaction|sign_typed_data|unsafe_sign_hash|signHash|sign_msg|sign_msg_hash|sign_recoverable|recover_message|recover_transaction|recover_public_key_from_msg|recover_public_key_from_msg_hash|verify_msg|verify_msg_hash)\s*\(/g;
+    const vazut = new Set();
+    for (const m of [...ctx.potriviri(cont), ...ctx.potriviri(metoda)]) {
+      const sfarsit = m.index + m[0].length; if (vazut.has(sfarsit)) continue; vazut.add(sfarsit);
+      const f = /recover|verify/.test(m[1]) ? ['verify'] : /sign/.test(m[1]) ? ['sign'] : ['keygen'];
+      ctx.adauga(m.index, m[0].replace(/[\s(]/g, ''), 'call', { grup: 'SECP256K1', functii: f }, { bucata: m[0] });
+    }
+    if (importaPy(ctx, /^(eth_keys|coincurve)(\.|$)/).length) {
+      for (const m of ctx.potriviri(/(?<![\w.])(?:keys\s*\.\s*)?PrivateKey\s*\(/g)) ctx.adauga(m.index, m[0].replace(/[\s(]/g, ''), 'call', { grup: 'SECP256K1', functii: ['keygen'] }, { bucata: m[0] });
+    }
+  }
+
+  // --- PyNaCl: Ed25519, X25519, XSalsa20-Poly1305 (0.5.0) ---
+  const naclPy = importaPy(ctx, /^nacl(\.|$)/);
+  if (naclPy.length) {
+    const GR = { SigningKey: ['EDDSA', 'Ed25519', 'sign'], VerifyKey: ['EDDSA', 'Ed25519', 'verify'], PrivateKey: ['XDH', 'X25519', 'keygen'], Box: ['XDH', 'X25519', 'keygen'], SealedBox: ['XDH', 'X25519', 'keygen'], SecretBox: ['CIPHER', 'XSalsa20-Poly1305', 'encrypt'] };
+    for (const m of ctx.potriviri(/(?<![\w.])(?:nacl\s*\.\s*(?:signing|public|secret)\s*\.\s*)?(SigningKey|VerifyKey|PrivateKey|SealedBox|SecretBox|Box)\s*(\.\s*generate\s*)?\(/g)) {
+      const [grup, numeA, fn] = GR[m[1]];
+      ctx.adauga(m.index, `nacl ${m[1]}`, 'call', { grup, nume: numeA, functii: [m[2] ? 'keygen' : fn] }, { bucata: m[0] });
+    }
+    ctx.adauga(naclPy[0].index, 'import nacl', 'import', { grup: 'LIB-MULTI', nume: 'PyNaCl' }, { suprimaDe: ['EDDSA', 'XDH', 'CIPHER'], bucata: 'import nacl' });
+  }
+
+  // --- Solana in Python (solders, solana-py): accounts and transactions are Ed25519 (0.5.0) ---
+  const solPy = importaPy(ctx, /^(solders|solana)(\.|$)/);
+  if (solPy.length) {
+    const nume = primulNume(solPy[0]);
+    ctx.adauga(solPy[0].index, `import ${nume}`, 'import', { grup: 'EDDSA', nume: 'Ed25519', nota: `Imported library: ${nume}, whose accounts and transaction signatures are Ed25519; the import alone does not show that this file signs.` }, { suprimaDe: ['EDDSA'], bucata: `import ${nume}` });
+    for (const m of ctx.potriviri(/(?<![\w.])Keypair\s*(?:\.\s*(from_bytes|from_seed|from_base58_string|from_json|from_secret_key|from_seed_phrase_and_passphrase|generate)\s*)?\(/g)) {
+      ctx.adauga(m.index, m[0].replace(/[\s(]/g, ''), 'call', { grup: 'EDDSA', nume: 'Ed25519', functii: ['keygen'] }, { bucata: m[0] });
+    }
+    for (const m of ctx.potriviri(/\.\s*(partial_sign|sign_message)\s*\(/g)) ctx.adauga(m.index, m[0].replace(/[\s(]/g, ''), 'call', { grup: 'EDDSA', nume: 'Ed25519', functii: ['sign'] }, { bucata: m[0] });
+  }
+
   // --- JWT (PyJWT, python-jose, jwcrypto, authlib) ---
   const jwtImp = importaPy(ctx, /^(jwt|jose|jwcrypto|authlib\.jose)\b/);
   if (jwtImp.length) {

@@ -363,6 +363,7 @@ function detecteazaWebCrypto(ctx) {
 }
 
 const ETH = /^(ethers|web3|viem|viem\/accounts|@ethersproject\/[\w-]+|ethereumjs-[\w-]+|@ethereumjs\/[\w-]+|ethereum-cryptography(\/.*)?|web3-eth-accounts)$/;
+const SOLANA = /^(@solana\/(web3\.js|kit|keys|signers|transactions)|@coral-xyz\/anchor|@project-serum\/anchor)$/;
 const SECP_LIB = /^(secp256k1|tiny-secp256k1|@noble\/secp256k1|@bitcoinerlab\/secp256k1|ecpair|bitcoinjs-lib|eccrypto)$/;
 
 function detecteazaBiblioteci(ctx, imp, importa, jwtLib) {
@@ -379,6 +380,18 @@ function detecteazaBiblioteci(ctx, imp, importa, jwtLib) {
     for (const m of [...ctx.potriviri(re1), ...ctx.potriviri(re2)]) {
       const f = /verify|recover/i.test(m[0]) ? ['verify'] : /sign/i.test(m[0]) ? ['sign'] : ['keygen'];
       ctx.adauga(m.index, m[0].replace(/[\s(]/g, ''), 'call', { grup: 'SECP256K1', functii: f }, { bucata: m[0] });
+    }
+  }
+  // Solana: conturile si semnaturile sunt Ed25519 (0.5.0)
+  const sol = importa(SOLANA);
+  if (sol.length) {
+    const i = primul(sol);
+    ctx.adauga(i.pos, `import ${i.spec}`, 'import', { grup: 'EDDSA', nume: 'Ed25519', nota: `Imported library: ${i.spec}, whose accounts and transaction signatures are Ed25519; the import alone does not show that this file signs.` }, { suprimaDe: ['EDDSA'], bucata: `import ${i.spec}` });
+    const re1 = /(?<![\w$.])(?:[\w$]+\s*\.\s*)?(?:Keypair\s*\.\s*(?:generate|fromSecretKey|fromSeed)|generateKeyPairSigner|createKeyPairSignerFromBytes|createKeyPairSignerFromPrivateKeyBytes|createKeyPairFromBytes|createKeyPairFromPrivateKeyBytes|signTransactionMessageWithSigners|partiallySignTransactionMessageWithSigners|signAndSendTransactionMessageWithSigners|sendAndConfirmTransaction)\s*\(/g;
+    const re2 = /\.\s*(?:partialSign|signAllTransactions)\s*\(/g;
+    for (const m of [...ctx.potriviri(re1), ...ctx.potriviri(re2)]) {
+      const f = /sign(?!er)|Sign(?!er)|sendAndConfirm/.test(m[0]) ? ['sign'] : ['keygen'];
+      ctx.adauga(m.index, m[0].replace(/[\s(]/g, ''), 'call', { grup: 'EDDSA', nume: 'Ed25519', functii: f }, { bucata: m[0] });
     }
   }
   for (const i of importa(SECP_LIB)) {

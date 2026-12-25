@@ -67,7 +67,10 @@ try {
     // 0.4.1 (2026-10-19, D-540): versiunea TLS data printr-o variabila (rezolvata, sau "unknown"); 0.1.0 nu o vedea deloc. Numai forma noua:
     // o gasire a acestei reguli care nu e rezolvata si nu e necunoscuta ar fi forma literala, deci diferenta adevarata.
     const ADAUGIRE_TLS = (x) => /"api":"tls (?:minVersion|maxVersion|DEFAULT_MIN_VERSION|DEFAULT_MAX_VERSION)"/.test(x) && (/"resolvedFrom":/.test(x) || /"classification":"unknown"/.test(x));
-    const eAdaugire = (x) => ADAUGIRI.test(x) || ADAUGIRE_TLS(x);
+    // 0.5.0 (2026-12-24): conturile Ethereum, PyNaCl si Solana in Python, si Solana in JavaScript; 0.1.0 nu le stia
+    const ADAUGIRE_050 = (x) => (/"language":"python"/.test(x) && /"api":"(?:import (?:web3|eth_account|eth_keys|coincurve|nacl|solders|solana)\b|nacl \w+"|[\w.]*Account\.\w+"|\.(?:sign_|unsafe_sign_hash|signHash|recover_|verify_msg|partial_sign)\w*"|(?:keys\.)?PrivateKey"|Keypair[\w.]*")/.test(x))
+      || (/"language":"javascript"/.test(x) && /"api":"(?:import @(?:solana|coral-xyz|project-serum)\/|(?:[\w$]+\.)?(?:Keypair\.(?:generate|fromSecretKey|fromSeed)|generateKeyPairSigner|createKeyPair\w+|\w*[sS]ignTransactionMessageWithSigners|signAndSendTransactionMessageWithSigners|sendAndConfirmTransaction)"|\.(?:partialSign|signAllTransactions)")/.test(x));
+    const eAdaugire = (x) => ADAUGIRI.test(x) || ADAUGIRE_TLS(x) || ADAUGIRE_050(x);
     const adaugate = doarN0.filter(eAdaugire), doarN = doarN0.filter((x) => !eAdaugire(x));
     if (adaugate.length) console.log(`   (in afara echivalentei: ${adaugate.length} gasiri ale detectoarelor adaugate dupa 0.1.0, API-ul libsignal Java/Node si regulile JVM din 0.4.0)`);
     const ok = !doarV.length && !doarN.length && ka.length + adaugate.length === kb.length && JSON.stringify(a.libraries) === JSON.stringify(b.libraries);

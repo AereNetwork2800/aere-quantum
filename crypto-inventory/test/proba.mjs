@@ -20,11 +20,12 @@ const CA_JSON = process.argv.includes('--json');
 // numarul total de marcaje EXPECT scrise de mana in fixturi; o schimbare aici se face constient
 // (0.4.0, 2026-10-18: 158 + 111 din fixturile Swift si Kotlin, numarate de compara-fixturi inainte de a fi scrise aici)
 // 0.4.1 (2026-10-19, D-540): + 5 in js/tls.cjs (versiunea TLS printr-o constanta, un ternar, o expresie, un parametru, un ternar reasignat)
-const MARCAJE_ASTEPTATE = 274;
-const FISIERE_CU_MARCAJE = ['js/node-crypto.mjs', 'js/webcrypto.js', 'js/biblioteci.ts', 'js/tls.cjs', 'js/libsignal-client.ts', 'js/libsignal-client-import.ts', 'python/crypto_py.py', 'java/Crypto.java', 'java/Libsignal.java', 'java/LibsignalImport.java', 'go/crypto.go', 'rust/cripto.rs', 'rust/ambiguu.rs', 'rust/glob.rs', 'rust/libsignal.rs', 'negative/variabile.js',
+// 0.5.0 (2026-12-24): + 16: python/ethereum_py.py 4, python/ethereum_import.py 1, python/solana_nacl.py 6, js/solana.ts 4, js/solana-import.ts 1; si + 3: rust/conturi.rs
+const MARCAJE_ASTEPTATE = 293;
+const FISIERE_CU_MARCAJE = ['js/node-crypto.mjs', 'js/webcrypto.js', 'js/biblioteci.ts', 'js/tls.cjs', 'js/libsignal-client.ts', 'js/libsignal-client-import.ts', 'python/crypto_py.py', 'python/ethereum_py.py', 'python/ethereum_import.py', 'python/solana_nacl.py', 'js/solana.ts', 'js/solana-import.ts', 'rust/conturi.rs', 'java/Crypto.java', 'java/Libsignal.java', 'java/LibsignalImport.java', 'go/crypto.go', 'rust/cripto.rs', 'rust/ambiguu.rs', 'rust/glob.rs', 'rust/libsignal.rs', 'negative/variabile.js',
   'swift/libsignal.swift', 'swift/libsignal-import.swift', 'swift/cryptokit.swift', 'swift/securitate.swift', 'swift/biblioteci.swift', 'kotlin/Libsignal.kt', 'kotlin/Android.kt'];
 // fixturile negative: fiecare fisier de aici e un fisier de cod citit si analizat, cu zero gasiri (in afara de variabile.js, care are marcaje)
-const FISIERE_NEGATIVE = 15;
+const FISIERE_NEGATIVE = 17;
 
 const probe = [];
 const proba = (nume, fn) => probe.push({ nume, fn });
@@ -207,6 +208,12 @@ proba('negativ: comentariile si docstring-urile Python nu produc gasiri', () => 
   asigura(gasiriDin(rez, 'python/crypto_py.py').some((x) => x.name === 'MD5'), 'controlul pozitiv: hashlib.md5 din fixtura Python lipseste');
   const g = gasiriDin(rez, 'negative/docstring.py');
   asigura(g.length === 0, `docstring/comentariu au produs: ${g.map((x) => `${x.line} ${x.name}`).join(', ')}`);
+});
+
+proba('negativ: clase locale cu numele conturilor Ethereum, PyNaCl si Solana, fara importul lor, nu produc gasiri (Python si TypeScript)', () => {
+  const rez = scan(FIX);
+  asigura(gasiriDin(rez, 'python/ethereum_py.py').some((x) => x.name === 'ECDSA-secp256k1') && gasiriDin(rez, 'js/solana.ts').some((x) => x.name === 'Ed25519'), 'controlul pozitiv: secp256k1 / Ed25519 din fixturile 0.5.0 lipsesc');
+  for (const f of ['negative/cont_bancar.py', 'negative/pereche-locala.ts']) { const g = gasiriDin(rez, f); asigura(g.length === 0, f + ' a produs: ' + g.map((x) => x.line + ' ' + x.name).join(', ')); }
 });
 
 proba('negativ: comentariile si sirurile Java si Go nu produc gasiri', () => {

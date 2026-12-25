@@ -32,6 +32,11 @@ const CRATE = {
   scrypt: { ofera: 'scrypt', grupuri: ['KDF'] },
   bcrypt: { ofera: 'bcrypt', grupuri: ['KDF'] },
   ed25519_dalek: { ofera: 'Ed25519 signatures', grupuri: ['EDDSA'] },
+  // conturile lanturilor (0.5.0). `numaiCale`: crate-ul are si multe tipuri fara criptografie, deci importul lui e o dovada numai pe calea semnaturilor
+  solana_keypair: { ofera: 'Solana keypairs (Ed25519)', grupuri: ['EDDSA'] },
+  solana_sdk: { ofera: 'Solana SDK signers (Ed25519)', grupuri: ['EDDSA'], numaiCale: /::(signature|signer|signers)(::|$)/ },
+  alloy_signer_local: { ofera: 'Ethereum local signers (secp256k1 ECDSA)', grupuri: ['SECP256K1'] },
+  ethers: { ofera: 'Ethereum signers (secp256k1 ECDSA)', grupuri: ['SECP256K1'], numaiCale: /::signers(::|$)/ },
   x25519_dalek: { ofera: 'X25519 key agreement', grupuri: ['XDH'] },
   curve25519_dalek: { ofera: 'Curve25519 group arithmetic (Ristretto, Edwards, Montgomery)', grupuri: ['EC', 'XDH', 'EDDSA'] },
   chacha20poly1305: { ofera: 'ChaCha20-Poly1305 and XChaCha20-Poly1305', grupuri: ['CIPHER'] },
@@ -367,6 +372,7 @@ export function detecteazaRust(ctx) {
   for (const u of useuri) {
     const c = CRATE[u.crate];
     if (!c || folosite.has(u.crate) || raportate.has(u.crate)) continue;
+    if (c.numaiCale && !c.numaiCale.test('::' + u.cale.slice(1).join('::'))) continue;
     raportate.add(u.crate);
     const nume = NUME_CARGO(u.crate);
     const activ = c.grupuri[0] === 'TLS'
@@ -420,6 +426,10 @@ function activStatic(r, metoda, generic, ctx, m) {
       if (/^(SigningKey|Keypair|ExpandedSecretKey)$/.test(tip)) return { grup: 'EDDSA', nume: 'Ed25519', functii: fn(rol === 'other' ? 'keygen' : rol) };
       if (tip === 'VerifyingKey' || tip === 'PublicKey') return { grup: 'EDDSA', nume: 'Ed25519', functii: ['verify'] };
       return null;
+    case 'solana_keypair': case 'solana_sdk':
+      return tip === 'Keypair' ? { grup: 'EDDSA', nume: 'Ed25519', functii: ['keygen'] } : null;
+    case 'alloy_signer_local': case 'ethers':
+      return /^(PrivateKeySigner|LocalSigner|LocalWallet|MnemonicBuilder)$/.test(tip) ? { grup: 'SECP256K1', functii: ['keygen'] } : null;
     case 'x25519_dalek':
       if (/^(StaticSecret|EphemeralSecret|ReusableSecret)$/.test(tip)) return { grup: 'XDH', nume: 'X25519', functii: ['keygen'] };
       if (tip === 'PublicKey') return { grup: 'XDH', nume: 'X25519', functii: ['other'] };
