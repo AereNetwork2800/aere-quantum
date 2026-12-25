@@ -1,0 +1,69 @@
+# Runs the tests the README tells you to run, on a clean machine, for every push and once a week.
+# No secret, no write permission; the two actions are pinned by commit. Beyond the package registry, two jobs fetch what the README asks
+# for: pq-gateway builds OpenSSL 3.5.10 from its official release (checked against a pinned sha256; Ubuntu 24.04 ships 3.0, without ML-KEM
+# in TLS), and pq-secrets takes the AIP-23 reference verifier from aere.network/tools.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 5 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  component:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: pq-gateway, dir: pq-gateway, run: 'node proba-pq-gateway.mjs && bash proba-pq-gateway-control-negativ.sh', openssl: true }
+          - { name: pq-kms, dir: pq-kms, run: 'node test/proba.mjs && node test/control-negativ.mjs' }
+          - { name: pq-secrets, dir: pq-secrets, run: 'node test/proba-secrete.mjs && node test/control-negativ-secrete.mjs', verifier: true }
+          - { name: crypto-inventory, dir: crypto-inventory, run: 'node test/proba.mjs && node test/control-negativ.mjs && node test/proba-timp.mjs' }
+          - { name: readiness, dir: readiness, run: 'node proba-adrese-private.mjs' }
+          - { name: payments, dir: payments, run: 'node proba-risc.mjs && node proba-verifica-chitanta.mjs' }
+          - { name: market-settlement, dir: market-settlement, run: 'node proba-judecata.mjs' }
+          - { name: verify-layer, dir: verify-layer, run: 'node proba-arbore.mjs' }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, 2026-07-16
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: OpenSSL 3.5.10, built from the official release
+        if: matrix.openssl
+        env:
+          V: '3.5.10'
+          SHA256: '809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o o.tgz "https://github.com/openssl/openssl/releases/download/openssl-$V/openssl-$V.tar.gz"
+          echo "$SHA256  o.tgz" | sha256sum -c -
+          tar xzf o.tgz
+          cd "openssl-$V"
+          ./Configure --prefix="$RUNNER_TEMP/ossl" --libdir=lib no-shared no-tests > /dev/null
+          make -j"$(nproc)" > /dev/null
+          make install_sw install_ssldirs > /dev/null
+          "$RUNNER_TEMP/ossl/bin/openssl" version
+          echo "AERE_OPENSSL=$RUNNER_TEMP/ossl/bin/openssl" >> "$GITHUB_ENV"
+      - name: AIP-23 reference verifier, from aere.network/tools
+        if: matrix.verifier
+        run: |
+          mkdir -p "$RUNNER_TEMP/v"
+          cd "$RUNNER_TEMP/v"
+          for f in verify-proof.mjs verify-anchor.mjs mpt.mjs falcon512.mjs registry-v3.mjs package.json; do
+            curl -fsSL -o "$f" "https://aere.network/tools/$f"
+          done
+          npm install --no-audit --no-fund
+          echo "AERE_VERIFY_PROOF=$RUNNER_TEMP/v/verify-proof.mjs" >> "$GITHUB_ENV"
+      - name: tests and negative controls
+        working-directory: ${{ matrix.dir }}
+        run: ${{ matrix.run }}

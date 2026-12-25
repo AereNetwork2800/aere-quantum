@@ -1,5 +1,7 @@
 # Aere Quantum
 
+[![tests](https://github.com/AereNetwork2800/aere-quantum/actions/workflows/tests.yml/badge.svg)](https://github.com/AereNetwork2800/aere-quantum/actions/workflows/tests.yml)
+
 Self-hosted post-quantum infrastructure from Aere Network. Each component is a few files with **no dependencies**: Node.js 24
 and the OpenSSL 3.5 it ships with (`node:crypto`), nothing from a package registry. The exceptions: `ethers` for the
 notarization command of the verification layer and for the agents' x402 wallet (EIP-712 and secp256k1); `@noble/hashes` and
@@ -66,4 +68,4 @@ interface, command line and data (`definePolicy`, `verifyLedger`, `approve`, ...
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Files: 1263 (pq-gateway 8, pq-kms 10, pq-secrets 6, pq-pki 6, crypto-inventory 82, verify-layer 56, proof-kinds 3, control-plane 30, agents 46, identity 24, proof-of-ai 3, ai-trust 6, verifiable-data 7, market-settlement 10, payments 10, conformance 803, device-identity 11, device-operation 114, exposure-report 18, readiness 4).
+MIT, see [LICENSE](LICENSE). Files: 1264 (pq-gateway 8, pq-kms 10, pq-secrets 6, pq-pki 6, crypto-inventory 82, verify-layer 56, proof-kinds 3, control-plane 30, agents 46, identity 24, proof-of-ai 3, ai-trust 6, verifiable-data 7, market-settlement 10, payments 10, conformance 803, device-identity 11, device-operation 114, exposure-report 18, readiness 4).
