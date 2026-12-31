@@ -304,8 +304,9 @@ answers; without them the report says the question was asked and not answered.
 
 ## Deadlines cited
 
-The report cites, for the classical algorithms behind every address (ECDSA and Schnorr on secp256k1), the deadlines of NIST IR
-8547 (final version, October 2026: deprecated after 2030, disallowed after 2035) and of the EU coordinated
+The report cites, for the classical algorithms behind every address (ECDSA and Schnorr on secp256k1), the deadlines of NIST's
+Cryptographic Algorithm Transitions (December 30, 2026: curves smaller than 384 bits deprecated now, disallowed for new use after 2027;
+secp256k1 is not named there and takes the status of its security strength) and of the EU coordinated
 implementation roadmap (2025-06-23: inventory by 2026-12-31, high-risk use cases by 2030-12-31, medium-risk by 2035-12-31),
 and, with `--cnsa`, CNSA 2.0 as a secondary-source citation. Each regime is listed with its document, version or status, source
 and the date it was read. The values come from one place, the compliance-report module of the control plane; this tool does not

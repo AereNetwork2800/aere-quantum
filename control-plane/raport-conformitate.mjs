@@ -8,10 +8,11 @@
 // descarcarea automata, 403, masurat 2026-09-28).
 //
 // REGIMURILE (fiecare cu sursa si data citirii):
-//  - NIST IR 8547 (FINAL, octombrie 2026; citit in PDF pe 2026-12-21, tabelele 2 si 4): algoritmii cu cheie publica vulnerabili cuantic (RSA,
-//    ECDSA, EdDSA, ECDH, DH) DEPRECATI dupa 2030 la orice tarie (varianta de lucru din 2024-11-12, citata aici pana azi, ii depreca numai la
-//    112 biti), INTERZISI dupa 2035. Pentru sistemele federale prioritare termenele sunt mai scurte (EO 14412, OMB M-26-15): nu se aplica
-//    singure unei organizatii oarecare, deci stau in `note`, nu in termene.
+//  - NIST, Cryptographic Algorithm Transitions (30 decembrie 2026; citit pe 2026-12-31 pe csrc.nist.gov, pagina si tabelul pe algoritmi): inlocuieste
+//    SP 800-131A si IR 8547 (ale carui date, 2030 / 2035, erau citate aici pana azi, D-828). Termenul atarna acum de PARAMETRI: curbele sub 384 biti
+//    (P-256, Ed25519, X25519, secp256k1 prin taria ei) depreciate ACUM si interzise dupa 2027; RSA >= 2048 si curbele de 384+ depreciate dupa 2028;
+//    toate, planificate interzise dupa 2032. Deja interzise: DSA, DH pe corp finit cu parametri FIPS 186, RSA < 2048, curbele < 224.
+//    Parametrii care nu se vad primesc termenul cel mai apropiat (2027) si raportul SPUNE ca nu se vad.
 //  - Foaia de parcurs coordonata a UE (2025-06-23): inventar si planuri pana la 31.12.2026; pentru cazurile cu RISC INALT, tranzitia
 //    pana la 31.12.2030 ("quantum-vulnerable public key mechanisms shall not be used stand-alone after the end of 2030"); risc mediu
 //    pana la 31.12.2035. Un mecanism HIBRID (clasic + PQ) nu e "stand-alone", deci e conform la 2030.
@@ -33,14 +34,18 @@ const PK = [new URL('../proof-kinds/proof-kinds.mjs', import.meta.url), new URL(
 if (!PK) throw new Error('raport-conformitate: the proof-kinds builder is not beside the control plane (../proof-kinds) nor in tools/');
 const { buildProof } = await import(PK.href);
 
-export const VERSIUNE = 'aere-quantum/compliance-report/2 (2026-12-21)';
+export const VERSIUNE = 'aere-quantum/compliance-report/3 (2026-12-31)';
 export const REGIMURI = Object.freeze({
-  'nist-ir-8547': Object.freeze({
-    name: 'NIST IR 8547, Transition to Post-Quantum Cryptography Standards',
-    source: 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', sourceDate: '2026-10', read: '2026-12-21', verified: 'primary',
-    status: 'final',
-    deadlines: Object.freeze({ deprecated: '2030-12-31', disallowed: '2035-12-31' }),
-    note: 'US federal high value assets and high impact systems have earlier dates (OMB M-26-15): post-quantum key establishment by 2030-12-31, digital signatures by 2031-12-31',
+  'nist-transitions': Object.freeze({
+    name: 'NIST, Cryptographic Algorithm Transitions',
+    source: 'https://csrc.nist.gov/projects/crypto-transitions', sourceDate: '2026-12-30', read: '2026-12-31', verified: 'primary',
+    status: 'in force; it supersedes the transition guidelines in SP 800-131A and NIST IR 8547',
+    deadlines: Object.freeze({
+      'curve-below-384': Object.freeze({ deprecated: '2026-12-30', disallowed: '2027-12-31' }),
+      'rsa-or-curve-384': Object.freeze({ deprecated: '2028-12-31', disallowed: '2032-12-31' }),
+      'already-disallowed': Object.freeze({ deprecated: null, disallowed: '2026-12-30' }),
+    }),
+    note: 'after a date of disallowance, signatures made before it may still be verified and keys recomputed (legacy use), and a classical algorithm may remain one component of an approved hybrid',
   }),
   'eu-2025': Object.freeze({
     name: 'A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography (EU)',
@@ -79,6 +84,28 @@ export function natura(a) {
   return 'unclassified';
 }
 
+// Clasa de parametri a unei actiuni, din numele algoritmului scris de inventar sau de scanare (`current`, `problem`): de ea atarna termenul NIST.
+// null = nu se vede (ex. "ECDSA/RSA", o cheie RSA fara marime spusa, un certificat): raportul ia termenul cel mai apropiat si o spune.
+export function clasaParametrilor(a) {
+  const t = `${a.current || ''} ${a.problem || ''}`;
+  const rsa = [...t.matchAll(/\bRSA(?:-(?:PSS|OAEP|PKCS1))?[- ](\d{3,5})\b/gi)].map((m) => Number(m[1]));
+  const curbe = [...t.matchAll(/secp(\d{3})[rk]1|brainpoolP(\d{3})[rt]1|\bP-?(192|224|256|384|521)\b|prime(\d{3})v1|(?:X|Ed|Curve|Edwards)(25519|448)\b/gi)]
+    .map((m) => Number(m[1] || m[2] || m[3] || m[4] || (m[5] === '25519' ? 255 : 448)));
+  if (/(?<![A-Za-z-])DSA\b/.test(t) || /(?<![A-Za-z])DH\b/.test(t)) return 'already-disallowed';
+  if (rsa.some((b) => b < 2048) || curbe.some((b) => b < 224)) return 'already-disallowed';
+  if (curbe.some((b) => b < 384)) return 'curve-below-384';
+  if (curbe.length || (rsa.length && !/\bEC|\bEd/.test(t))) return 'rsa-or-curve-384';
+  return null;
+}
+function termenNist(a, date) {
+  const D = REGIMURI['nist-transitions'].deadlines, c = clasaParametrilor(a);
+  if (c === 'already-disallowed') return { parameters: c, deadline: D[c].disallowed, what: 'already disallowed for new use (NIST, December 30, 2026)', days: zile(date, D[c].disallowed) };
+  if (c === 'rsa-or-curve-384') return { parameters: c, deadline: D[c].deprecated, what: 'RSA of 2048 bits or more, or a curve of 384 bits or more: deprecated after 2028; planned to be disallowed after 2032', days: zile(date, D[c].deprecated) };
+  const d = D['curve-below-384'].disallowed;
+  return c ? { parameters: c, deadline: d, what: 'a curve smaller than 384 bits: deprecated since December 30, 2026; disallowed after 2027', days: zile(date, d) }
+    : { parameters: null, deadline: d, what: 'the parameters are not visible in what was measured: the nearest date (the one for curves smaller than 384 bits, end of 2027) applies until they are known', days: zile(date, d) };
+}
+
 const zile = (de, pana) => Math.floor((Date.parse(pana + 'T23:59:59Z') - Date.parse(de + 'T00:00:00Z')) / 86400e3);
 
 /**
@@ -92,13 +119,13 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
   const zi0 = new Date(date + 'T00:00:00Z');
   if (Number.isNaN(zi0.getTime()) || zi0.toISOString().slice(0, 10) !== date) throw new Error('compliance report: date is not a real calendar day');
   if (risk !== undefined && risk !== 'high' && risk !== 'medium') throw new Error('compliance report: risk = high | medium');
-  const N = REGIMURI['nist-ir-8547'], U = REGIMURI['eu-2025'], C = REGIMURI['cnsa-2.0'];
+  const U = REGIMURI['eu-2025'], C = REGIMURI['cnsa-2.0'];
   const constatari = [];
   for (const a of plan.actions) {
     const nat = natura(a);
     const reg = [];
     if (nat === 'key-exchange' || nat === 'signature' || nat === 'key-use-unknown') {
-      reg.push({ regime: 'nist-ir-8547', deadline: N.deadlines.deprecated, what: 'deprecated after 2030; disallowed after 2035', days: zile(date, N.deadlines.deprecated) });
+      reg.push({ regime: 'nist-transitions', ...termenNist(a, date) });
       const tu = risk === 'medium' ? U.deadlines.mediumRisk : U.deadlines.highRisk;
       reg.push({ regime: 'eu-2025', deadline: tu, what: risk === 'medium' ? 'medium risk: transition by 2035' : risk === 'high'
         ? 'high risk: no vulnerable mechanism used stand-alone after 2030 (hybrid is compliant)' : 'risk not declared: the high-risk deadline (2030) applies until it is declared',
@@ -115,7 +142,7 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     }
     const termene = reg.filter((r) => r.deadline).map((r) => r.deadline).sort();
     constatari.push({
-      ref: a.ref, asset: a.asset, problem: a.problem, nature: nat, urgency: a.urgency, method: a.method, product: a.product || null,
+      ref: a.ref, asset: a.asset, problem: a.problem, current: a.current || null, nature: nat, urgency: a.urgency, method: a.method, product: a.product || null,
       target: a.target, blocker: a.blocker || null, regimes: reg, nearestDeadline: termene[0] || null,
       // HNDL: schimbul de cheie e expus AZI (datele se recolteaza acum); semnatura nu (falsificarea vine odata cu calculatorul cuantic)
       // null = nu se stie: o cheie folosita la cifrare/transport e expusa azi, una folosita la semnatura nu
@@ -154,7 +181,7 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     limits: [
       'The report covers only what was inventoried and scanned; an asset that was not measured does not appear, and its absence does not mean compliance.',
       'It is not a certification and not a legal opinion; the deadlines are those of the documents named, as read on the date written beside each.',
-      'The NIST IR 8547 dates are those of its final version (October 2026); they bind NIST standards and US federal use, and other organizations use them as a reference.',
+      'The NIST dates are those of its Cryptographic Algorithm Transitions page of December 30, 2026; they bind US federal use, and other organizations use them as a reference.',
     ],
   };
   const evidenta = sha256Canonic(raport);
@@ -209,7 +236,7 @@ export function verificaDerivarea(raport, plic) {
   if (!Array.isArray(raport.findings) || !raport.findings.every((f) => f && typeof f === 'object' && !Array.isArray(f))) return { ok: false, reason: 'the report has no list of findings' };
   const actiuni = [], cnsaCategories = Object.create(null);
   for (const f of raport.findings) {
-    actiuni.push({ ref: f.ref, asset: f.asset, problem: f.problem, urgency: f.urgency, method: f.method, product: f.product, target: f.target, blocker: f.blocker, scope: f.scope,
+    actiuni.push({ ref: f.ref, asset: f.asset, problem: f.problem, current: f.current, urgency: f.urgency, method: f.method, product: f.product, target: f.target, blocker: f.blocker, scope: f.scope,
       ...(Object.hasOwn(ACTIUNE_PE_NATURA, String(f.nature)) ? ACTIUNE_PE_NATURA[f.nature] : { source: null }) });
     for (const r of Array.isArray(f.regimes) ? f.regimes : []) if (r && r.regime === 'cnsa-2.0' && r.assumed === false && typeof r.category === 'string') cnsaCategories[f.ref] = r.category;
   }

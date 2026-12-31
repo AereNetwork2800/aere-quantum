@@ -84,8 +84,10 @@ Go 1.26.5; Node earlier): a client offering only the hybrid group is accepted, a
     import { complianceReport, verifyReport } from './raport-conformitate.mjs';
     const { report, envelope, evidenceHash } = complianceReport({ plan, organization, date: '2026-09-28', risk: 'high', cnsa: true, cnsaCategories });
 
-For every action: which regimes apply (NIST IR 8547, final, October 2026; the EU coordinated roadmap of 2025-06-23; optionally
-CNSA 2.0), each deadline and the days left on the report's date, and whether the asset is exposed today (key exchange: yes;
+For every action: which regimes apply (NIST's Cryptographic Algorithm Transitions of December 30, 2026; the EU coordinated roadmap of
+2025-06-23; optionally CNSA 2.0), each deadline and the days left on the report's date (the NIST date depends on the parameters: curves
+smaller than 384 bits, end of 2027; RSA of 2048 bits or more and larger curves, end of 2028; when the parameters are not visible the
+report takes the nearest date and says so), and whether the asset is exposed today (key exchange: yes;
 signature: no; a key of unknown use: not known). Each regime carries its source, the source's date and the date it was read; CNSA 2.0
 is read from secondary sources, and says so. An action the report cannot classify is counted, and then the report cannot say that
 there is no vulnerable algorithm. The report is bound to an AIP-23 `compliance` envelope whose `evidenceHash` is the digest of the
@@ -191,8 +193,8 @@ named. Everything that comes from the pack is shown as text.
     node proba-executa-migrare.mjs      # 30: on real products started locally (KMS, PQ CA, gateway), with the attacks of the review
     node proba-remediere.mjs            # 33: real TLS servers on 127.0.0.1 scanned by the readiness scanner, before and after the recipe
     node control-negativ-remediere.mjs  # 7 of 7 guards broken in a copy, each turns the test red
-    node proba-raport-conformitate.mjs  # 30: on the real outputs of the inventory and the scanner; the envelope through the AIP-23 verifier
-    node control-negativ-raport-conformitate.mjs   # 3 plantings, each turns the named check red
+    node proba-raport-conformitate.mjs  # 35: on the real outputs of the inventory and the scanner; the envelope through the AIP-23 verifier
+    node control-negativ-raport-conformitate.mjs   # 5 plantings, each turns the named check red
     node proba-consola.mjs              # 8: a good bundle and four negative controls
     node proba-consola-web.mjs          # 26: the viewer in a real Chromium, phone (390 px) and desktop (1440 px); needs playwright-core and a Chromium
     node control-negativ-consola-web.mjs   # 8 defects planted in a copy of the page, each turns its named check red

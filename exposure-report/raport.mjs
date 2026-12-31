@@ -87,7 +87,7 @@ const esteEth = (l) => /^0x[0-9a-fA-F]{40}$/.test(l);
 // ---------------------------------------------------------------- the report
 export function construiesteRaport({ mode, date, subject, target, consent, declarations, cnsa, rezultate, adapterNotes }) {
   const regimes = Object.fromEntries(Object.entries(REGIMURI).filter(([k]) => cnsa || k !== 'cnsa-2.0'));
-  const N = REGIMURI['nist-ir-8547'], U = REGIMURI['eu-2025'];
+  const N = REGIMURI['nist-transitions'], NC = N.deadlines['curve-below-384'], U = REGIMURI['eu-2025'];
   const summary = C.rezumat(rezultate, mode);
   return {
     v: 1, version: VERSIUNE, date, mode, subject,
@@ -107,7 +107,7 @@ export function construiesteRaport({ mode, date, subject, target, consent, decla
       appliesTo: 'the classical public-key algorithms behind every address in this report (ECDSA and Schnorr on secp256k1), whatever the label: the label says whether the key is already readable from the chain, the deadlines say until when the documents below allow such keys at all',
       regimes,
       summary: [
-        `${N.name} (${N.status}; document date ${N.sourceDate}; read ${N.read}): quantum-vulnerable public-key algorithms deprecated after ${N.deadlines.deprecated.slice(0, 4)}, disallowed after ${N.deadlines.disallowed.slice(0, 4)}`,
+        `${N.name} (${N.status}; document date ${N.sourceDate}; read ${N.read}): elliptic curves smaller than 384 bits deprecated since ${NC.deprecated}, disallowed for new use after ${NC.disallowed}; secp256k1 is not named there, and the table gives a permitted curve outside its list the status of its security strength`,
         `${U.name} (document date ${U.sourceDate}; read ${U.read}; ${U.verified}): inventory and plans by ${U.deadlines.inventory}; high-risk use cases transitioned by ${U.deadlines.highRisk}; medium-risk by ${U.deadlines.mediumRisk}`,
         ...(cnsa ? [`${REGIMURI['cnsa-2.0'].name} (document date ${REGIMURI['cnsa-2.0'].sourceDate}; read ${REGIMURI['cnsa-2.0'].read}; ${REGIMURI['cnsa-2.0'].verified}): an optional profile for national security systems, cited as secondary`] : []),
       ],

@@ -448,7 +448,13 @@ export function pornesteGateway(cfg, { jurnal = scrieJurnal } = {}) {
       return raspundeJson(req, res, 501, { error: 'not_implemented', detail: 'only chunked transfer-encoding is supported' }, true);
     }
 
-    const upReq = modul.request(optiuniUpstream(req, anteturiCatreUpstream(req, false), false));
+    // http.request arunca SINCRON pe o cale pe care n-o poate scrie (un TAB, pe parserele de dinainte de llhttp 9.3): neprins, oprea tot gateway-ul
+    // (reprodus 2026-12-28 pe Node 18.19.1; Node 24 refuza cererea in parser, inainte de noi).
+    let upReq;
+    try { upReq = modul.request(optiuniUpstream(req, anteturiCatreUpstream(req, false), false)); } catch {
+      req.resume();
+      return raspundeJson(req, res, 400, { error: 'bad_request', detail: 'the request cannot be forwarded' }, true);
+    }
     c.cereriTrimise++;
     const cron = puneCronometre(upReq);
     let raspuns = false;
@@ -510,7 +516,8 @@ export function pornesteGateway(cfg, { jurnal = scrieJurnal } = {}) {
   server.on('upgrade', (req, socket, head) => {
     socket.on('error', () => {});
     if (esteCaleaStarii(req.url) || !req.url.startsWith('/')) { scrieBrut(socket, 400, { error: 'bad_request', detail: 'upgrade not allowed on this path' }); return; }
-    const upReq = modul.request(optiuniUpstream(req, anteturiCatreUpstream(req, true), true));
+    let upReq;
+    try { upReq = modul.request(optiuniUpstream(req, anteturiCatreUpstream(req, true), true)); } catch { scrieBrut(socket, 400, { error: 'bad_request', detail: 'the request cannot be forwarded' }); return; }
     c.cereriTrimise++;
     const cron = puneCronometre(upReq);
     let gata = false;

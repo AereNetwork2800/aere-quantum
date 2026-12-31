@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 // AERE_RAPORT_MODUL: numai pentru controlul negativ (control-negativ-raport-conformitate.mjs: o copie plantata, langa original)
-const { raportConformitate, verificaRaport, natura, sha256Canonic } = await import(process.env.AERE_RAPORT_MODUL || './raport-conformitate.mjs');
+const { raportConformitate, verificaRaport, verificaDerivarea, natura, clasaParametrilor, sha256Canonic } = await import(process.env.AERE_RAPORT_MODUL || './raport-conformitate.mjs');
 import { planeaza } from './plan-migrare.mjs';
 
 const AICI = path.dirname(fileURLToPath(import.meta.url));
@@ -60,20 +60,20 @@ cer('schimbul de cheie din cod de test: in raport, scope test, NU expus azi (fal
 cer('schimbul de cheie din productie ramane expus azi, scope production', kexProd && kexProd.scope === 'production' && kexProd.exposedToday === true);
 cer('rezumatul: inTestCode = 1, iar expusele de azi nu il numara; verdictul spune cate sunt in cod de test', raport.summary.inTestCode === 1 && raport.summary.exposedToday === raport.findings.filter((c) => c.exposedToday === true).length && !raport.findings.some((c) => c.exposedToday === true && c.scope === 'test') && /1 in test code/.test(raport.summary.verdict));
 const kex = dupa((c) => c.ref.startsWith('tls-kex:'));
-cer('schimbul de cheie clasic (scanare) e schimb-de-cheie, expus AZI, cu termenele NIST 2030 si UE 2030 (risc nedeclarat = inalt)',
-  kex && kex.nature === 'key-exchange' && kex.exposedToday && kex.regimes.some((x) => x.regime === 'nist-ir-8547' && x.deadline === '2030-12-31')
+cer('schimbul de cheie clasic (scanare, X25519) e schimb-de-cheie, expus AZI, cu termenele NIST 2027 (curba sub 384 biti) si UE 2030 (risc nedeclarat = inalt)',
+  kex && kex.nature === 'key-exchange' && kex.exposedToday && kex.regimes.some((x) => x.regime === 'nist-transitions' && x.parameters === 'curve-below-384' && x.deadline === '2027-12-31')
   && kex.regimes.some((x) => x.regime === 'eu-2025' && x.deadline === '2030-12-31' && /not declared/.test(x.what)));
-cer('zilele pana la termen se numara de la data raportului (2026-09-28 -> 2030-12-31 = 1555)', kex && kex.regimes[0].days === 1555, kex && String(kex.regimes[0].days));
+cer('zilele pana la termen se numara de la data raportului (2026-09-28 -> 2027-12-31 = 459)', kex && kex.regimes[0].days === 459, kex && String(kex.regimes[0].days));
 const auth = dupa((c) => c.ref.startsWith('tls-cert:'));
-cer('autentificarea clasica e semnatura, BLOCATA de ecosistem, NU expusa azi, dar cu termen', auth && auth.nature === 'signature' && auth.method === 'blocked' && !auth.exposedToday && auth.nearestDeadline === '2030-12-31');
+cer('autentificarea clasica e semnatura, BLOCATA de ecosistem, NU expusa azi, dar cu termen', auth && auth.nature === 'signature' && auth.method === 'blocked' && !auth.exposedToday && auth.nearestDeadline === '2027-12-31' && auth.regimes[0].parameters === null && /not visible/.test(auth.regimes[0].what));
 const conf = dupa((c) => c.ref.includes(':tls12-accepted'));
 cer('TLS 1.2 acceptat e configuratie, fara termen de algoritm', conf && conf.nature === 'configuration' && conf.regimes.length === 0 && conf.nearestDeadline === null);
 const inv = raport.findings.filter((c) => c.ref && !c.ref.startsWith('tls-'));
 cer(`activele din inventar sunt clasificate (niciunul neclasificat): ${inv.map((c) => c.nature).join(', ')}`, inv.length > 0 && inv.every((c) => c.nature !== 'unclassified'));
 const cheie = inv.find((c) => c.nature === 'key-use-unknown');
-cer('cheia privata RSA a inventarului: folosire necunoscuta, cu termenele NIST/UE, dar "expusa azi" = NESTIUT (null), nu fals', cheie && cheie.exposedToday === null && cheie.nearestDeadline === '2030-12-31');
-cer('rezumatul: niciun neclasificat, cel mai apropiat termen 2030-12-31, verdictul numeste expunerea de azi',
-  raport.summary.unclassified === 0 && raport.summary.nearestDeadline === '2030-12-31' && /exposed TODAY/.test(raport.summary.verdict));
+cer('cheia privata RSA a inventarului: folosire necunoscuta, cu termenele NIST/UE, dar "expusa azi" = NESTIUT (null), nu fals', cheie && cheie.exposedToday === null && cheie.nearestDeadline === (cheie.regimes[0].parameters === 'rsa-or-curve-384' ? '2028-12-31' : '2027-12-31') && ['rsa-or-curve-384', null].includes(cheie.regimes[0].parameters), cheie && String(cheie.current) + ' -> ' + cheie.nearestDeadline);
+cer('rezumatul: niciun neclasificat, cel mai apropiat termen 2027-12-31, verdictul numeste expunerea de azi',
+  raport.summary.unclassified === 0 && raport.summary.nearestDeadline === '2027-12-31' && /exposed TODAY/.test(raport.summary.verdict));
 cer('fara CNSA cerut, regimul CNSA nu apare in raport', !raport.regimes['cnsa-2.0'] && raport.findings.every((c) => c.regimes.every((x) => x.regime !== 'cnsa-2.0')));
 cer('fiecare regim din raport isi poarta sursa, data sursei si data citirii', Object.values(raport.regimes).every((g) => g.source && g.sourceDate && g.read));
 
@@ -126,6 +126,20 @@ const refKex = plan.actions.find((a) => String(a.ref).startsWith('tls-kex:'))?.r
 let rc3; try { rc3 = raportConformitate({ plan, organization: 'X', date: '2026-09-29', cnsa: true, cnsaCategories: { [refKex]: 'constructor' } }).report; } catch (e) { rc3 = e; }
 const kc3 = rc3 && rc3.findings ? rc3.findings.find((c) => c.ref === refKex).regimes.find((x) => x.regime === 'cnsa-2.0') : null;
 cer('RC3: o categorie CNSA care e un nume mostenit din prototip ("constructor") nu primeste termen si nu arunca', !!kc3 && kc3.deadline === null, rc3 instanceof Error ? rc3.message.slice(0, 60) : kc3 && kc3.what);
+
+// D-828 (2026-12-31): termenul NIST dupa parametri; numele sunt cele scrise de catalogul inventarului (RSA-<biti>, ECDSA-<curba>, Ed25519, X25519, DH-<biti>, DSA)
+const CLASE = [['ECDSA-secp256r1', 'curve-below-384'], ['ECDSA-secp256k1', 'curve-below-384'], ['Ed25519', 'curve-below-384'], ['X25519', 'curve-below-384'], ['ECDH-brainpoolP256r1', 'curve-below-384'], ['JWS ES256K (secp256k1)', 'curve-below-384'],
+  ['ECDSA-secp384r1', 'rsa-or-curve-384'], ['ECDH-secp521r1', 'rsa-or-curve-384'], ['Ed448', 'rsa-or-curve-384'], ['RSA-2048', 'rsa-or-curve-384'], ['RSA-4096', 'rsa-or-curve-384'],
+  ['RSA-1024', 'already-disallowed'], ['ECDSA-secp192r1', 'already-disallowed'], ['DSA', 'already-disallowed'], ['DSA-2048', 'already-disallowed'], ['DH-2048', 'already-disallowed'],
+  ['RSA', null], ['ECDSA', null], ['ECDSA/RSA', null], ['RSA-SHA256', null], ['', null]];
+const gresite = CLASE.filter(([n_, c]) => clasaParametrilor({ current: n_, problem: n_ ? 'quantum-vulnerable signature (' + n_ + ')' : '' }) !== c).map(([n_]) => n_ || '(gol)');
+cer('RC4: ' + CLASE.length + ' nume de algoritmi, fiecare in clasa lui de parametri (sau null cand marimea nu se vede)', gresite.length === 0, gresite.join(', '));
+const doua = raportConformitate({ plan: { actions: ['ECDSA-secp384r1', 'ECDSA-secp256r1', 'DSA'].map((x) => ({ ref: 'crypto:algorithm:' + x, source: 'inventory', primitive: 'signature', asset: x, problem: 'quantum-vulnerable signature (' + x + ')', current: x })) }, organization: 'X', date: '2026-12-31' });
+cer('RC4: P-384 are termenul 2028, P-256 pe 2027, DSA e deja interzis (zile negative)', doua.report.findings.map((c) => c.regimes[0].deadline).join() === '2028-12-31,2027-12-31,2026-12-30' && doua.report.findings[2].regimes[0].days < 0);
+cer('RC5: raportul emis se reface din propriile constatari (parametrii calatoresc in \'current\')', verificaDerivarea(doua.report, doua.envelope).ok === true && verificaDerivarea(raport, plic).ok === true);
+const mutat = JSON.parse(JSON.stringify(doua.report)); mutat.findings[1].current = 'ECDSA-secp384r1'; mutat.findings[1].problem = 'quantum-vulnerable signature (ECDSA-secp384r1)';
+cer('RC5: CONTROL: o constatare careia i se schimba curba fara termen NU se mai reface', verificaDerivarea(mutat, doua.envelope).ok === false);
+cer('D-828: niciun termen din raport nu mai vine din IR 8547 (2030 / 2035 raman numai ale UE)', raport.findings.every((c) => c.regimes.every((x) => x.regime !== 'nist-ir-8547')) && raport.regimes['nist-transitions'].sourceDate === '2026-12-30');
 
 console.log(`\nraportul de conformitate: ${n - rele}/${n} cum trebuia`);
 process.exitCode = rele ? 1 : 0;
