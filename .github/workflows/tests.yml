@@ -25,7 +25,8 @@ jobs:
           - { name: pq-gateway, dir: pq-gateway, run: 'node proba-pq-gateway.mjs && bash proba-pq-gateway-control-negativ.sh', openssl: true }
           - { name: pq-kms, dir: pq-kms, run: 'node test/proba.mjs && node test/control-negativ.mjs' }
           - { name: pq-secrets, dir: pq-secrets, run: 'node test/proba-secrete.mjs && node test/control-negativ-secrete.mjs', verifier: true }
-          - { name: crypto-inventory, dir: crypto-inventory, run: 'node test/proba.mjs && node test/control-negativ.mjs && node test/proba-timp.mjs' }
+          - { name: crypto-inventory, dir: crypto-inventory, run: 'node --test test/allow.test.mjs test/standards.test.mjs && node test/proba.mjs && node test/control-negativ.mjs && node test/proba-timp.mjs' }
+          - { name: what stays classical, dir: ., run: 'node crypto-inventory/inventar.mjs scan . --exclude-dir fixturi --summary --fail-on vulnerable,weak --allow crypto-allow.txt' }
           - { name: readiness, dir: readiness, run: 'node proba-adrese-private.mjs' }
           - { name: payments, dir: payments, run: 'node proba-risc.mjs && node proba-verifica-chitanta.mjs' }
           - { name: market-settlement, dir: market-settlement, run: 'node proba-judecata.mjs' }

@@ -20,10 +20,13 @@
 //    din 2025, exclusiv din 2033; semnarea software/firmware: 2025 / 2030; echipamente de retea: 2026 / 2030; sisteme de operare:
 //    2027 / 2033. Categoria unui activ nu se vede din inventar: se da explicit (`cnsaCategories`), altfel se presupune "web-cloud"
 //    pentru ce vine din scanarea TLS si se SCRIE ca presupunere.
+//  - MAS (Singapore), circulara PROPUSA pentru institutiile financiare (consultarea P019-2026, 6 nov 2026, inchisa pe 23 nov; citita in PDF-ul
+//    MAS pe 2027-01-01; profil OPTIONAL, `mas`): plan pana la 31.12.2027, sistemele critice pana la 31.12.2030, restul pana la 31.12.2034;
+//    CIIO, DSIB si NETS depun planul la MAS pana la 30.06.2027, iar CIIO termina sistemele CII pana la 31.12.2029. Nu obliga juridic, si e un proiect: raportul o spune.
 // Raportul e in ENGLEZA (forma 2, 2026-09-29): il citesc clientul si auditorul lui.
 //
 //   import { raportConformitate, verificaRaport } from './raport-conformitate.mjs'
-//   const r = raportConformitate({ plan, organization, risk: 'high'|'medium', date: '2026-09-28', cnsa: false|true, cnsaCategories })
+//   const r = raportConformitate({ plan, organization, risk: 'high'|'medium', date: '2026-09-28', cnsa: false|true, cnsaCategories, mas: 'fi'|'dsib'|'ciio' })
 //   -> { report, envelope, evidenceHash }  (envelope = AIP-23 compliance, evidenceHash = sha256 al raportului canonic)
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -34,7 +37,13 @@ const PK = [new URL('../proof-kinds/proof-kinds.mjs', import.meta.url), new URL(
 if (!PK) throw new Error('raport-conformitate: the proof-kinds builder is not beside the control plane (../proof-kinds) nor in tools/');
 const { buildProof } = await import(PK.href);
 
-export const VERSIUNE = 'aere-quantum/compliance-report/3 (2026-12-31)';
+export const VERSIUNE = 'aere-quantum/compliance-report/4 (2027-01-01)';
+// profilurile MAS: ce fel de institutie e (ea stie; nu se ghiceste)
+export const PROFILURI_MAS = Object.freeze({
+  fi: Object.freeze({ name: 'financial institution', plan: '2027-12-31', planTo: 'developed', critical: '2030-12-31' }),
+  dsib: Object.freeze({ name: 'domestic systemically important bank, or NETS', plan: '2027-06-30', planTo: 'submitted to MAS', critical: '2030-12-31' }),
+  ciio: Object.freeze({ name: 'critical information infrastructure owner', plan: '2027-06-30', planTo: 'submitted to MAS', critical: '2029-12-31' }),
+});
 export const REGIMURI = Object.freeze({
   'nist-transitions': Object.freeze({
     name: 'NIST, Cryptographic Algorithm Transitions',
@@ -52,6 +61,13 @@ export const REGIMURI = Object.freeze({
     source: 'https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography',
     sourceDate: '2025-06-23', read: '2026-09-28', verified: 'primary (the date) and secondary (the text of the deadlines)',
     deadlines: Object.freeze({ inventory: '2026-12-31', highRisk: '2030-12-31', mediumRisk: '2035-12-31' }),
+  }),
+  'mas-proposed': Object.freeze({
+    name: 'Proposed Circular on Financial Sector Quantum-Safe Migration Guidance and Timelines (Monetary Authority of Singapore, consultation P019-2026)',
+    source: 'https://www.mas.gov.sg/publications/consultations/2026/consultation-paper-on-quantum-safe-migration-guidance-and-timelines-for-the-financial-sector',
+    sourceDate: '2026-11-06', read: '2027-01-01', verified: 'primary',
+    status: 'proposed: the consultation closed on November 23, 2026 and no final circular was found on the date read; supervisory expectations, not legally binding obligations',
+    deadlines: Object.freeze({ plan: '2027-12-31', criticalSystems: '2030-12-31', remainingSystems: '2034-12-31', planSubmittedByCiioDsibNets: '2027-06-30', ciiSystems: '2029-12-31' }),
   }),
   'cnsa-2.0': Object.freeze({
     name: 'CNSA 2.0 (NSA), national security systems',
@@ -109,9 +125,9 @@ function termenNist(a, date) {
 const zile = (de, pana) => Math.floor((Date.parse(pana + 'T23:59:59Z') - Date.parse(de + 'T00:00:00Z')) / 86400e3);
 
 /**
- * @param {{plan: object, organization: string, risk?: 'high'|'medium', date: string, cnsa?: boolean, cnsaCategories?: object}} p
+ * @param {{plan: object, organization: string, risk?: 'high'|'medium', date: string, cnsa?: boolean, cnsaCategories?: object, mas?: 'fi'|'dsib'|'ciio'}} p
  */
-export function raportConformitate({ plan, organization, risk, date, cnsa = false, cnsaCategories = {} } = {}) {
+export function raportConformitate({ plan, organization, risk, date, cnsa = false, cnsaCategories = {}, mas } = {}) {
   if (!plan || !Array.isArray(plan.actions)) throw new Error('compliance report: a plan without actions (the output of the planner is needed)');
   if (!organization) throw new Error('compliance report: organization is required');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) throw new Error('compliance report: date is required, YYYY-MM-DD (the report is a dated snapshot)');
@@ -119,6 +135,8 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
   const zi0 = new Date(date + 'T00:00:00Z');
   if (Number.isNaN(zi0.getTime()) || zi0.toISOString().slice(0, 10) !== date) throw new Error('compliance report: date is not a real calendar day');
   if (risk !== undefined && risk !== 'high' && risk !== 'medium') throw new Error('compliance report: risk = high | medium');
+  if (mas !== undefined && !(typeof mas === 'string' && Object.hasOwn(PROFILURI_MAS, mas))) throw new Error('compliance report: mas = fi | dsib | ciio');
+  const M = mas ? PROFILURI_MAS[mas] : null, MT = REGIMURI['mas-proposed'].deadlines;
   const U = REGIMURI['eu-2025'], C = REGIMURI['cnsa-2.0'];
   const constatari = [];
   for (const a of plan.actions) {
@@ -130,6 +148,12 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
       reg.push({ regime: 'eu-2025', deadline: tu, what: risk === 'medium' ? 'medium risk: transition by 2035' : risk === 'high'
         ? 'high risk: no vulnerable mechanism used stand-alone after 2030 (hybrid is compliant)' : 'risk not declared: the high-risk deadline (2030) applies until it is declared',
         days: zile(date, tu) });
+      if (M) {
+        const tm = risk === 'medium' ? MT.remainingSystems : M.critical;
+        reg.push({ regime: 'mas-proposed', deadline: tm, what: risk === 'medium' ? 'a system that is not critical: migrated by the end of 2034 (proposed)'
+          : `${mas === 'ciio' ? 'a system of the critical information infrastructure: migrated by the end of 2029' : 'a critical system: migrated by the end of 2030'} (proposed)${risk === 'high' ? '' : '; risk not declared: the date for critical systems applies until it is declared'}`,
+          days: zile(date, tm) });
+      }
       if (cnsa) {
         // RC3 (2026-09-29): numai chei PROPRII (Object.hasOwn); o categorie ca 'constructor' sau un ref '__proto__' luau valori mostenite din prototip
         const data_ = Object.hasOwn(cnsaCategories, a.ref) ? cnsaCategories[a.ref] : null;
@@ -164,7 +188,8 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     inTestCode: constatari.filter((c) => c.scope === 'test').length,
     blockedByEcosystem: constatari.filter((c) => c.method === 'blocked').length,
     nearestDeadline: cuTermen.map((c) => c.nearestDeadline).sort()[0] || null,
-    euInventory2026: date <= U.deadlines.inventory ? 'this report is a dated inventory (the EU requirement for 31.12.2026)' : 'the EU inventory deadline (31.12.2026) has passed',
+    euInventory2026: date <= U.deadlines.inventory ? 'this report is a dated inventory (the EU requirement for 31.12.2026)' : 'the EU inventory deadline (31.12.2026) has passed; this report is an inventory dated after it',
+    ...(M ? { masPlan: { institution: M.name, deadline: M.plan, days: zile(date, M.plan), what: `a migration plan approved by the board or senior management, ${M.planTo} by ${M.plan} (proposed); the findings of this report are its first part, the inventory with the migration approach by priority; risk framework and procurement, interim controls, capability gaps and vendors remain to be written by the institution` } } : {}),
   };
   const vulnerabile = rezumat.keyExchange + rezumat.signatures + rezumat.unknownUse;
   // RC1 (2026-09-29): actiunile NECLASIFICATE nu sunt judecate; cu ele, raportul nu are voie sa spuna "fara algoritmi vulnerabili"
@@ -174,14 +199,15 @@ export function raportConformitate({ plan, organization, risk, date, cnsa = fals
     ? 'no quantum-vulnerable public-key algorithm in what was measured'
     : `${vulnerabile} quantum-vulnerable assets; nearest deadline ${rezumat.nearestDeadline}${rezumat.exposedToday ? `; ${rezumat.exposedToday} exposed TODAY (harvest now, decrypt later)` : ''}${rezumat.unknownUse ? `; ${rezumat.unknownUse} of unknown use (exposure today not known)` : ''}${rezumat.inTestCode ? `; ${rezumat.inTestCode} in test code (not exposed today)` : ''}`;
   const raport = {
-    v: 2, version: VERSIUNE, organization, date, risk: risk || null, cnsa: !!cnsa,
-    regimes: Object.fromEntries(Object.entries(REGIMURI).filter(([k]) => cnsa || k !== 'cnsa-2.0')),
+    v: 2, version: VERSIUNE, organization, date, risk: risk || null, cnsa: !!cnsa, ...(M ? { mas } : {}),
+    regimes: Object.fromEntries(Object.entries(REGIMURI).filter(([k]) => (cnsa || k !== 'cnsa-2.0') && (M || k !== 'mas-proposed'))),
     plan: { version: plan.version || null, summary: plan.summary || null },
     summary: rezumat, findings: constatari,
     limits: [
       'The report covers only what was inventoried and scanned; an asset that was not measured does not appear, and its absence does not mean compliance.',
       'It is not a certification and not a legal opinion; the deadlines are those of the documents named, as read on the date written beside each.',
       'The NIST dates are those of its Cryptographic Algorithm Transitions page of December 30, 2026; they bind US federal use, and other organizations use them as a reference.',
+      ...(M ? ['The Singapore dates are those of a circular that was still a proposal on the date read; its final text may differ.'] : []),
     ],
   };
   const evidenta = sha256Canonic(raport);
@@ -242,7 +268,7 @@ export function verificaDerivarea(raport, plic) {
   }
   const p = raport.plan && typeof raport.plan === 'object' ? raport.plan : {};
   let d;
-  try { d = raportConformitate({ plan: { version: p.version, summary: p.summary, actions: actiuni }, organization: raport.organization, risk: raport.risk === null ? undefined : raport.risk, date: raport.date, cnsa: raport.cnsa === true, cnsaCategories }); }
+  try { d = raportConformitate({ plan: { version: p.version, summary: p.summary, actions: actiuni }, organization: raport.organization, risk: raport.risk === null ? undefined : raport.risk, date: raport.date, cnsa: raport.cnsa === true, cnsaCategories, mas: raport.mas }); }
   catch (e) { return { ok: false, reason: 'the report cannot be made again from its own findings: ' + String(e.message).slice(0, 160) }; }
   const unde = primaDiferenta(json(d.report), json(raport));
   if (unde) return { ok: false, reason: `the report is not what the report generator gives for its own findings (it differs at ${unde})` };

@@ -11,11 +11,11 @@ export const CLS = Object.freeze({
 });
 
 export const REC = Object.freeze({
-  SIG: 'Migrate signatures to ML-DSA-65 (FIPS 204), or to a hybrid (composite) classical+ML-DSA signature during the transition so that both would have to be broken. For long-lived roots of trust consider SLH-DSA (FIPS 205). Keys and signatures grow (ML-DSA-65: 1,952-byte public key, 3,309-byte signature): check protocol, storage and column limits. Composite signatures for X.509 were still an IETF draft when this rule was written.',
-  KEX: 'For TLS, offer the hybrid group X25519MLKEM768 in TLS 1.3 (built into Go 1.24+ and OpenSSL 3.5+). For application-level key establishment use ML-KEM-768 (FIPS 203), ideally combined with X25519 during the transition. Traffic protected by a classical key exchange can be recorded now and decrypted later, so start with data that must stay confidential for years.',
+  SIG: 'Migrate signatures to ML-DSA-65 (FIPS 204), or to a hybrid (composite) classical+ML-DSA signature during the transition so that both would have to be broken. For long-lived roots of trust consider SLH-DSA (FIPS 205). Keys and signatures grow (ML-DSA-65: 1,952-byte public key, 3,309-byte signature): check protocol, storage and column limits. For X.509 certificates, ML-DSA is specified in RFC 9881 and its combination with a classical signature in RFC 10073 (November 2026): check that your certificate authority and every verifier support the one you choose.',
+  KEX: 'For TLS, offer the hybrid group X25519MLKEM768 in TLS 1.3 (RFC 10024; built into Go 1.24+ and OpenSSL 3.5+). For SSH, prefer mlkem768x25519-sha256 (RFC 10042). For application-level key establishment use ML-KEM-768 (FIPS 203), ideally combined with X25519 during the transition. Traffic protected by a classical key exchange can be recorded now and decrypted later, so start with data that must stay confidential for years.',
   PKE: 'Replace RSA encryption and key transport with ML-KEM-768 (FIPS 203) used as a KEM in front of an AEAD such as AES-256-GCM, ideally hybrid with X25519 during the transition. Ciphertexts recorded today become readable once a cryptographically relevant quantum computer exists; re-encrypt data that must stay confidential for years.',
   SECP256K1: 'secp256k1 ECDSA is fixed by the account and transaction format of Ethereum-style and Bitcoin-style chains, so this is not a library swap. Plan the migration at the account level: move control of funds and roles to an account whose owner is a post-quantum key (for example an ML-DSA or Falcon key checked by a smart-contract account or by the chain itself), and stop reusing addresses whose public key is already exposed on chain.',
-  JWT: 'There is no final standard for post-quantum JWS/JWT yet: ML-DSA for JOSE and COSE was an IETF draft when this rule was written, and mainstream JWT libraries do not ship it by default. What you can do now: keep token lifetimes short, use HS256/HS512 where issuer and verifier can share a secret, inventory where verification keys live so they can be rotated, and plan a hybrid (classical + ML-DSA) signature once the specification is final and your library supports it.',
+  JWT: 'RFC 9964 (May 2026) defines ML-DSA for signed tokens: the algorithms ML-DSA-44, ML-DSA-65 and ML-DSA-87, with keys of type AKP. Libraries that implement it include jose (JavaScript), jwcrypto (Python) and jwt-simple (Rust). The issuer and every verifier have to support it, and a token grows by about 3 to 6 KB, so check header and cookie limits first. Until then: keep token lifetimes short, use HS256/HS512 where issuer and verifier can share a secret, keep a list of where verification keys live so they can be rotated, and read the accepted algorithm from a setting.',
   JWT_NONE: 'An unsigned JWT ("none") must never be accepted: remove it from the accepted algorithms.',
   HASH_WEAK: 'Replace with SHA-256, SHA-384 or SHA3-256. If this is a non-security checksum (cache key, deduplication), document that; for passwords use a password hash (Argon2id, scrypt, bcrypt, or PBKDF2-HMAC-SHA-256 with a high iteration count).',
   CIPHER_WEAK: 'Replace with AES-256-GCM or ChaCha20-Poly1305, with a unique nonce per key.',
@@ -414,8 +414,10 @@ export function grupTls(nume) {
   return { grup: 'UNKNOWN', motiv: `Key-exchange group "${t}" is not in this tool's catalog.` };
 }
 
-// algoritmii JWS (RFC 7518 + RFC 8037 + RFC 8812)
+// algoritmii JWS (RFC 7518 + RFC 8037 + RFC 8812 + RFC 9964)
 export function jws(alg) {
+  const pq = /^ML-DSA-(44|65|87)$/.exec(alg);
+  if (pq) return { grup: 'MLDSA', param: pq[1], context: 'jwt' };
   const m = /^(HS|RS|PS|ES)(256|384|512)$/.exec(alg);
   if (m) {
     const hash = 'SHA' + m[2];
@@ -430,4 +432,4 @@ export function jws(alg) {
   if (alg === 'none') return { grup: 'JWT-NONE' };
   return null;
 }
-export const JWS_RE = /^(?:(?:HS|RS|PS|ES)(?:256|384|512)|ES256K|EdDSA|Ed25519|none)$/;
+export const JWS_RE = /^(?:(?:HS|RS|PS|ES)(?:256|384|512)|ES256K|EdDSA|Ed25519|ML-DSA-(?:44|65|87)|none)$/;

@@ -104,11 +104,11 @@ Every finding carries one class, a written reason and, when action is needed, a 
 | `unknown` | The algorithm cannot be determined statically: it comes from a parameter, from configuration, from a key loaded at run time, or from a library that offers many algorithms without a recognized call. |
 
 Recommendations are concrete but do not pretend a migration is simple. Examples: key exchange in TLS
-moves to X25519MLKEM768; signatures move to ML-DSA-65 or a hybrid classical+ML-DSA signature (the
-X.509 composite signature format was still an IETF draft when the rules were written); secp256k1 in a
+moves to X25519MLKEM768 (RFC 10024); signatures move to ML-DSA-65 or a hybrid classical+ML-DSA signature
+(RFC 10073 for X.509 certificates); secp256k1 in a
 wallet moves at the account level to an account with a post-quantum owner, which is a protocol change
-and not a library swap; for JWT the tool says plainly that no final post-quantum JWS standard exists
-yet. Statements about standards and runtime defaults reflect the time the rules were written; check
+and not a library swap; signed tokens (JWT) move to the ML-DSA algorithms of RFC 9964. Statements about
+standards and runtime defaults were last read on January 1, 2027; check
 the current status before acting on them.
 
 A finding states which algorithm appears where. It does not judge intent: a TLS scanner that
@@ -160,6 +160,9 @@ node inventar.mjs scan <dir> [options]
   --out <file>            write the CBOM to <file> (default: stdout, unless --summary is given)
   --summary               print the text summary
   --fail-on <list>        exit 1 when findings match: vulnerable, weak, unknown, any (comma-separated)
+  --allow <file>          findings that --fail-on accepts, one per line: <file> | <algorithm> | <why it stays>;
+                          a line that matches nothing any more also fails
+  --write-allow <file>    write the first such list from what --fail-on finds today (never overwrites a file)
   --max-file-bytes <n>    skip and count files larger than n bytes (default 1048576)
   --max-files <n>         read at most n files; the rest are counted, not read (default 50000)
   --exclude-dir <name>    do not descend into directories with this name (repeatable)
@@ -168,7 +171,7 @@ node inventar.mjs scan <dir> [options]
   --findings-json <file>  write the raw findings, one object per occurrence
 ```
 
-Exit codes: `0` success, `1` the `--fail-on` condition is met, `2` usage or scan error.
+Exit codes: `0` success, `1` the `--fail-on` condition is met or an `--allow` line matches nothing, `2` usage or scan error.
 
 `--fail-on vulnerable` matches every finding a quantum computer would break, including `weak-now`
 findings that are also quantum-vulnerable.
@@ -191,7 +194,40 @@ findings that are also quantum-vulnerable.
 
 Start with `--fail-on weak` if the goal is to block known-broken algorithms first, and add
 `vulnerable` once a migration plan exists; failing a build on every ECDSA use from day one usually
-only teaches people to disable the check.
+only teaches people to disable the check. Or keep `vulnerable` and write down what you accept, below.
+
+On GitHub the same scan is one step, and its summary appears on the page of the run:
+
+```yaml
+- uses: AereNetwork2800/aere-quantum/crypto-inventory@main
+  with:
+    fail-on: vulnerable
+    allow: crypto-allow.txt
+```
+
+For a check that decides what may be merged, put the full commit number of a version you have read in the place of `main`.
+
+### Findings you accept, with their reason
+
+Most code bases cannot drop RSA or ECDSA this year: a partner, a standard or a chain still asks for them. A check that
+fails on all of it gets switched off. So the accepted places go into a file, each with its reason, and the build stops
+only on what is not in the file:
+
+```
+# <file> | <algorithm> | <why it stays>
+src/login/oidc.js | JWS RS256 | the identity provider signs with RSA; its own plan says 2028
+src/wallet/**     | *         | ordinary accounts on the chain are secp256k1
+```
+
+```
+node inventar.mjs scan . --fail-on vulnerable --write-allow crypto-allow.txt   # once: the list of today, reasons to fill in
+node inventar.mjs scan . --fail-on vulnerable --allow crypto-allow.txt         # from then on, in every build
+```
+
+- `<file>` is the path as the scan prints it, or a folder written as `folder/**`. No other pattern is accepted, and an
+  entry that would accept everything is refused.
+- A line without a reason is refused. A line left at "to do" passes and is counted in the output.
+- A line that matches nothing any more stops the build too: an old exception must not wait for new code.
 
 ### As a module
 
@@ -224,6 +260,8 @@ console.log(renderSummary(result));
 ## Tests
 
 ```
+node --test test/allow.test.mjs     # 9 tests of the accepted list, through the command line
+node --test test/standards.test.mjs # 4 tests of the post-quantum token algorithms and of the standards named in the advice
 node test/proba.mjs                 # 75 probes: fixtures per language with the exact expected findings
 node test/control-negativ.mjs       # breaks the scanner in a copy, one rule at a time (38 mutations), and
                                     # requires the matching probe to fail while the rest of the suite still runs

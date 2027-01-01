@@ -1,0 +1,49 @@
+# The classical cryptography that stays in this repository, each place with its reason.
+# The build of this repository reads this list and stops on any other use:
+#   node crypto-inventory/inventar.mjs scan . --exclude-dir fixturi --fail-on vulnerable,weak --allow crypto-allow.txt
+# <file> | <algorithm> | <why it stays>
+
+# The code itself
+identity/identity.mjs | Ed25519 | the classical half of a hybrid signature, Ed25519 and ML-DSA-65 over the same message; both must verify
+identity/travel-rule.mjs | X25519 | the classical half of a hybrid key exchange, X25519 and ML-KEM-768; both secrets enter the key derivation
+identity/sdjwt.mjs | signature-with-SHA-256 | ES256 is the algorithm of the examples in RFC 9901, kept to work with the credentials of other systems; for the keys of an Aere identity the default is ML-DSA-65
+pq-kms/kms.mjs | X25519 | the classical half of a hybrid envelope, X25519 and ML-KEM-768; both secrets enter the key derivation
+pq-kms/kms.mjs | Ed25519 | the classical half of a hybrid signature, Ed25519 and ML-DSA-65; both must verify
+pq-gateway/pq-gateway.mjs | TLSv1.2 | only the link behind the gateway, to the service it protects, and only outside the mode hybrid-only; what the gateway itself listens on is TLS 1.3
+readiness/readiness-service.mjs | X25519 | the scanner asks a server for the classical groups on purpose, to report what it still accepts
+readiness/readiness-service.mjs | ECDH-secp256r1 | the scanner asks a server for the classical groups on purpose, to report what it still accepts
+readiness/readiness-service.mjs | ECDH-secp384r1 | the scanner asks a server for the classical groups on purpose, to report what it still accepts
+readiness/readiness-service.mjs | TLSv1.2 | the scanner asks a server for TLS 1.2 on purpose, to report whether it still accepts it
+
+# Tests: a classical key that must be refused, or the other side of an exchange
+agents/proba-agent-aprobare.mjs | Ed25519 | test: an approval signed with a classical key must be refused
+agents/proba-agent-ledger.mjs | Ed25519 | test: a ledger and an equivocation proof made with a classical key must be refused
+agents/proba-martor-agenti.mjs | Ed25519 | test: a ledger head signed with a classical key must be refused
+ai-trust/proba-lant-de-incredere.mjs | Ed25519 | test: a chain of trust with a classical key in it must be refused
+ai-trust/proba-lant-de-incredere.mjs | ECDSA-secp256k1 | test: writes the ledger head on the public test network from an ordinary account, through the ethers library
+conformance/genereaza-vectori.mjs | Ed25519 | makes the published invalid vectors, where a classical key declares itself post-quantum, and the classical half of the valid hybrid ones
+control-plane/dovezi/retete-2026-10-18/go/main.go | ECDSA-secp256r1 | the recorded run of the Go recipe: the self-signed certificate of the test server
+control-plane/dovezi/retete-2026-10-18/go/main.go | X25519 | the recorded run of the Go recipe: the classical fallback the recipe names after X25519MLKEM768
+control-plane/proba-remediere.mjs | ECDH-secp256r1 | test: the classical server the plan must recognize and repair
+control-plane/proba-remediere.mjs | TLSv1.2 | test: the classical server the plan must recognize and repair
+control-plane/proba-remediere.mjs | X25519 | test: the classical server the plan must recognize and repair
+crypto-inventory/test/proba.mjs | EC-secp256r1 | test: a classical certificate the inventory must find
+device-identity/proba-device.mjs | Ed25519 | test: a device with a classical key must be refused
+device-operation/proba-operation.mjs | Ed25519 | test: an operation under a classical key must be refused
+exposure-report/proba-expunere.mjs | EC-secp256r1 | test: a classical certificate the report must find
+exposure-report/proba-expunere.mjs | signature-with-SHA-256 | test: signs that certificate
+identity/interop/interop-sdjwt-vc.mjs | EC-secp256r1 | test against another library's credentials, which are signed with ES256
+identity/interop/interop-sdjwt-vc.mjs | ECDSA | test against another library's credentials, which are signed with ES256
+identity/interop/interop-sdjwt-vc.mjs | Ed25519 | test against another library's credentials, which are signed with EdDSA
+identity/interop/interop-sdjwt.mjs | EC-secp256r1 | test against another library's credentials, which are signed with ES256
+identity/interop/interop-sdjwt.mjs | ECDSA | test against another library's credentials, which are signed with ES256
+identity/interop/interop-sdjwt.mjs | Ed25519 | test against another library's credentials, which are signed with EdDSA
+identity/interop/interop-sdjwt.mjs | signature-with-SHA-256 | test against another library's credentials, which are signed with ES256
+identity/proba-sdjwt.mjs | EC-secp256r1 | test: another issuer's key, and a private key where a public one is asked for; both must be refused
+pq-gateway/proba-pq-gateway.mjs | EC-secp256r1 | test: a key that does not belong to the certificate; the gateway must refuse to start
+pq-gateway/proba-pq-gateway.mjs | SHA-1 | test: the WebSocket handshake asks for SHA-1 (RFC 6455); it protects nothing
+pq-gateway/proba-pq-gateway.mjs | TLSv1.2 | test: an old client and an old service, which must be refused or counted
+pq-gateway/proba-pq-gateway.mjs | X25519 | test: a service with classical groups only, which must be refused or counted
+pq-kms/test/proba.mjs | Ed25519 | test: the classical half, broken on its own
+pq-kms/test/proba.mjs | X25519 | test: the classical half, opened by hand and attacked on its own
+verify-layer/proba-sidecar.mjs | Ed25519 | test: an envelope signed with a classical key must be refused

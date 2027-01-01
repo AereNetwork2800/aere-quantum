@@ -141,5 +141,17 @@ const mutat = JSON.parse(JSON.stringify(doua.report)); mutat.findings[1].current
 cer('RC5: CONTROL: o constatare careia i se schimba curba fara termen NU se mai reface', verificaDerivarea(mutat, doua.envelope).ok === false);
 cer('D-828: niciun termen din raport nu mai vine din IR 8547 (2030 / 2035 raman numai ale UE)', raport.findings.every((c) => c.regimes.every((x) => x.regime !== 'nist-ir-8547')) && raport.regimes['nist-transitions'].sourceDate === '2026-12-30');
 
+// MAS (Singapore), circulara propusa (2027-01-01): optional, cu felul institutiei spus de ea
+const mk = (o) => raportConformitate({ plan, organization: 'Exemplu SRL', date: '2027-01-01', ...o }), tmas = (r) => r.report.findings.find((c) => c.ref.startsWith('tls-kex:')).regimes.find((x) => x.regime === 'mas-proposed');
+cer('MAS: fara cerere, regimul nu apare nicaieri', !raport.regimes['mas-proposed'] && !('mas' in raport) && !raport.summary.masPlan && raport.findings.every((c) => c.regimes.every((x) => x.regime !== 'mas-proposed')));
+const mf = mk({ mas: 'fi', risk: 'high' }), md = mk({ mas: 'dsib', risk: 'high' }), mc = mk({ mas: 'ciio', risk: 'high' }), mm = mk({ mas: 'fi', risk: 'medium' });
+cer('MAS: sistem critic 2030 (fi, dsib) si 2029 (ciio); sistem necritic 2034', [mf, md, mc, mm].map((x) => tmas(x).deadline).join() === '2030-12-31,2030-12-31,2029-12-31,2034-12-31');
+cer('MAS: planul pana la 31.12.2027 (364 de zile); depus la MAS pana la 30.06.2027 (180 de zile) pentru dsib si ciio', [mf, md, mc].map((x) => x.report.summary.masPlan.deadline + ':' + x.report.summary.masPlan.days).join() === '2027-12-31:364,2027-06-30:180,2027-06-30:180');
+cer('MAS: raportul spune ca e o propunere, in regim si in limite', /^proposed/.test(mf.report.regimes['mas-proposed'].status) && mf.report.limits.some((x) => /still a proposal/.test(x)) && /proposed/.test(tmas(mf).what));
+cer('MAS: risc nedeclarat = data sistemelor critice, spus ca atare', tmas(mk({ mas: 'fi' })).deadline === '2030-12-31' && /not declared/.test(tmas(mk({ mas: 'fi' })).what));
+cer('MAS: raportul se reface din propriile constatari; felul institutiei schimbat dupa aceea NU', [mf, md, mc, mm].every((x) => verificaDerivarea(x.report, x.envelope).ok === true) && verificaDerivarea({ ...md.report, mas: 'fi' }, md.envelope).ok === false);
+let masRau = 0; for (const x of ['bank', 'constructor', '', null, true]) { try { mk({ mas: x }); } catch (e) { if (/mas = fi/.test(e.message)) masRau++; } }
+cer('MAS: un fel de institutie necunoscut (si un nume mostenit din prototip) e refuzat cu motivul', masRau === 5, String(masRau));
+
 console.log(`\nraportul de conformitate: ${n - rele}/${n} cum trebuia`);
 process.exitCode = rele ? 1 : 0;

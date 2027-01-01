@@ -32,6 +32,12 @@ notarization command of the verification layer and for the agents' x402 wallet (
 
 Each component's README says what it is **not** and what is **not measured**. No third party has reviewed any of them.
 
+## What stays classical here
+
+[`crypto-allow.txt`](crypto-allow.txt) lists every classical algorithm this repository still uses, file by file, each with its reason: the
+classical half of a hybrid pair, a standard that other systems speak, or a test. The build runs our own inventory on the repository and
+stops on any use that is not in the list, and on any line of the list that no longer matches anything.
+
 ## How each is checked
 
 Every component ships its test suite and a negative control: the control plants a real defect in a copy of the code, one at a time,
@@ -68,4 +74,4 @@ interface, command line and data (`definePolicy`, `verifyLedger`, `approve`, ...
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Files: 1264 (pq-gateway 8, pq-kms 10, pq-secrets 6, pq-pki 6, crypto-inventory 82, verify-layer 56, proof-kinds 3, control-plane 30, agents 46, identity 24, proof-of-ai 3, ai-trust 6, verifiable-data 7, market-settlement 10, payments 10, conformance 803, device-identity 11, device-operation 114, exposure-report 18, readiness 4).
+MIT, see [LICENSE](LICENSE). Files: 1269 (pq-gateway 8, pq-kms 10, pq-secrets 6, pq-pki 6, crypto-inventory 86, verify-layer 56, proof-kinds 3, control-plane 30, agents 46, identity 24, proof-of-ai 3, ai-trust 6, verifiable-data 7, market-settlement 10, payments 10, conformance 803, device-identity 11, device-operation 114, exposure-report 18, readiness 4).

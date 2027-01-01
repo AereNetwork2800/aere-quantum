@@ -53,6 +53,9 @@ const P = [
   ['P3', "const cc = typeof cat === 'string' && Object.hasOwn(C.categories, cat) ? C.categories[cat] : null;", 'const cc = cat ? C.categories[cat] : null;', ['RC3:']],
   // D-828: curbele mici primesc termenul curbelor mari; parametrii nu mai calatoresc la refacere
   ['P4', "if (curbe.some((b) => b < 384)) return 'curve-below-384';", "if (curbe.some((b) => b < 384)) return 'rsa-or-curve-384';", ['RC4:']],
+  // MAS: proprietarul de infrastructura critica primeste data celorlalti; refacerea uita felul institutiei
+  ['P6', "planTo: 'submitted to MAS', critical: '2029-12-31'", "planTo: 'submitted to MAS', critical: '2030-12-31'", ['MAS: sistem critic']],
+  ['P7', 'cnsaCategories, mas: raport.mas }); }', 'cnsaCategories }); }', ['MAS: raportul se reface']],
   ['P5', 'problem: f.problem, current: f.current, urgency:', 'problem: f.problem, current: undefined, urgency:', ['RC5:']],
 ];
 for (const [id, a, b, tinte] of P) {
@@ -62,5 +65,5 @@ for (const [id, a, b, tinte] of P) {
 }
 const ramase = fs.readdirSync(AICI).filter((f) => f.startsWith('.plantat-raport-'));
 if (sha(SRC) !== inainte || ramase.length) { stricate++; console.log('  STRICAT  originalul s-a schimbat sau au ramas copii: ' + ramase.join(',')); }
-console.log(`\ncontrolul negativ RC1-RC5: prinse ${prinse}/${total}, stricate ${stricate}`);
+console.log(`\ncontrolul negativ RC1-RC5 si MAS: prinse ${prinse}/${total}, stricate ${stricate}`);
 process.exitCode = stricate ? 2 : prinse === total ? 0 : 1;

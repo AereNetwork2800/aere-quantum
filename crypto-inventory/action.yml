@@ -1,0 +1,18 @@
+name: Cryptographic inventory (CBOM)
+description: Finds the cryptography in your source code, says what a quantum computer would break and what is weak today, writes a CycloneDX 1.6 CBOM, and can stop the build on anything that has no written reason.
+inputs:
+  path: { description: Folder to scan, default: . }
+  fail-on: { description: 'Stop the build on: vulnerable, weak, unknown, any (comma-separated). Empty: only report', default: '' }
+  allow: { description: 'File with the accepted findings, one per line: <file> | <algorithm> | <why it stays>', default: '' }
+  cbom: { description: Where to write the CBOM, default: cbom.json }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { P: '${{ inputs.path }}', F: '${{ inputs.fail-on }}', A: '${{ inputs.allow }}', O: '${{ inputs.cbom }}' }
+      run: |
+        a=(scan "$P" --out "$O" --summary); [ -n "$F" ] && a+=(--fail-on "$F"); [ -n "$A" ] && a+=(--allow "$A")
+        code=0; node "$GITHUB_ACTION_PATH/inventar.mjs" "${a[@]}" > "$RUNNER_TEMP/inventory.txt" 2> "$RUNNER_TEMP/inventory.err" || code=$?
+        cat "$RUNNER_TEMP/inventory.txt" "$RUNNER_TEMP/inventory.err"
+        { echo '```'; cat "$RUNNER_TEMP/inventory.err" "$RUNNER_TEMP/inventory.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        exit $code

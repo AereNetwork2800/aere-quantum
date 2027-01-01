@@ -180,9 +180,9 @@ proba('clasificare: fiecare gasire vulnerabila sau slaba are motiv si recomandar
   }
 });
 
-proba('clasificare: JWT asimetric spune ca standardul post-cuantic nu e final', () => {
+proba('clasificare: JWT asimetric numeste standardul post-cuantic (RFC 9964)', () => {
   const g = gasiriDin(scan(FIX), 'js/biblioteci.ts').find((x) => x.name === 'JWS RS256');
-  asigura(g && /no final standard/.test(g.recommendation) && /draft/.test(g.recommendation), 'recomandarea JWT nu spune ca nu exista standard final');
+  asigura(g && /RFC 9964/.test(g.recommendation) && !/draft|no final standard/.test(g.recommendation), 'recomandarea JWT nu numeste RFC 9964');
 });
 
 // --- negative ---
