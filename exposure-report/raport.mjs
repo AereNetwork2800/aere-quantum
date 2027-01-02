@@ -42,6 +42,11 @@ const TERMENE = primul([process.env.AERE_EXPUNERE_TERMENE, '../../../cloud-gatew
 const PK = primul([process.env.AERE_EXPUNERE_PROOF_KINDS, '../../proof-kinds/proof-kinds.mjs', '../../../aere-quantum/proof-kinds/proof-kinds.mjs', '../proof-kinds/proof-kinds.mjs']);
 if (!TERMENE || !PK) { console.error('raport.mjs: the compliance-report module (deadlines) or the proof-kinds builder is not beside this tool'); process.exit(1); }
 const { REGIMURI, canonicJson, sha256Canonic } = await import(pathToFileURL(TERMENE).href);
+// 2027-01-02: the regimes this report cites are NAMED here; it does not take "every regime the compliance module knows". On 2027-01-01 that
+// module gained an optional profile (a proposed circular, not in force). It flowed into this report unasked, its official title carries a word
+// the language gate refuses, and every run was refused. A regime enters this report only by being added to this list, with the proofs run.
+const REGIMURI_RAPORT = Object.freeze(['nist-transitions', 'eu-2025', 'cnsa-2.0']);
+for (const k of REGIMURI_RAPORT) if (!REGIMURI[k]) { console.error('raport.mjs: the compliance-report module beside this tool does not know the regime ' + k); process.exit(1); }
 const { buildProof } = await import(pathToFileURL(PK).href);
 
 export const VERSIUNE = 'aere-quantum/exposure-report/1 (2026-10-12)';
@@ -86,7 +91,7 @@ const esteEth = (l) => /^0x[0-9a-fA-F]{40}$/.test(l);
 
 // ---------------------------------------------------------------- the report
 export function construiesteRaport({ mode, date, subject, target, consent, declarations, cnsa, rezultate, adapterNotes }) {
-  const regimes = Object.fromEntries(Object.entries(REGIMURI).filter(([k]) => cnsa || k !== 'cnsa-2.0'));
+  const regimes = Object.fromEntries(REGIMURI_RAPORT.filter((k) => cnsa || k !== 'cnsa-2.0').map((k) => [k, REGIMURI[k]]));
   const N = REGIMURI['nist-transitions'], NC = N.deadlines['curve-below-384'], U = REGIMURI['eu-2025'];
   const summary = C.rezumat(rezultate, mode);
   return {

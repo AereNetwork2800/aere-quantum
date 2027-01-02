@@ -486,6 +486,10 @@ try {
     cer('modul 1: termenele citate cu document, versiune si data (NIST 2026-12-30: curbele sub 384 biti, 2027; UE 2025-06-23: 2030/2035)', da(/NIST, Cryptographic Algorithm Transitions/.test(m1.md) && /document date 2026-12-30;/.test(m1.md) && !/draft/i.test(m1.md) && /disallowed for new use after 2027-12-31; secp256k1 is not named there/.test(m1.md) && !/after 2035/.test(m1.md) && /2025-06-23/.test(m1.md) && /2030-12-31/.test(m1.md) && /2035-12-31/.test(m1.md) && m1.raport.deadlines.regimes['nist-transitions'].read === '2026-12-31'));
     cer('modul 1: raportul spune ce NU vede (cheltuirile) la fiecare adresa de tip hash', da(m1.raport.addresses.filter((a) => a.chain === 'bitcoin' && a.label === F_).every((a) => a.notSeen.some((n) => /spends from this address/.test(n)))));
     cer('modul 1: zero cuvinte interzise in JSON si Markdown', da(verificaLimbaj(JSON.stringify(m1.raport)).length === 0 && verificaLimbaj(m1.md).length === 0));
+    // 2027-01-02: raportul citeaza exact regimurile pe care le NUMESTE el; un regim pe care modulul de conformitate il primeste mai tarziu
+    // (1 ian: un profil optional, o circulara propusa) nu intra nechemat. Cerut si ca modulul sa stie MAI MULTE decat citeaza raportul: altfel randul nu ar desparti nimic
+    const regimuriModul = Object.keys((await import(pathToFileURL(RAPORT_CONF).href)).REGIMURI);
+    cer('modul 1: regimurile citate sunt exact cele numite de raport (nist-transitions, eu-2025), desi modulul de conformitate stie mai multe', da(JSON.stringify(Object.keys(m1.raport.deadlines.regimes)) === JSON.stringify(['nist-transitions', 'eu-2025']) && regimuriModul.length > 3), 'citate: ' + Object.keys(m1.raport.deadlines.regimes).join(', ') + ' | modulul stie: ' + regimuriModul.join(', '));
     // MIC-1 (runda 6): a treia intrebare (aceeasi cheie pe alt lant) e pusa si consemnata; fiecare F numeste celelalte lanturi, fiecare F Bitcoin
     // randul N8 (aceeasi cheie sub alt tip de script), fiecare F Ethereum semnaturile off-chain
     const fM1 = m1.raport.addresses.filter((a) => a.label === F_);
